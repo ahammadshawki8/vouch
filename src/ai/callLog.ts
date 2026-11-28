@@ -2,7 +2,7 @@
  * A log of every model call: where it ran, how long it took, what it was for.
  * Drives the DEVICE / CLOUD indicators and the latency readout, and feeds the benchmark.
  */
-export type CallPurpose = "compile" | "probe" | "validate" | "rewrite" | "escalate";
+export type CallPurpose = "compile" | "probe" | "validate" | "rewrite" | "final" | "escalate";
 export type CallSource = "on_device" | "in_cloud" | "unknown";
 
 export interface CallRecord {

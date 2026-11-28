@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Order, Test, Verdict } from "../core/types";
 import { checkLabel, evaluateGate } from "../core/gate";
+import { FINAL_FRAMES, sealReadiness } from "../core/escalation";
 import { repo } from "../data/repo";
 import { median } from "../ai/callLog";
 import { useDeviceStatus, warmDevice } from "../ai/device";
 import { firebaseConfigured } from "../firebase/app";
-import { listCameras, startCamera, stopCamera, type FrameSource } from "../runtime/camera";
+import { captureJpeg, listCameras, startCamera, stopCamera, type FrameSource } from "../runtime/camera";
 import { usePackLoop } from "../runtime/usePackLoop";
-import { sealParcel } from "../runtime/seal";
+import { sealParcel, type CloudStatus, type SealStage } from "../runtime/seal";
 import { OracleTag } from "../components/bits";
 import { DotArrow, TapeTick } from "../components/Brand";
 import { CheckIcon, CrossIcon, HandIcon } from "../components/Icons";
@@ -16,7 +17,7 @@ import { go } from "../router";
 import { resetTab, setTabState } from "../lib/favicon";
 import { drawDemoBox, type DemoVariant } from "../lib/demo";
 
-function stateWord(t: Test, v: Verdict): string {
+function stateWord(t: Test, v: Verdict, online: boolean): string {
   if (v === "ATTESTED") return "Confirmed";
   if (v === "PASS") return t.type === "ABSENCE" ? "Not in box" : t.type === "NO_EXTRAS" ? "Nothing extra" : "Packed";
   if (v === "FAIL") {
@@ -34,8 +35,18 @@ function stateWord(t: Test, v: Verdict): string {
     }
   }
   if (t.type === "ATTESTATION") return "Your call";
-  if (t.oracle === "CLOUD") return "At seal";
+  if (t.oracle === "CLOUD") return online ? "At seal" : "Needs internet";
   return "Looking";
+}
+
+function sealStageText(stage: SealStage, count: number): string {
+  if (stage.phase === "final") return `Final check, look ${stage.look} of up to ${stage.of}`;
+  if (stage.phase === "cloud") return `Checking ${count === 1 ? "1 item" : `${count} items`} in the cloud`;
+  return "Sealing";
+}
+
+function plural(n: number, one: string, many: string): string {
+  return n === 1 ? one : many;
 }
 
 function useOnline() {
@@ -61,8 +72,11 @@ export function PackStation({ id }: { id: string }) {
   const [cameraId, setCameraId] = useState<string>("");
   const [camError, setCamError] = useState<string | null>(null);
   const [useCloud, setUseCloud] = useState(false);
-  const [sealing, setSealing] = useState(false);
-  const [sealReasons, setSealReasons] = useState<string[]>([]);
+  const [stage, setStage] = useState<SealStage | null>(null);
+  /** Set when the seal itself could not finish (not when the gate blocked). */
+  const [sealError, setSealError] = useState<string | null>(null);
+  /** How the cloud part of the last seal attempt went, and which tests it decided. */
+  const [lastCloud, setLastCloud] = useState<{ status: CloudStatus; tests: string[]; error?: string } | null>(null);
   const [sealed, setSealed] = useState<{ receiptId: string; at: number } | null>(null);
   const [demo, setDemo] = useState<DemoVariant | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -85,6 +99,12 @@ export function PackStation({ id }: { id: string }) {
     return () => stopCamera(streamRef.current);
   }, [id]);
 
+  /** A different box: what the last seal attempt said no longer applies. */
+  const clearSealResult = () => {
+    setSealError(null);
+    setLastCloud(null);
+  };
+
   const where: "device" | "cloud" = useCloud || device.status !== "available" ? "cloud" : "device";
 
   useEffect(() => {
@@ -93,6 +113,7 @@ export function PackStation({ id }: { id: string }) {
 
   /** The demo box: a drawn parcel for trying Vouch without products. The model checks it like any frame. */
   const showDemo = (variant: DemoVariant) => {
+    clearSealResult();
     stopCamera(streamRef.current);
     streamRef.current = null;
     if (photoUrl?.startsWith("blob:")) URL.revokeObjectURL(photoUrl);
@@ -101,11 +122,16 @@ export function PackStation({ id }: { id: string }) {
     setPhotoUrl(drawDemoBox(variant));
   };
   const canRun = firebaseConfigured && (where === "device" || online);
-  const loop = usePackLoop(order?.suite, source, canRun && !sealed, where);
+  const loop = usePackLoop(order?.suite, source, canRun && !sealed && !stage, where);
 
   const gate = useMemo(
     () => (order?.suite ? evaluateGate(order.suite.tests, loop.verdicts) : null),
     [order, loop.verdicts],
+  );
+  /** Can the seller press seal? Cloud tests and unsure camera tests are decided when they do. */
+  const readiness = useMemo(
+    () => (order?.suite ? sealReadiness(order.suite.tests, loop.verdicts, online) : null),
+    [order, loop.verdicts, online],
   );
 
   useEffect(() => {
@@ -118,6 +144,7 @@ export function PackStation({ id }: { id: string }) {
 
   const start = async (deviceId?: string) => {
     setCamError(null);
+    clearSealResult();
     if (photoUrl?.startsWith("blob:")) URL.revokeObjectURL(photoUrl);
     setPhotoUrl(null);
     setDemo(null);
@@ -134,6 +161,7 @@ export function PackStation({ id }: { id: string }) {
 
   const usePhoto = (file: File | undefined) => {
     if (!file) return;
+    clearSealResult();
     stopCamera(streamRef.current);
     streamRef.current = null;
     if (photoUrl?.startsWith("blob:")) URL.revokeObjectURL(photoUrl);
@@ -143,15 +171,31 @@ export function PackStation({ id }: { id: string }) {
   };
 
   const seal = async () => {
-    if (!order || !loop.lastFrame) return;
-    setSealing(true);
-    setSealReasons([]);
-    const result = await sealParcel({ order, verdicts: loop.verdicts, photo: loop.lastFrame });
-    setSealing(false);
-    if (!result.ok) {
-      setSealReasons(result.reasons);
+    if (!order || !loop.lastFrame || stage) return;
+    const fallback = loop.lastFrame;
+    const capture = () => {
+      try {
+        return source ? captureJpeg(source) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+    setSealError(null);
+    setLastCloud(null);
+    setStage({ phase: "final", look: 1, of: FINAL_FRAMES });
+    let result: Awaited<ReturnType<typeof sealParcel>>;
+    try {
+      result = await sealParcel({ order, smoothing: loop.smoothing, capture, where, online, onStage: setStage });
+    } catch (e) {
+      setStage(null);
+      setSealError(`The seal did not finish: ${e instanceof Error ? e.message : String(e)}`);
       return;
     }
+    setStage(null);
+    loop.adopt(result.smoothing);
+    setLastCloud({ status: result.cloud, tests: result.cloudTests, error: result.error });
+    // The gate reasons show through the checklist state the seal left behind.
+    if (!result.ok) return;
     stopCamera(streamRef.current);
     setSealed({ receiptId: result.receipt.id, at: result.receipt.sealedAt });
     window.setTimeout(() => go({ name: "receipt", id: result.receipt.id }), 2400);
@@ -167,6 +211,22 @@ export function PackStation({ id }: { id: string }) {
   }
 
   const suite = order.suite;
+  const cloudOracle = readiness?.cloud.filter((t) => t.oracle === "CLOUD") ?? [];
+  // Cloud verdicts from the last seal do not update live, so their reasons are added here.
+  const cloudFound = lastCloud
+    ? evaluateGate(
+        suite.tests.filter((t) => t.oracle === "CLOUD" && lastCloud.tests.includes(t.id)),
+        loop.verdicts,
+      ).reasons
+    : [];
+  // Offline reasons come last in readiness.reasons; the offline note already says them.
+  const liveReasons = readiness
+    ? readiness.offlineBlocked
+      ? readiness.reasons.slice(0, readiness.reasons.length - readiness.cloud.length)
+      : readiness.reasons
+    : [];
+  /** What blocks the parcel now. */
+  const blockers = [...new Set([...(sealError ? [sealError] : []), ...liveReasons, ...cloudFound])];
   const med = median(loop.latencies);
   const done = gate?.passed.length ?? 0;
   const total = suite.tests.length;
@@ -328,8 +388,22 @@ export function PackStation({ id }: { id: string }) {
           {suite.tests.map((t, i) => {
             const v = loop.verdicts[t.id] ?? "UNCERTAIN";
             const human = t.type === "ATTESTATION" && v !== "ATTESTED";
-            const idle = v === "UNCERTAIN" && loop.checks === 0 && !human;
-            const cls = human ? "human" : idle ? "idle" : v.toLowerCase();
+            const inCloud = stage?.phase === "cloud" && stage.testIds.includes(t.id);
+            const lookingAgain = stage?.phase === "final" && t.oracle === "DEVICE" && t.probes.length > 0;
+            // CLOUD tests are not checked live: they wait for the seal, without a spinner.
+            const waitsForSeal = t.oracle === "CLOUD" && v === "UNCERTAIN" && !inCloud && !human;
+            const idle = !inCloud && !human && v === "UNCERTAIN" && (loop.checks === 0 || waitsForSeal);
+            const cls = human ? "human" : inCloud ? "uncertain" : idle ? "idle" : v.toLowerCase();
+            const cloudSaid = !stage && lastCloud?.tests.includes(t.id) ? lastCloud : null;
+            const state = inCloud
+              ? "Checking in the cloud"
+              : lookingAgain
+                ? "Looking again"
+                : waitsForSeal || !idle
+                  ? stateWord(t, v, online)
+                  : live
+                    ? "Looking"
+                    : "Waiting";
             return (
               <li
                 key={t.id}
@@ -345,6 +419,10 @@ export function PackStation({ id }: { id: string }) {
                   <div className="label">{checkLabel(t)}</div>
                   <div className="sub">
                     <OracleTag oracle={t.oracle} />
+                    {cloudSaid && v !== "UNCERTAIN" && <span>Checked in the cloud at seal</span>}
+                    {cloudSaid && v === "UNCERTAIN" && (
+                      <span>{cloudSaid.status === "offline" ? "Offline at seal, not checked" : "The cloud did not answer"}</span>
+                    )}
                     {human && (
                       <button className="btn primary small" onClick={() => loop.confirm(t.id)}>
                         I checked this
@@ -354,7 +432,7 @@ export function PackStation({ id }: { id: string }) {
                   </div>
                 </div>
                 <span className="state" aria-live="polite">
-                  {idle ? (live ? "Looking" : "Waiting") : stateWord(t, v)}
+                  {state}
                 </span>
               </li>
             );
@@ -362,19 +440,56 @@ export function PackStation({ id }: { id: string }) {
         </ul>
 
         <div className="seal">
-          {gate && !gate.approved && (
+          {stage && (
+            <p className="seal-status" role="status">
+              <span className={`seal-spin${stage.phase === "cloud" ? " cloud" : ""}`} aria-hidden="true" />
+              {sealStageText(stage, stage.phase === "cloud" ? stage.testIds.length : 0)}
+            </p>
+          )}
+          {!stage && readiness?.offlineBlocked && (
+            <div className="seal-note offline" role="status">
+              <b>You are offline.</b>{" "}
+              {plural(readiness.cloud.length, "One check is", `${readiness.cloud.length} checks are`)} decided in the
+              cloud when you seal: {readiness.cloud.map((t) => checkLabel(t)).join(", ")}. Connect to the internet to
+              seal. Checks on this device keep running.
+            </div>
+          )}
+          {!stage && !readiness?.offlineBlocked && lastCloud?.status === "failed" && (
+            <div className="seal-note" role="status">
+              <b>The cloud check did not answer.</b> Those checks stay unconfirmed. Seal again to retry.
+              {lastCloud.error && <span className="seal-error"> {lastCloud.error}</span>}
+            </div>
+          )}
+          {!stage && readiness?.ready && cloudOracle.length > 0 && (
+            <p className="seal-hint">
+              Sealing looks again on fresh frames, then asks the cloud about{" "}
+              {cloudOracle.map((t) => checkLabel(t)).join(", ")}
+              {readiness.cloud.length > cloudOracle.length ? " and anything still unsure" : ""}.
+            </p>
+          )}
+          {!stage && blockers.length > 0 && (
             <ul className="blockers" aria-label="What still blocks the parcel">
-              {(sealReasons.length ? sealReasons : gate.reasons).slice(0, 3).map((r) => (
+              {blockers.slice(0, 3).map((r) => (
                 <li key={r}>{r}</li>
               ))}
             </ul>
           )}
           <button
             className="btn primary big wide"
-            disabled={!gate?.approved || sealing || !loop.lastFrame}
+            disabled={!readiness?.ready || Boolean(stage) || Boolean(sealed) || !loop.lastFrame}
             onClick={seal}
           >
-            {gate?.approved ? "Seal the parcel" : `Seal when all ${total} checks pass`}
+            {sealed
+              ? "Sealed"
+              : stage
+              ? "Sealing"
+              : readiness?.ready
+                ? lastCloud
+                  ? "Seal again"
+                  : "Seal the parcel"
+                : readiness?.offlineBlocked && readiness.reasons.length === readiness.cloud.length
+                  ? "Connect to seal"
+                  : `Seal when all ${total} checks pass`}
             <DotArrow />
           </button>
         </div>

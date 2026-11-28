@@ -175,6 +175,13 @@ describe("validateSuite", () => {
     expect(r.suite.tests.find((t) => t.id === "t3")!.oracle).toBe("CLOUD");
   });
 
+  it("routes small counts to the cloud too, and leaves other device tests alone", () => {
+    const r = validateSuite(suite);
+    const oracle = (id: string) => r.suite.tests.find((t) => t.id === id)!.oracle;
+    expect(oracle("t3")).toBe("CLOUD"); // two black pens
+    expect([oracle("t1"), oracle("t2"), oracle("t4")]).toEqual(["DEVICE", "DEVICE", "DEVICE"]);
+  });
+
   it("rejects an ABSENCE probe that passes on yes", () => {
     const bad = {
       ...suite,

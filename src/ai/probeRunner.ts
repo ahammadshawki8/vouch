@@ -5,6 +5,12 @@ import { runtimeModel } from "./models";
 import { probePrompt } from "./prompts";
 import { answersSchema } from "./schemas";
 
+export interface ReferenceImage {
+  /** Base64 without the data: prefix. */
+  data: string;
+  mimeType: string;
+}
+
 export interface ProbeRun {
   answers: Record<string, string>;
   record: CallRecord;
@@ -23,7 +29,10 @@ export async function runProbes(
   jpegBase64: string,
   where: "device" | "cloud" = "device",
   purpose: CallPurpose = "probe",
+  /** Product photos sent after the frame so the cloud knows what the right item looks like. Cloud only. */
+  references: ReferenceImage[] = [],
 ): Promise<ProbeRun> {
+  const refs = where === "cloud" ? references : [];
   if (probes.length === 0) throw new Error("No probes to run.");
   const groups = groupProbes(probes);
   const answers: Record<string, string> = {};
@@ -33,8 +42,9 @@ export async function runProbes(
     const model = runtimeModel(answersSchema(group), where);
     const { value, record } = await timed(purpose, async () => {
       const res = await model.generateContent([
-        probePrompt(group),
+        probePrompt(group, refs.length),
         { type: "inlineData", inlineData: { data: jpegBase64, mimeType: "image/jpeg" } },
+        ...refs.map((r) => ({ type: "inlineData" as const, inlineData: { data: r.data, mimeType: r.mimeType } })),
       ]);
       return { value: res.response.text(), source: res.response.inferenceSource };
     });

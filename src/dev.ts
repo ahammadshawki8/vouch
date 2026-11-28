@@ -4,6 +4,8 @@ import { deviceProbes } from "./core/validateSuite";
 import type { Source, TestSuite } from "./core/types";
 import { runProbes } from "./ai/probeRunner";
 import { validateProbes } from "./ai/validateProbes";
+import { escalate, referencesFor } from "./ai/escalate";
+import { isCameraTest } from "./core/escalation";
 import { repo } from "./data/repo";
 import { SAMPLE_PHOTOS, drawDemoBox, drawNotebookPhoto } from "./lib/demo";
 
@@ -82,5 +84,36 @@ export async function validateReference() {
       questions: t.probes.map((p) => p.question),
       stats: t.probeStats,
     })),
+  };
+}
+
+/**
+ * Development only: the cloud re-check at seal, on its own, for the CLOUD tests of an order
+ * (the most recent order with a checklist when no id is given) on the demo box. With
+ * `all: true` every camera test is asked, which isolates the cloud from the device checks.
+ * Sends each test's product photos with the frame, exactly as the seal does.
+ */
+export async function escalateTest(variant: "right" | "wrong" = "wrong", opts: { orderId?: string; all?: boolean } = {}) {
+  const order = opts.orderId
+    ? await repo().getOrder(opts.orderId)
+    : (await repo().listOrders()).find((o) => o.suite);
+  if (!order?.suite) throw new Error("No order with a checklist. Use the sample order first.");
+  const tests = order.suite.tests.filter((t) => isCameraTest(t) && (opts.all || t.oracle === "CLOUD"));
+  if (tests.length === 0) throw new Error("This order has no CLOUD tests. Pass { all: true } to ask every camera test.");
+  const frame = drawDemoBox(variant).split(",")[1];
+  const result = await escalate(tests, frame, order.sources);
+  const verdicts = evaluateFrame(tests, result.answers);
+  return {
+    order: order.title,
+    tests: tests.map((t) => ({
+      id: t.id,
+      label: t.label,
+      oracle: t.oracle,
+      questions: t.probes.map((p) => `${p.question} -> ${result.answers[p.id] ?? "no answer"} (passes on ${p.pass})`),
+      references: referencesFor(t, order.sources).length,
+      verdict: verdicts[t.id] ?? "UNCERTAIN",
+    })),
+    failed: result.failed,
+    error: result.error,
   };
 }

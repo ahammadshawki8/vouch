@@ -1592,6 +1592,62 @@ textarea {
   transform: translateY(-2px);
 }
 
+.seal-status {
+  margin: 0;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 15px;
+  color: var(--ink);
+}
+.seal-spin {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--ink-3);
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+}
+.seal-spin.cloud {
+  border-color: #2b4fc9;
+  border-top-color: transparent;
+}
+.seal-note {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.seal-note b {
+  color: var(--ink);
+}
+.seal-note.offline {
+  box-shadow: inset 3px 0 0 var(--ink), inset 0 0 0 1px var(--line);
+}
+.seal-error {
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+.seal-hint {
+  margin: 0;
+  padding: 0 6px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal-spin {
+    animation: none;
+    border-top-color: var(--ink-3);
+  }
+}
+
 /* ---------- Seal moment ---------- */
 
 .seal-layer {

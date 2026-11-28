@@ -42,6 +42,7 @@ const PURPOSE: Record<CallPurpose, string> = {
   probe: "Check a frame",
   validate: "Test a question",
   rewrite: "Rewrite a question",
+  final: "Final check at seal",
   escalate: "Cloud re-check",
 };
 
@@ -213,7 +214,7 @@ export function Engine() {
             <span className="oracle cloud">Sent to the cloud</span>
             <ul>
               <li>The customer chat and product photos, once, to build the checks</li>
-              <li>Frames for checks marked for the cloud, only when you seal and only when online</li>
+              <li>When you seal and only when online: one frame for checks marked for the cloud or still unsure, with the shop photos for those checks</li>
             </ul>
           </div>
           <div className="data-card dark">

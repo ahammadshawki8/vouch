@@ -23,6 +23,8 @@ export interface PackLoop {
   flash: Set<string>;
   error: string | null;
   confirm: (testId: string) => void;
+  /** Replace the checklist state, used to show the result of the checks at seal. */
+  adopt: (next: SmoothingState) => void;
   reset: () => void;
 }
 
@@ -116,6 +118,11 @@ export function usePackLoop(
     setSmoothing(next);
   }, []);
 
+  const adopt = useCallback((next: SmoothingState) => {
+    smoothingRef.current = next;
+    setSmoothing(next);
+  }, []);
+
   const reset = useCallback(() => {
     const fresh = initialSmoothing(ids);
     smoothingRef.current = fresh;
@@ -137,6 +144,7 @@ export function usePackLoop(
     flash,
     error,
     confirm,
+    adopt,
     reset,
   };
 }

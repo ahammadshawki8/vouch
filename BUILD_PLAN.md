@@ -109,10 +109,10 @@ Done Nov 28. Sample order on Gemini Nano: 18 looks at 5.4 s each; 1 check passed
 - [ ] (Stretch) generated counterfactual mutant images via Gemini image generation
 
 ### Tier 6. Seal and escalation
-Note: CLOUD tests currently show "At seal" and block sealing until this tier exists.
-- [ ] Seal: final check on 3 fresh frames
-- [ ] CLOUD oracle tests and still-UNCERTAIN tests go to cloud Gemini with frames plus reference images when online
-- [ ] Offline: those tests stay UNCERTAIN and block; seller can rescan or attest where allowed
+Done Nov 28. Pure decisions in `src/core/escalation.ts` (tested), model calls in `src/runtime/seal.ts` and `src/ai/escalate.ts`.
+- [x] Seal: final check on 3 fresh frames on the device, 2 of 3 must agree; stops after 2 when the third cannot change the outcome
+- [x] CLOUD oracle tests and still-UNCERTAIN tests go to cloud Gemini with the last fresh frame plus the test's reference product photos (up to 2) when online, one call per test, in parallel
+- [x] Offline: those tests stay UNCERTAIN and block; the pack station says which checks need the internet. Seller can rescan; hand attestation stays limited to ATTESTATION tests
 - [x] ATTESTATION tests require an explicit seller confirmation (done in Part A: "I checked this")
 - [x] On approval: create the receipt record and trigger the seal moment (done in Part A, `src/runtime/seal.ts`)
 

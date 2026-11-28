@@ -5,7 +5,7 @@ Read this, then `BUILD_PLAN.md` for the checklist. `vouch_initial_plan.md` has t
 
 ## State in one paragraph
 
-Part A is done. The whole seller journey works end to end with real models: a chat goes to Gemini in the cloud and comes back as a typed checklist, Gemini Nano checks the box on the device, plain code decides, the parcel is sealed and the customer gets a receipt. The site has its brand, a landing page, an onboarding journey, an Under the hood page, a demo box and full mobile layouts. 34 unit tests pass, the build passes. What is left is Part B: question validation, cloud re-checks at seal, Firestore sync, the benchmark and the deploy.
+Part A is done. The whole seller journey works end to end with real models: a chat goes to Gemini in the cloud and comes back as a typed checklist, Gemini Nano checks the box on the device, plain code decides, the parcel is sealed and the customer gets a receipt. The site has its brand, a landing page, an onboarding journey, an Under the hood page, a demo box and full mobile layouts. 69 unit tests pass, the build passes. Part B so far: question validation (Tier 5) and the seal with cloud re-checks (Tier 6) are done. Left: Firestore sync, the benchmark and the deploy.
 
 ## Run it
 
@@ -13,7 +13,7 @@ Part A is done. The whole seller journey works end to end with real models: a ch
 npm install
 # get .env.local from Shawki (it is not in git), put it in the repo root
 npm run dev          # http://localhost:5173
-npm test             # 34 unit tests
+npm test             # 69 unit tests
 npm run build        # type check + production build
 ```
 
@@ -24,7 +24,7 @@ Gemini Nano on your machine:
 
 Fastest way to see everything working: `#/setup`, then "Try the sample order", "Build the checklist", "Start packing", "Try the demo box". Flip "Packed wrong" and "Packed right", press "I checked this" on any hand check, then "Seal the parcel".
 
-Dev console helpers (dev builds only): `await vouchSeed()` adds a reference order without a cloud call; `await vouchSmoke("correct" | "wrong", "device" | "cloud")` runs the reference questions on the demo box and returns answers, verdicts, latency and where it ran. `await vouchValidate()` runs question validation on the reference suite against the sample notebook photos and returns the report and each test's result.
+Dev console helpers (dev builds only): `await vouchSeed()` adds a reference order without a cloud call; `await vouchSmoke("correct" | "wrong", "device" | "cloud")` runs the reference questions on the demo box and returns answers, verdicts, latency and where it ran. `await vouchValidate()` runs question validation on the reference suite against the sample notebook photos and returns the report and each test's result. `await vouchEscalate("right" | "wrong", { all?: boolean, orderId?: string })` runs the cloud re-check from the seal on the demo box for the CLOUD tests of the latest order (or every camera test with `all: true`), with the product photos, and returns each question's answer and the verdict.
 
 ## Firebase project
 
@@ -67,7 +67,9 @@ If App Check rejects calls on a new machine: run on `localhost` (already allowed
 | `src/ai/device.ts` | Nano availability, download, `warmDevice()` |
 | `src/ai/callLog.ts` | Every model call with source, latency and purpose. Feeds Under the hood and should feed the benchmark |
 | `src/runtime/usePackLoop.ts` | Live loop: motion gate, `runProbes`, `evaluateFrame`, smoothing, flash on new failures |
-| `src/runtime/seal.ts` | `sealParcel`: gate, receipt, order marked vouched. **Tier 6 extends this** |
+| `src/core/escalation.ts` | Seal decisions (pure, tested): which tests go to the cloud, 2 of 3 fresh frames, seal verdicts, when the Seal button can be pressed online and offline |
+| `src/ai/escalate.ts` | Cloud re-check at seal: one call per test with its reference product photos, in parallel |
+| `src/runtime/seal.ts` | `sealParcel`: final check on fresh frames, cloud re-check, `overrideAll`, gate, receipt, order marked vouched |
 | `src/runtime/motion.ts`, `camera.ts` | Motion gate (tested), camera and still-image capture |
 | `src/data/repo.ts` | `Repo` interface, IndexedDB `localRepo`, `setRepo()`. **Tier 7 swaps in Firestore** |
 | `src/lib/demo.ts` | Sample chat, demo box drawing, first-run flags |
@@ -89,11 +91,12 @@ If App Check rejects calls on a new machine: run on `localhost` (already allowed
 2. Asking "green cover?" and "blue cover?" in one prompt made the second answer unreliable. That is why `groupProbes` isolates every must-not-be-there question.
 3. Open "anything else in the box?" questions (NO_EXTRAS) were wrong 2 of 3 times. The compiler now adds them only when the customer explicitly asks.
 4. **Open weakness:** "Is there a notebook with a green cover?" answers yes on the blue notebook in 3 of 4 runs. The parcel is still blocked by "No blue notebook", but this is exactly what Tier 5 must catch: run each DEVICE probe against the mutant (the blue variant, which the compiler already lists in `mutantSourceIds` when photos are given; the demo box "wrong" image works as a mutant for the sample order) and route unreliable probes to CLOUD.
+5. **Counting moved to the cloud (Nov 29, Ashfaq's laptop).** On the demo box "Packed right", Nano counted the two black pens as 0 in most runs, so the parcel could never seal. Five runs per wording: batched as before 1 of 5 right, asked alone 1 of 5, "pens" 0 of 5, "pens or markers" 4 of 5 but it also said 2 on the one-pen box 2 of 5 times. The cloud counted both boxes right. A wrong count is a FAIL, which the seal never sends to the cloud, so `validateSuite` now routes every COUNT test to CLOUD (`COUNTS_ON_DEVICE` in `src/core/validateSuite.ts`). The seller can move one back to the device on the review screen.
 
 ## Part B, in priority order
 
-1. **Tier 5 validation. Done Nov 28.** Review screen "Test the questions". On Nano the sample order moved one notebook check to the cloud after a failed rewrite, so the sample order now needs Tier 6 to seal.
-2. **Tier 6 cloud re-check.** In `sealParcel`, for CLOUD tests and anything still UNCERTAIN, when online: `runProbes(probes, frame, "cloud", "escalate")`, then apply with `override()` from `src/core/smoothing.ts`. Offline they stay UNCERTAIN and block. Until this exists, CLOUD tests show "At seal" and block sealing.
+1. **Tier 5 validation. Done Nov 28.** Review screen "Test the questions". On Nano the sample order moved one notebook check to the cloud after a failed rewrite.
+2. **Tier 6 seal and cloud re-check. Done Nov 28.** Pressing Seal: up to 3 fresh frames on the device (2 must agree), then CLOUD tests and anything still UNCERTAIN go to cloud Gemini with the frame and the test's product photos, then the gate. Offline those tests stay UNCERTAIN; the pack station shows which checks need the internet and the Seal button stays off.
 3. **Tier 7 Firestore.** Implement `Repo` with Firestore (offline persistence on), call `setRepo()` in `main.tsx`. Receipts public by unguessable id, never copy `order.sources` into them. Then add Firestore, Authentication and Hosting to the `TECH` list in `src/screens/Engine.tsx` (it only lists what is live).
 4. **Tier 8 benchmark.** Real photos of real items. Configurations A to E from `vouch_initial_plan.md`. `callLog` already records source and latency.
 5. **Tier 9 deploy.** `firebase deploy --only hosting` with `dist/`. Test on a fresh Chrome profile with the flag on.
@@ -109,7 +112,7 @@ If App Check rejects calls on a new machine: run on `localhost` (already allowed
 
 ## Known gaps
 
-- CLOUD tests block sealing until Tier 6.
+- A CLOUD test's verdict on the checklist comes from the last seal attempt and does not update live; it is always checked again on the next seal.
 - Orders and receipts live in this browser only (IndexedDB) until Tier 7, so a receipt link does not open on another device yet.
 - Voice notes are wired but not tested end to end.
 - Photos on the landing page load from the Unsplash CDN, so the landing page needs internet. The packing tools do not.

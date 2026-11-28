@@ -71,6 +71,16 @@ export function override(state: SmoothingState, testId: string, verdict: Verdict
   };
 }
 
+/** Force several verdicts at once: the result of the checks at seal. Seller confirmations stay. */
+export function overrideAll(state: SmoothingState, verdicts: Record<string, Verdict>): SmoothingState {
+  let next = state;
+  for (const [id, v] of Object.entries(verdicts)) {
+    if (next.tracks[id]?.stable === "ATTESTED") continue;
+    next = override(next, id, v);
+  }
+  return next;
+}
+
 export function stableVerdicts(state: SmoothingState): Record<string, Verdict> {
   const out: Record<string, Verdict> = {};
   for (const [id, t] of Object.entries(state.tracks)) out[id] = t.stable;

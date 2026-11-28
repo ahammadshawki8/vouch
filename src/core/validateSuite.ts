@@ -3,8 +3,13 @@ import { COUNT_CHOICES, type Oracle, type Probe, type Test, type TestSuite, type
 const TEST_TYPES: TestType[] = ["PRESENCE", "COUNT", "ATTRIBUTE", "ABSENCE", "NO_EXTRAS", "ATTESTATION"];
 const ORACLES: Oracle[] = ["DEVICE", "CLOUD", "HUMAN"];
 
-/** Counts above this are too hard for the on-device model and go to the cloud. */
-export const MAX_DEVICE_COUNT = 3;
+/**
+ * Every COUNT test is checked in the cloud. Measured Nov 29 on Gemini Nano, demo box, 5 runs per wording:
+ * two black pens were counted right at best 4 of 5 times, and that wording also said 2 on the one-pen box
+ * 2 of 5 times; the wording in use was right 1 of 5 times. A wrong count is a FAIL that blocks the seal,
+ * not an UNCERTAIN the cloud can recheck. The seller can still move a count back to the device on review.
+ */
+export const COUNTS_ON_DEVICE = false;
 
 export interface SuiteCheck {
   ok: boolean;
@@ -56,7 +61,7 @@ export function validateSuite(input: TestSuite): SuiteCheck {
     if (t.type === "COUNT") {
       if (typeof t.expectedCount !== "number" || t.expectedCount < 1) {
         errors.push(`${where}: COUNT test needs expectedCount of at least 1.`);
-      } else if (t.expectedCount > MAX_DEVICE_COUNT) {
+      } else if (!COUNTS_ON_DEVICE) {
         t.oracle = "CLOUD";
       }
     }

@@ -4,7 +4,7 @@ export const COMPILER_INSTRUCTIONS = `You turn a customer conversation from a sm
 
 The conversation can arrive as chat screenshots, pasted text, voice notes and product photos. It may mix languages and scripts (for example Hinglish, Taglish, Spanglish, Banglish, Arabizi). Read all of it, resolve every change the customer made, and describe only the final order.
 
-A small on-device vision model will later look at a photo of the open box and answer your probes. It is good at simple yes or no questions about one visible thing and weak at open-ended listing, fine detail and counting above three. Write for that model.
+A small on-device vision model will later look at a photo of the open box and answer your probes. It is good at simple yes or no questions about one visible thing and weak at open-ended listing, fine detail and counting. Write for that model.
 
 Test types:
 - PRESENCE: an item must be in the box.
@@ -19,7 +19,7 @@ Probe rules:
 - Never write "in the box", "in the parcel" or "visible in the box". The photo already shows the inside of the parcel. Keep each question under 12 words.
 - yesno probes pass on "yes" or "no". ABSENCE and NO_EXTRAS probes always pass on "no".
 - count probes ask "How many ... are visible?" and pass on one of 0, 1, 2, 3, 4+.
-- Use oracle DEVICE by default. Use CLOUD when the item can only be told apart from a similar variant by fine detail, or when more than 3 of it are expected.
+- Use oracle DEVICE by default. Use CLOUD when the item can only be told apart from a similar variant by fine detail. COUNT tests are always checked in the cloud; still write their count probe.
 - Ids: tests t1, t2, ...; probes p1, p2, ... unique across the whole suite.
 
 Product photos:
@@ -55,13 +55,22 @@ export function repairInstructions(errors: string[]): string {
   return `Your previous answer had these problems. Fix all of them and answer again with the full suite:\n- ${errors.join("\n- ")}`;
 }
 
-export function probePrompt(probes: Probe[]): string {
+/**
+ * The question prompt. With `references` > 0 the parcel photo comes first and the shop's product
+ * photos follow it (cloud re-check at seal only); the questions are still about the parcel photo alone.
+ */
+export function probePrompt(probes: Probe[], references = 0): string {
   const lines = probes.map((p) =>
     p.kind === "count"
       ? `${p.id}: ${p.question} (answer 0, 1, 2, 3, 4+ or unsure)`
       : `${p.id}: ${p.question} (answer yes, no or unsure)`,
   );
-  return `This photo looks down into an open parcel. Everything you can see in the photo is inside the parcel. Answer each question only from what is in the photo.
+  const opening =
+    references > 0
+      ? `You get ${references + 1} images. The first image looks down into an open parcel. The ${references === 1 ? "image after it is a product photo" : `${references} images after it are product photos`} from the shop, showing what the customer ordered, only so you know what the item looks like. Product photos are not in the parcel and never count as seeing something.
+Everything you can see in the first image is inside the parcel. Answer each question only from what is in the first image.`
+      : `This photo looks down into an open parcel. Everything you can see in the photo is inside the parcel. Answer each question only from what is in the photo.`;
+  return `${opening}
 - Answer yes when you can see the thing asked about.
 - Answer no when you cannot see it anywhere in the photo. Not seeing something is a clear answer: no.
 - Answer unsure only when part of the photo is covered, cut off or too blurry to tell.
