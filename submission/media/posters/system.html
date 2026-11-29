@@ -1,46 +1,42 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="poster.css">
 <style>
-html, body { width: 1920px; height: 1200px; }
+html, body { width: 1920px; height: 1080px; }
 body { padding: 0; display: block; }
-.abs { position: absolute; }
 .brand { position: absolute; left: 80px; top: 52px; }
-.kicker { position: absolute; left: 80px; top: 112px; margin: 0; }
-h1 { position: absolute; left: 80px; top: 142px; margin: 0; font-size: 50px; white-space: nowrap; max-width: none; }
+.kicker { position: absolute; left: 80px; top: 110px; margin: 0; }
+h1 { position: absolute; left: 80px; top: 138px; margin: 0; font-size: 50px; white-space: nowrap; max-width: none; }
 
-.steps { position: absolute; left: 1110px; top: 46px; width: 760px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
-.steps div { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.3; color: var(--ink-2); }
-.steps b { color: var(--ink); }
+.steps { position: absolute; left: 1150px; top: 62px; display: grid; grid-template-columns: auto auto; gap: 14px 44px; }
+.steps div { display: flex; gap: 12px; align-items: center; font-family: "D"; font-weight: 720; font-size: 22px; letter-spacing: -0.01em; }
 
 .region { position: absolute; border-radius: 30px; }
 .region > .rl { position: absolute; left: 24px; top: -17px; display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; font-weight: 750; font-size: 18px; padding: 7px 16px 7px 12px; border-radius: 999px; }
 .region > .rl svg { width: 20px; height: 20px; }
-.laptop { left: 70px; top: 240px; width: 960px; height: 890px; background: #fffaf5; box-shadow: inset 0 0 0 2px var(--line); }
-.cloudr { left: 1110px; top: 240px; width: 740px; height: 640px; background: #f1f4fd; box-shadow: inset 0 0 0 2px #d7def6; }
-.phoner { left: 1110px; top: 920px; width: 740px; height: 210px; background: #fbeee8; box-shadow: inset 0 0 0 2px #f1d6cb; }
+.laptop { left: 70px; top: 250px; width: 960px; height: 740px; background: #fffaf5; box-shadow: inset 0 0 0 2px var(--line); }
+.cloudr { left: 1110px; top: 250px; width: 740px; height: 530px; background: #f1f4fd; box-shadow: inset 0 0 0 2px #d7def6; }
+.phoner { left: 1110px; top: 820px; width: 740px; height: 170px; background: #fbeee8; box-shadow: inset 0 0 0 2px #f1d6cb; }
 
-.box { position: absolute; background: #fff; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--line), 0 8px 18px rgba(22, 19, 17, 0.05); padding: 16px 18px; }
-.box .t { display: flex; align-items: center; gap: 10px; font-family: "D"; font-weight: 760; font-size: 22px; letter-spacing: -0.015em; line-height: 1.1; }
-.box .t svg { width: 26px; height: 26px; flex: none; }
-.box p { margin-top: 7px; font-size: 15.5px; line-height: 1.35; color: var(--ink-2); }
-.box ul { margin: 8px 0 0 18px; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
+.box { position: absolute; background: #fff; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--line), 0 8px 18px rgba(22, 19, 17, 0.05); padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.box .t { display: flex; align-items: center; gap: 11px; font-family: "D"; font-weight: 760; font-size: 24px; letter-spacing: -0.015em; line-height: 1.1; }
+.box .t svg { width: 28px; height: 28px; flex: none; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { font-size: 15px; font-weight: 700; padding: 6px 11px; border-radius: 9px; background: var(--paper); color: var(--ink-2); }
+.tags .c { background: #dfe6fb; color: #2b4fc9; }
+.tags .d { background: #dbeee2; color: #1e7a4e; }
 .box.sdk { box-shadow: inset 0 0 0 3px var(--signal), 0 8px 18px rgba(22, 19, 17, 0.05); }
 .box.dev { background: #eef7f1; box-shadow: inset 0 0 0 2px #bfe0cc; }
-.box.cl { background: #fff; box-shadow: inset 0 0 0 2px #c9d3f3; }
+.box.cl { box-shadow: inset 0 0 0 2px #c9d3f3; }
 .box.dark { background: var(--ink); box-shadow: none; }
 .box.dark .t { color: #fff; }
-.box.dark ul, .box.dark p { color: #d8ccc2; }
-.modes { display: flex; gap: 10px; margin-top: 12px; }
-.modes span { font-size: 15px; font-weight: 700; padding: 7px 12px; border-radius: 10px; }
-.modes .c { background: #dfe6fb; color: #2b4fc9; }
-.modes .d { background: #dbeee2; color: #1e7a4e; }
-.chip { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 750; padding: 4px 10px; border-radius: 999px; background: #2c2622; color: #f8f0e9; }
+.box.dark .tags span { background: #2c2622; color: #f1e5da; }
 
-svg.wires { position: absolute; inset: 0; width: 1920px; height: 1200px; pointer-events: none; }
-.badge { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--signal); color: #fff; font-weight: 800; font-size: 16px; display: grid; place-items: center; box-shadow: 0 0 0 4px #fff; }
+svg.wires { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.badge { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%; background: var(--signal); color: #fff; font-weight: 800; font-size: 17px; display: grid; place-items: center; box-shadow: 0 0 0 4px #fff; }
+.steps .badge { position: static; margin: 0; flex: none; }
 .lbl { position: absolute; font-size: 14px; font-weight: 700; color: var(--ink-2); background: rgba(255, 255, 255, 0.92); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
 
-.foot2 { position: absolute; left: 80px; right: 70px; top: 1150px; display: flex; justify-content: space-between; align-items: center; font-size: 17px; color: var(--ink-3); }
+.foot2 { position: absolute; left: 80px; right: 70px; top: 1022px; display: flex; justify-content: space-between; align-items: center; font-size: 17px; color: var(--ink-3); }
 .legend { display: flex; gap: 26px; align-items: center; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .legend i { width: 34px; height: 0; border-top: 3px solid; }
@@ -52,140 +48,111 @@ svg.wires { position: absolute; inset: 0; width: 1920px; height: 1200px; pointer
 <h1>Cloud compiles. Device checks. Code decides.</h1>
 
 <div class="steps">
-  <div><span class="badge" style="position:static;margin:0;flex:none">1</span><span><b>Compile once.</b> The chat goes to Gemini and comes back as typed checks.</span></div>
-  <div><span class="badge" style="position:static;margin:0;flex:none">4</span><span><b>Seal.</b> A final look, then doubt and cloud checks go online.</span></div>
-  <div><span class="badge" style="position:static;margin:0;flex:none">2</span><span><b>Test the questions.</b> Nano tries each one; Gemini rewrites the weak ones.</span></div>
-  <div><span class="badge" style="position:static;margin:0;flex:none">5</span><span><b>Sync.</b> Orders and receipts reach Firestore, offline first.</span></div>
-  <div><span class="badge" style="position:static;margin:0;flex:none">3</span><span><b>Check every frame.</b> Nano answers on the device, free and offline.</span></div>
-  <div><span class="badge" style="position:static;margin:0;flex:none">6</span><span><b>Send proof.</b> The customer opens the receipt link.</span></div>
+  <div><span class="badge">1</span>Compile the chat</div>
+  <div><span class="badge">4</span>Seal the parcel</div>
+  <div><span class="badge">2</span>Test the questions</div>
+  <div><span class="badge">5</span>Sync, offline first</div>
+  <div><span class="badge">3</span>Check every frame</div>
+  <div><span class="badge">6</span>Send the proof</div>
 </div>
 
-<!-- Regions -->
-<div class="region laptop"><span class="rl"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Seller's laptop, Chrome on desktop</span></div>
+<div class="region laptop"><span class="rl"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Seller's laptop, Chrome</span></div>
 <div class="region cloudr"><span class="rl" style="background:#2b4fc9"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.5 3.5 0 0 0 7 18z"/></svg>Firebase and Google Cloud</span></div>
 <div class="region phoner"><span class="rl" style="background:#a3330a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>Customer's phone</span></div>
 
-<!-- Laptop boxes -->
-<div class="box" style="left:100px;top:290px;width:290px;height:130px">
+<!-- Seller's laptop -->
+<div class="box" style="left:100px;top:300px;width:290px;height:96px">
   <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#161311" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Customer chat</div>
-  <p>Screenshots, pasted text, voice notes and the product photos the shop sent</p>
 </div>
-<div class="box" style="left:440px;top:290px;width:560px;height:130px">
-  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#161311" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>Vouch web app</div>
-  <p>React 19, TypeScript, Vite. New order, Review, Pack station, Receipt. Loads Firestore and each tool screen on demand.</p>
+<div class="box" style="left:440px;top:300px;width:560px;height:96px">
+  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#161311" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Vouch web app</div>
+  <div class="tags"><span>React</span><span>TypeScript</span><span>Vite</span></div>
 </div>
-<div class="box sdk" style="left:100px;top:470px;width:900px;height:140px">
-  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5b1f" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Firebase AI Logic Web SDK, hybrid inference (firebase/ai)</div>
-  <div class="modes"><span class="c">ONLY_IN_CLOUD: compile, rewrite, seal re-check</span><span class="d">ONLY_ON_DEVICE: question test, live checks</span></div>
-  <p style="margin-top:8px">Every call logs where it ran (inferenceSource) and how long it took, shown live on Under the hood.</p>
+<div class="box sdk" style="left:100px;top:450px;width:900px;height:110px">
+  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5b1f" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Firebase AI Logic, hybrid inference</div>
+  <div class="tags"><span class="c">ONLY_IN_CLOUD</span><span class="d">ONLY_ON_DEVICE</span></div>
 </div>
-<div class="box" style="left:100px;top:670px;width:190px;height:150px">
+<div class="box" style="left:100px;top:620px;width:190px;height:100px">
   <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#161311" stroke-width="2"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Camera</div>
-  <p>Any webcam over the open box, or a photo</p>
 </div>
-<div class="box" style="left:340px;top:670px;width:200px;height:150px">
+<div class="box" style="left:340px;top:620px;width:200px;height:100px">
   <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#161311" stroke-width="2"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>Motion gate</div>
-  <p>64x48 pixel diff. Looks only when the box is still</p>
 </div>
-<div class="box dev" style="left:590px;top:670px;width:410px;height:150px">
-  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#1e7a4e" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Gemini Nano, on device</div>
-  <p>Chrome built-in AI (Prompt API). Answers yes, no or unsure under a JSON constraint. Free per look, works offline.</p>
+<div class="box dev" style="left:590px;top:620px;width:410px;height:100px">
+  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#1e7a4e" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Gemini Nano</div>
+  <div class="tags"><span class="d">Chrome built-in AI</span><span class="d">Free, offline</span></div>
 </div>
-<div class="box dark" style="left:100px;top:880px;width:560px;height:220px">
-  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg>Decision core, plain TypeScript</div>
-  <ul>
-    <li>Answers become verdicts in code; no model decides</li>
-    <li>2 of 3 looks must agree before a check changes</li>
-    <li>Approval gate: unsure always blocks the seal</li>
-    <li>Seal: fresh looks, then doubt goes to the cloud</li>
-  </ul>
-  <span class="chip">111 unit tests</span>
+<div class="box dark" style="left:100px;top:790px;width:560px;height:150px">
+  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg>Decision core</div>
+  <div class="tags"><span>2 of 3 looks agree</span><span>Unsure blocks</span><span>111 unit tests</span></div>
 </div>
-<div class="box" style="left:700px;top:880px;width:300px;height:220px">
-  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#161311" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>On this laptop</div>
-  <p><b style="color:#161311">IndexedDB:</b> the chat, photos and voice notes stay here</p>
-  <p><b style="color:#161311">Firestore offline cache:</b> sealing never waits for the network</p>
+<div class="box" style="left:700px;top:790px;width:300px;height:150px">
+  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#161311" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>Local storage</div>
+  <div class="tags"><span>IndexedDB</span><span>Offline cache</span></div>
 </div>
 
-<!-- Cloud boxes -->
-<div class="box cl" style="left:1140px;top:290px;width:680px;height:96px">
-  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#2b4fc9" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Firebase App Check, reCAPTCHA Enterprise</div>
-  <p>Enforced on Firebase AI Logic: only the real Vouch app can call Gemini</p>
+<!-- Firebase and Google Cloud -->
+<div class="box cl" style="left:1140px;top:300px;width:680px;height:80px">
+  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#2b4fc9" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Firebase App Check</div>
 </div>
-<div class="box cl" style="left:1140px;top:420px;width:680px;height:180px">
-  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#2b4fc9" stroke-width="2"><path d="M12 2c.8 5 5 9.2 10 10-5 .8-9.2 5-10 10-.8-5-5-9.2-10-10 5-.8 9.2-5 10-10z"/></svg>Gemini in the cloud, gemini-3.5-flash-lite</div>
-  <ul>
-    <li>Compiles the chat into typed checks and yes or no questions (JSON schema)</li>
-    <li>Rewrites questions that fail the test on the device</li>
-    <li>Decides counts, near-identical variants and "nothing else" at the seal, from one fresh frame</li>
-  </ul>
+<div class="box cl" style="left:1140px;top:420px;width:680px;height:110px">
+  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#2b4fc9" stroke-width="2"><path d="M12 2c.8 5 5 9.2 10 10-5 .8-9.2 5-10 10-.8-5-5-9.2-10-10 5-.8 9.2-5 10-10z"/></svg>Gemini</div>
+  <div class="tags"><span class="c">Compile</span><span class="c">Rewrite</span><span class="c">Seal re-check</span></div>
 </div>
-<div class="box" style="left:1140px;top:640px;width:330px;height:140px">
+<div class="box" style="left:1140px;top:570px;width:330px;height:86px">
   <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#161311" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>Cloud Firestore</div>
-  <p>Orders, checklists and receipts. Security rules: sellers own orders, receipts open by link</p>
 </div>
-<div class="box" style="left:1490px;top:640px;width:330px;height:140px">
-  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#161311" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Firebase Authentication</div>
-  <p>Anonymous sign-in. Each seller owns their orders without an account</p>
+<div class="box" style="left:1490px;top:570px;width:330px;height:86px">
+  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#161311" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Authentication</div>
 </div>
-<div class="box" style="left:1140px;top:800px;width:680px;height:62px;padding-top:15px">
-  <div class="t" style="font-size:20px"><svg viewBox="0 0 24 24" fill="none" stroke="#161311" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Firebase Hosting: the app and every receipt link</div>
+<div class="box" style="left:1140px;top:682px;width:680px;height:66px">
+  <div class="t" style="font-size:22px"><svg viewBox="0 0 24 24" fill="none" stroke="#161311" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Firebase Hosting</div>
 </div>
 
-<!-- Phone box -->
-<div class="box" style="left:1140px;top:960px;width:680px;height:140px">
-  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#a3330a" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/></svg>Receipt: packed exactly as you asked</div>
-  <p>The sealed photo and every check, read from Firestore. Never the chat, names or phone numbers. "Something is not right" goes back to the seller.</p>
+<!-- Customer's phone -->
+<div class="box" style="left:1140px;top:868px;width:680px;height:96px">
+  <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#a3330a" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/></svg>Receipt link</div>
+  <div class="tags"><span>Sealed photo</span><span>Every check</span><span>Flag to seller</span></div>
 </div>
 
-<!-- Wires -->
-<svg class="wires" viewBox="0 0 1920 1200">
+<svg class="wires" viewBox="0 0 1920 1080">
   <defs>
     <marker id="ink" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 1L13 7L0 13z" fill="#161311"/></marker>
     <marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 1L13 7L0 13z" fill="#2b4fc9"/></marker>
     <marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 1L13 7L0 13z" fill="#1e7a4e"/></marker>
     <marker id="grey" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 1L13 7L0 13z" fill="#554c46"/></marker>
+    <marker id="rust" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 1L13 7L0 13z" fill="#a3330a"/></marker>
   </defs>
   <g fill="none" stroke-width="3" stroke-linejoin="round">
-    <path d="M390 355H432" stroke="#161311" marker-end="url(#ink)"/>
-    <path d="M720 420V462" stroke="#161311" marker-end="url(#ink)"/>
-    <!-- 1, 2, 4: SDK to App Check to Gemini -->
-    <path d="M1000 515H1062V338H1132" stroke="#2b4fc9" marker-end="url(#blue)"/>
-    <path d="M1480 386V412" stroke="#2b4fc9" marker-end="url(#blue)"/>
-    <!-- Gemini answers back -->
-    <path d="M1140 570H1008" stroke="#2b4fc9" marker-end="url(#blue)"/>
-    <!-- 2, 3: SDK to Nano -->
-    <path d="M800 610V662" stroke="#1e7a4e" marker-end="url(#green)"/>
-    <path d="M290 745H332" stroke="#1e7a4e" marker-end="url(#green)"/>
-    <path d="M540 745H582" stroke="#1e7a4e" marker-end="url(#green)"/>
-    <!-- Nano answers to decision core -->
-    <path d="M630 820V872" stroke="#1e7a4e" marker-end="url(#green)"/>
-    <!-- 4: seal escalation up to the SDK -->
-    <path d="M315 880V618" stroke="#161311" marker-end="url(#ink)"/>
-    <!-- 5: sync -->
-    <path d="M1000 1000H1090V712H1132" stroke="#554c46" stroke-dasharray="9 7" marker-end="url(#grey)"/>
-    <!-- Auth to Firestore -->
-    <path d="M1490 710H1478" stroke="#554c46" marker-end="url(#grey)"/>
-    <!-- 6: receipt link -->
-    <path d="M1480 862V952" stroke="#a3330a" marker-end="url(#ink)"/>
+    <path d="M390 348H432" stroke="#161311" marker-end="url(#ink)"/>
+    <path d="M720 396V442" stroke="#161311" marker-end="url(#ink)"/>
+    <path d="M1000 490H1062V340H1132" stroke="#2b4fc9" marker-end="url(#blue)"/>
+    <path d="M1480 380V412" stroke="#2b4fc9" marker-end="url(#blue)"/>
+    <path d="M1140 530H1008" stroke="#2b4fc9" marker-end="url(#blue)"/>
+    <path d="M800 560V612" stroke="#1e7a4e" marker-end="url(#green)"/>
+    <path d="M290 670H332" stroke="#1e7a4e" marker-end="url(#green)"/>
+    <path d="M540 670H582" stroke="#1e7a4e" marker-end="url(#green)"/>
+    <path d="M630 720V782" stroke="#1e7a4e" marker-end="url(#green)"/>
+    <path d="M315 790V568" stroke="#161311" marker-end="url(#ink)"/>
+    <path d="M1000 865H1090V613H1132" stroke="#554c46" stroke-dasharray="9 7" marker-end="url(#grey)"/>
+    <path d="M1490 613H1478" stroke="#554c46" marker-end="url(#grey)"/>
+    <path d="M1480 748V860" stroke="#a3330a" marker-end="url(#rust)"/>
   </g>
 </svg>
-<span class="lbl" style="left:1150px;top:540px;display:none"></span>
-<span class="lbl" style="left:1012px;top:578px">checks and answers (JSON)</span>
-<span class="lbl" style="left:640px;top:836px">yes, no, unsure</span>
-<span class="lbl" style="left:1494px;top:895px">receipt link</span>
-<span class="badge" style="left:1062px;top:430px">1</span>
-<span class="badge" style="left:770px;top:638px">2</span>
-<span class="badge" style="left:565px;top:712px">3</span>
-<span class="badge" style="left:315px;top:850px">4</span>
-<span class="badge" style="left:1090px;top:860px">5</span>
-<span class="badge" style="left:1480px;top:900px">6</span>
+<span class="lbl" style="left:1012px;top:538px">checks</span>
+<span class="lbl" style="left:640px;top:736px">yes, no, unsure</span>
+<span class="badge" style="left:1062px;top:415px">1</span>
+<span class="badge" style="left:770px;top:588px">2</span>
+<span class="badge" style="left:565px;top:640px">3</span>
+<span class="badge" style="left:290px;top:592px">4</span>
+<span class="badge" style="left:1090px;top:740px">5</span>
+<span class="badge" style="left:1480px;top:800px">6</span>
 
 <div class="foot2">
   <div class="legend">
-    <span><i style="border-color:#2b4fc9"></i>Cloud call, App Check protected</span>
-    <span><i style="border-color:#1e7a4e"></i>On device, free and offline</span>
-    <span><i style="border-color:#554c46;border-top-style:dashed"></i>Data sync</span>
+    <span><i style="border-color:#2b4fc9"></i>Cloud, App Check protected</span>
+    <span><i style="border-color:#1e7a4e"></i>On device</span>
+    <span><i style="border-color:#554c46;border-top-style:dashed"></i>Sync</span>
   </div>
   <span class="tag">Every promise deserves proof.</span>
 </div>

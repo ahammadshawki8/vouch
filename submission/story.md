@@ -1,5 +1,19 @@
 # Vouch: every promise deserves proof
 
+> ## "This is not what I asked for."
+
+Nadia sent those seven words on her mother's birthday, with a photo of a white mug.
+
+She *had* ordered a white mug. Then, three minutes later, in the same chat, she changed her mind: *"wait, actually make it the pink marble one. not the white."* One line, sent at 9:09 at night, into a seller's inbox of forty conversations.
+
+Rumi makes those mugs by hand and sells them through Facebook and WhatsApp. No shop, no catalogue, no barcode: every order is a chat. At one in the morning, on her bedroom floor with thirty open boxes, she packed from memory. The line that mattered most was the one she scrolled past.
+
+Rumi lost the mug, the courier fee both ways, and a customer for good. Nadia lost something no refund gives back: the gift she had planned.
+
+Nobody was careless. **A barcode can tell you what a product is. It cannot tell you what the customer asked for.** We built Vouch so that the line that matters most is never the one that gets missed.
+
+---
+
 **Vouch turns a customer's chat into a checklist the parcel has to pass, then watches the box while you pack, so a small seller never ships the wrong thing again.**
 
 A seller pastes the conversation: screenshots, voice notes, half-sentences and typos, the customer changing her mind halfway through. Gemini in the cloud reads it once and writes the final order as small yes or no checks. Gemini Nano runs those checks on the seller's own laptop, on every settled camera frame, for free and without internet. Plain code, not a model, decides when the parcel may be sealed. Then the customer gets a link with the sealed photo and every check, before the parcel even arrives.
@@ -21,20 +35,6 @@ A seller pastes the conversation: screenshots, voice notes, half-sentences and t
 ![Vouch in four steps: paste the chat, Vouch builds the checklist, pack in front of the camera, the customer gets proof](https://ahammadshawki8.github.io/panaroma/files/20536569-2445-4707-9f28-c1b7ac7f7a27.gif)
 
 *Vouch in four steps: the chat, the checklist, the packing table, the proof.*
-
-## The mug that was never ordered
-
-It is past one in the morning, and Rumi is still on her bedroom floor with thirty open boxes. She makes ceramic mugs and sells them through a Facebook page and WhatsApp. There is no shop, no catalogue and no barcode. Every order is a chat.
-
-At 9:06 that evening, Nadia asked for one white mug, two spoons and a coffee sachet. It was a gift for her mother. At 9:09, she changed her mind in the way people really write: *"wait, actually make it the pink marble one. not the white."* At 9:10 she added a thank-you card, and asked for nothing else in the box.
-
-Rumi read that chat once, between forty others. At 1 a.m. she packed from memory. The white mug went in.
-
-Four days later, Nadia's mother unwrapped the wrong gift. Nadia sent one message, "this is not what I asked for", and never ordered again. Rumi paid for the courier both ways, refunded the mug, and lost a customer for good.
-
-Nobody here was careless. Rumi is one person doing the work of a whole warehouse, with none of its tools. A barcode can tell you what a product is. **It cannot tell you what the customer asked for.**
-
-**We built Vouch for Rumi, and for every customer like Nadia who just wants what she asked for.**
 
 ## Inspiration
 
