@@ -182,7 +182,11 @@ Vouch has its own identity: a tape-tick mark, Funnel Display and Funnel Sans, a 
 - **Design:** a seller who has never heard of a model can use it. Plain words, one button per step, an onboarding journey, a live favicon, and a seal moment, on desktop and phone.
 - **Impact:** it closes the trust gap in a trillion-dollar way of shopping, for one-person shops that warehouses' tools never reached. It works offline and costs nothing per look.
 - **Originality:** hybrid inference as a compiler and a runtime, not a fallback. The big model writes and rewrites the small model's questions, tests them, and routes each check to where it is most reliable.
-- **Best Web:** everything runs in a browser tab, including the on-device model.
+- **Best Web/Chrome App:** Vouch is a Chrome app through and through, with nothing to install.
+  - **Gemini Nano runs inside Chrome** through Chrome's built-in AI, so the packing table works offline, at no cost per look.
+  - **The whole packing table is the open web:** the webcam through `getUserMedia`, the motion gate on a canvas, the chat and photos kept in IndexedDB, and screen changes animated with the View Transitions API.
+  - **Even the browser tab shows the parcel:** its icon turns green or red with the checks, so the seller can glance at it from across the table.
+  - **The customer needs nothing but a link:** the receipt opens in any browser, on any phone.
 
 ## What makes Vouch different
 
