@@ -8,6 +8,7 @@ import { go } from "../router";
 import { DotArrow, Sticker } from "../components/Brand";
 import { DEMO_CHAT, DEMO_TITLE, demoSources, takeDemo } from "../lib/demo";
 import { LoopVideo } from "../components/LoopVideo";
+import { friendlyError } from "../lib/errors";
 
 const KIND_TEXT: Record<SourceKind, string> = {
   screenshot: "Chat screenshot",
@@ -60,7 +61,7 @@ export function NewOrder() {
       try {
         added.push(await fileToSource(f, `S${counter.current++}`));
       } catch (e) {
-        setError(e instanceof Error ? e.message : String(e));
+        setError(friendlyError(e));
       }
     }
     setFiles((prev) => [...prev, ...added]);
@@ -93,7 +94,7 @@ export function NewOrder() {
       sessionStorage.setItem(`warnings:${order.id}`, JSON.stringify(result.warnings));
       go({ name: "review", id: order.id });
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(friendlyError(e));
       setBusySince(null);
     }
   };

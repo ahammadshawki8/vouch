@@ -3,6 +3,7 @@ import type { Order, TestSuite } from "../core/types";
 import { VALIDATION_REPEATS } from "../core/validation";
 import { useDeviceStatus } from "../ai/device";
 import { plannedLooks, validateProbes, type ValidationProgress } from "../ai/validateProbes";
+import { friendlyError } from "../lib/errors";
 
 /**
  * Review screen step: test the on-device questions on the product photos before packing.
@@ -23,7 +24,7 @@ export function QuestionTest({ order, onDone }: { order: Order; onDone: (suite: 
     try {
       await onDone(await validateProbes(order.sources, suite, setProgress));
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(friendlyError(e));
     } finally {
       setProgress(null);
     }

@@ -15,6 +15,7 @@ import { overrideAll, stableVerdicts, type SmoothingState } from "../core/smooth
 import { groupProbes, runProbes } from "../ai/probeRunner";
 import { escalate } from "../ai/escalate";
 import { newId, repo } from "../data/repo";
+import { friendlyError } from "../lib/errors";
 
 /** What the seal is doing right now, for the pack station to show. */
 export type SealStage =
@@ -109,7 +110,7 @@ export async function runSealChecks({
       } catch (e) {
         // A failed look counts as unsure for every test on it.
         frames.push({});
-        error ??= e instanceof Error ? e.message : String(e);
+        error ??= friendlyError(e);
       }
     }
   }

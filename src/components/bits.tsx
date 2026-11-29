@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Oracle, OrderStatus } from "../core/types";
 import { prepareDeviceModel, useDeviceStatus } from "../ai/device";
 import { firebaseConfigured } from "../firebase/app";
+import { friendlyError } from "../lib/errors";
 
 export function OracleTag({ oracle }: { oracle: Oracle }) {
   const text = oracle === "DEVICE" ? "On device" : oracle === "CLOUD" ? "Cloud" : "You confirm";
@@ -30,7 +31,7 @@ export function DeviceStatus() {
     try {
       await prepareDeviceModel();
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(friendlyError(e));
     }
   };
 

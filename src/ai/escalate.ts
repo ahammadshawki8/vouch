@@ -1,3 +1,4 @@
+import { friendlyError } from "../lib/errors";
 import type { Source, Test } from "../core/types";
 import { runProbes, type ReferenceImage } from "./probeRunner";
 
@@ -44,7 +45,7 @@ export async function escalate(tests: Test[], frame: string, sources: Source[]):
     if (r.status === "fulfilled") Object.assign(answers, r.value.answers);
     else {
       failed.push(tests[i].id);
-      error ??= r.reason instanceof Error ? r.reason.message : String(r.reason);
+      error ??= friendlyError(r.reason);
     }
   });
   return { answers, failed, error };

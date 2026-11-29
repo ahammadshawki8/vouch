@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="poster.css">
+<style>
+h1 { font-size: 80px; }
+.flow { margin-top: 70px; display: grid; grid-template-columns: 1fr 46px 1fr 46px 1fr 46px 1fr 46px 1fr; }
+.node { background: var(--card); border-radius: 28px; padding: 30px 26px 32px; box-shadow: inset 0 0 0 2px var(--line); display: flex; flex-direction: column; gap: 18px; }
+.node h3 { font-family: "D"; font-weight: 760; font-size: 38px; line-height: 1.02; letter-spacing: -0.03em; }
+.node p { font-size: 24px; line-height: 1.3; color: var(--ink-2); }
+.node.dark { background: var(--ink); color: var(--paper); box-shadow: none; }
+.node.dark p { color: #d8ccc2; }
+.node.dark .pill { background: #2c2622; color: var(--paper); }
+.node.orange { background: var(--signal); color: #fff; box-shadow: none; }
+.node.orange p { color: #fff3ec; }
+.node.orange .pill { background: #fff; color: var(--ink); }
+.arrow { display: grid; place-items: center; }
+.arrow svg { width: 36px; }
+.sdk { margin-top: 42px; font-size: 26px; color: var(--ink-2); }
+.sdk b { color: var(--ink); }
+</style></head>
+<body><span class="tape"></span>
+<div class="brand"><svg viewBox="0 0 64 64"><g fill="#FF5B1F"><polygon points="14.2,31.8 31.1,48.6 22.6,57.0 5.8,40.2"/><polygon points="19.4,46.2 49.4,10.2 50.1,14.0 55.0,12.9 54.7,17.8 58.6,17.8 28.6,53.8"/></g></svg>vouch</div>
+<p class="kicker">How it works</p>
+<h1>The cloud compiles once. The device checks every frame. Code decides.</h1>
+<div class="flow">
+  <div class="node"><span class="pill code"><i></i>The chat</span><h3>Screenshots, voice notes, any language</h3><p>Including the change halfway through.</p></div>
+  <div class="arrow"><svg viewBox="0 0 40 20"><path d="M0 10h34M26 2l9 8-9 8" fill="none" stroke="#161311" stroke-width="3"/></svg></div>
+  <div class="node"><span class="pill cloud"><i></i>Cloud, once</span><h3>Gemini writes the checks</h3><p>The final order as typed checks and simple yes or no questions.</p></div>
+  <div class="arrow"><svg viewBox="0 0 40 20"><path d="M0 10h34M26 2l9 8-9 8" fill="none" stroke="#161311" stroke-width="3"/></svg></div>
+  <div class="node"><span class="pill device"><i></i>On device</span><h3>Gemini Nano checks the box</h3><p>Questions can be tested on the product photos first. Free per look, works offline.</p></div>
+  <div class="arrow"><svg viewBox="0 0 40 20"><path d="M0 10h34M26 2l9 8-9 8" fill="none" stroke="#161311" stroke-width="3"/></svg></div>
+  <div class="node dark"><span class="pill"><i></i>Plain code</span><h3>Pass, fail or unsure</h3><p>2 of 3 looks must agree. Unsure always blocks the parcel.</p></div>
+  <div class="arrow"><svg viewBox="0 0 40 20"><path d="M0 10h34M26 2l9 8-9 8" fill="none" stroke="#161311" stroke-width="3"/></svg></div>
+  <div class="node orange"><span class="pill"><i></i>Seal and proof</span><h3>Sealed, then sent</h3><p>A final look, a cloud double-check, a receipt link for the customer.</p></div>
+</div>
+<p class="sdk">One SDK routes every call: <b>Firebase AI Logic hybrid inference</b>. ONLY_IN_CLOUD to compile and re-check, ONLY_ON_DEVICE to check.</p>
+<div class="foot"><span>Built on Firebase AI Logic, Gemini, Gemini Nano in Chrome, App Check, Firestore, Authentication and Hosting.</span><span class="tag">Every promise deserves proof.</span></div>
+</body></html>

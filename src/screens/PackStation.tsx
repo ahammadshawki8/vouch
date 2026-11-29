@@ -18,6 +18,7 @@ import { go } from "../router";
 import { resetTab, setTabState } from "../lib/favicon";
 import { DEMO_SCENES, demoPhoto, type DemoScene } from "../lib/demo";
 import { LoopVideo } from "../components/LoopVideo";
+import { friendlyError } from "../lib/errors";
 
 function stateWord(t: Test, v: Verdict, online: boolean): string {
   if (v === "ATTESTED") return "Confirmed";
@@ -210,7 +211,7 @@ export function PackStation({ id }: { id: string }) {
       result = await sealParcel({ order, smoothing: loop.smoothing, capture, where, online, onStage: setStage });
     } catch (e) {
       setStage(null);
-      setSealError(`The seal did not finish: ${e instanceof Error ? e.message : String(e)}`);
+      setSealError(`The seal did not finish. ${friendlyError(e)}`);
       return;
     }
     setStage(null);

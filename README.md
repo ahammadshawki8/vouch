@@ -102,6 +102,7 @@ public/        icons, demo parcel photos, how-to animations
 - `BUILD_PLAN.md`: the tiered build checklist, with what each tier delivered
 - `HANDOVER.md`: current state, demo script, deploy and where everything lives
 - `bench/RESULTS.md`, `bench/DATASET.md`: benchmark method, results and photo set
+- `submission/story.md`: the Devpost story; posters, GIFs and their sources in `submission/media/`
 
 ## Credits
 

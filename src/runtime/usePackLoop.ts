@@ -7,6 +7,7 @@ import { runProbes } from "../ai/probeRunner";
 import type { CallRecord } from "../ai/callLog";
 import { captureJpeg, captureThumb, type FrameSource } from "./camera";
 import { DEFAULT_MOTION, DEVICE_MOTION, frameDiff, initialMotion, stepMotion, toGray, type MotionState } from "./motion";
+import { friendlyError } from "../lib/errors";
 
 const SAMPLE_MS = 200;
 const FLASH_MS = 800;
@@ -44,6 +45,10 @@ export function usePackLoop(
   const idsKey = suite?.tests.map((t) => t.id).join("|") ?? "";
   const ids = useMemo(() => (idsKey ? idsKey.split("|") : []), [idsKey]);
   const probes = useMemo(() => (suite ? deviceProbes(suite) : []), [suite]);
+  const deviceIds = useMemo(
+    () => suite?.tests.filter((t) => t.oracle === "DEVICE" && t.probes.length > 0).map((t) => t.id) ?? [],
+    [suite],
+  );
 
   const [smoothing, setSmoothing] = useState(() => initialSmoothing(ids));
   const [motion, setMotion] = useState<MotionState["phase"]>("settling");
@@ -90,7 +95,7 @@ export function usePackLoop(
       setChecks((n) => n + 1);
       setError(null);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(friendlyError(e));
     } finally {
       inFlight.current = false;
       setChecking(false);
@@ -108,7 +113,12 @@ export function usePackLoop(
       prevGray.current = gray;
       const prev = motionRef.current;
       const { state, fire } = stepMotion(prev, diff, performance.now(), where === "device" ? DEVICE_MOTION : DEFAULT_MOTION);
-      if (fire && inFlight.current) {
+      // In the cloud every look is a paid, rate-limited call: once every check has settled, look
+      // again only when the scene changes. On the device looks are free, so the heartbeat stays.
+      const idle = fire && !prev.dirty && where === "cloud" && settled(smoothingRef.current, deviceIds);
+      if (idle) {
+        motionRef.current = { ...state, lastCheckAt: prev.lastCheckAt };
+      } else if (fire && inFlight.current) {
         // A look is still running on the old picture: keep the change pending so it gets its own look.
         motionRef.current = { ...state, dirty: prev.dirty, lastCheckAt: prev.lastCheckAt };
       } else {
@@ -118,7 +128,7 @@ export function usePackLoop(
       setMotion(state.phase);
     }, SAMPLE_MS);
     return () => window.clearInterval(timer);
-  }, [enabled, source, runCheck, where]);
+  }, [enabled, source, runCheck, where, deviceIds]);
 
   const confirm = useCallback((testId: string) => {
     const next = attest(smoothingRef.current, testId);
@@ -155,4 +165,12 @@ export function usePackLoop(
     adopt,
     reset,
   };
+}
+
+/** Every device check has agreed with itself on its last two looks, so another look adds nothing. */
+function settled(state: SmoothingState, ids: string[]): boolean {
+  return ids.every((id) => {
+    const h = state.tracks[id]?.history ?? [];
+    return h.length >= 2 && h[h.length - 1] === h[h.length - 2] && h[h.length - 1] !== "UNCERTAIN";
+  });
 }

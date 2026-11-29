@@ -157,5 +157,6 @@ Nov 29. Details in HANDOVER.md, "Tier 10 changes".
 ## After the build (not in the 50/50 split)
 - [ ] Video (Ashfaq), 3:00 or less, public on YouTube
 - [x] README (Shawki, Nov 29)
-- [ ] Devpost writeup (Shawki)
+- [x] Devpost story (Shawki, Nov 30): `submission/story.md`, media hosted on Panaroma
+- [ ] Devpost form filled and submitted
 - [ ] Submit by Nov 30, 12:00 PM PT

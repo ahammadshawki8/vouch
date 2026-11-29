@@ -7,6 +7,7 @@ import { markSetupDone, queueDemo } from "../lib/demo";
 import { DotArrow } from "../components/Brand";
 import { CheckIcon } from "../components/Icons";
 import { LoopVideo } from "../components/LoopVideo";
+import { friendlyError } from "../lib/errors";
 
 type StepId = "browser" | "nano" | "camera" | "start";
 type StepState = "done" | "warn" | "now" | "todo";
@@ -48,7 +49,7 @@ export function Setup() {
     try {
       await prepareDeviceModel();
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(friendlyError(e));
     }
   };
 
