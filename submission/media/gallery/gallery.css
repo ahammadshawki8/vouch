@@ -1,0 +1,14 @@
+@font-face { font-family: "D"; src: url(../posters/display.woff2) format("woff2"); font-weight: 300 800; }
+@font-face { font-family: "S"; src: url(../posters/sans.woff2) format("woff2"); font-weight: 300 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1280px; }
+body { background: #f8f0e9; color: #161311; font-family: "S", sans-serif; position: relative; overflow: hidden; }
+.brand { position: absolute; left: 90px; top: 70px; display: flex; align-items: center; gap: 12px; font-family: "D"; font-weight: 800; font-size: 36px; letter-spacing: -0.03em; }
+.brand svg { width: 42px; height: 42px; }
+.kicker { position: absolute; left: 90px; top: 150px; font-size: 28px; font-weight: 650; color: #554c46; }
+h1 { position: absolute; left: 90px; top: 188px; font-family: "D"; font-weight: 790; font-size: 92px; line-height: 0.95; letter-spacing: -0.045em; }
+.tag { position: absolute; right: 90px; bottom: 56px; font-family: "D"; font-weight: 700; font-size: 30px; letter-spacing: -0.02em; }
+.cap { position: absolute; left: 90px; bottom: 60px; font-size: 24px; color: #8b8078; }
+.tape { position: absolute; right: -70px; top: 70px; width: 430px; height: 48px; background: #ff5b1f; transform: rotate(8deg); }
+.shot { position: absolute; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 70px rgba(22, 19, 17, 0.18), 0 0 0 1px rgba(22, 19, 17, 0.06); background: #fff; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
