@@ -2,7 +2,7 @@
 
 Deadline: Nov 30, 2026, 2:00 PM PT. Internal deadline: Nov 30, 12:00 PM PT.
 
-Status on Nov 29: Parts A and B are done; Tier 10 is done except the final deploy. Next: deploy, record the video, write the Devpost submission.
+Status on Nov 29: Parts A and B are done; Tier 10 is done and deployed. Next: record the video, write the Devpost submission.
 Strategy and pitch: see `vouch_initial_plan.md`.
 
 ## Ownership
@@ -151,7 +151,8 @@ Nov 29. Details in HANDOVER.md, "Tier 10 changes".
 - [x] First load 311 KB to about 105 KB gzipped (code split), GIFs replaced by video (3 MB to about 330 KB)
 - [x] Removed unused code (console dev helpers, drawn demo box, unused photo and CSS); docs and scripts brought up to date
 - [x] Repo hygiene: no secrets in git, license present, no decorative unicode
-- [ ] Deploy the Tier 10 build (`npm run deploy`) and run the demo script on the live site, online and offline
+- [x] Deploy the Tier 10 build (Nov 29, https://vouch-9315d.web.app): new bundle served, demo order compiled on the live site with App Check
+- [ ] Seal offline on the live site (not yet tested)
 
 ## After the build (not in the 50/50 split)
 - [ ] Video (Ashfaq), 3:00 or less, public on YouTube
