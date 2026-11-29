@@ -7,8 +7,7 @@ import { DotArrow, Sticker } from "../components/Brand";
 
 /**
  * The technology Vouch runs on, in the order a parcel meets it.
- * Only list what the shipped build uses. (Part B: add Cloud Firestore, Firebase Authentication
- * and Firebase Hosting here when they are live.)
+ * Only list what the shipped build uses. (Tier 9: add Firebase Hosting here when it is live.)
  */
 const TECH: { name: string; by: string; role: string; where: "cloud" | "device" | "both" }[] = [
   {
@@ -33,6 +32,18 @@ const TECH: { name: string; by: string; role: string; where: "cloud" | "device" 
     name: "Firebase App Check",
     by: "Firebase, with Fraud Defense",
     role: "Only the real Vouch app can call the Gemini endpoint. Enforced on Firebase AI Logic.",
+    where: "cloud",
+  },
+  {
+    name: "Cloud Firestore",
+    by: "Firebase",
+    role: "Keeps checklists and receipts in sync, with offline persistence: sealing works without a connection and syncs later.",
+    where: "both",
+  },
+  {
+    name: "Firebase Authentication",
+    by: "Firebase",
+    role: "Anonymous sign-in, so each seller owns their orders without making an account.",
     where: "cloud",
   },
 ];
@@ -214,6 +225,7 @@ export function Engine() {
             <span className="oracle cloud">Sent to the cloud</span>
             <ul>
               <li>The customer chat and product photos, once, to build the checks</li>
+              <li>Checklists, order status and receipts, synced to Firestore and readable only by you, except receipts, which open by their link</li>
               <li>When you seal and only when online: one frame for checks marked for the cloud or still unsure, with the shop photos for those checks</li>
             </ul>
           </div>
@@ -221,7 +233,7 @@ export function Engine() {
             <span className="oracle device">Stays on this device</span>
             <ul>
               <li>The live camera feed and every on-device check</li>
-              <li>Your orders and receipts, stored in this browser</li>
+              <li>The chat, screenshots, product photos and voice notes you add to an order</li>
             </ul>
           </div>
         </div>

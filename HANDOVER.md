@@ -5,7 +5,7 @@ Read this, then `BUILD_PLAN.md` for the checklist. `vouch_initial_plan.md` has t
 
 ## State in one paragraph
 
-Part A is done. The whole seller journey works end to end with real models: a chat goes to Gemini in the cloud and comes back as a typed checklist, Gemini Nano checks the box on the device, plain code decides, the parcel is sealed and the customer gets a receipt. The site has its brand, a landing page, an onboarding journey, an Under the hood page, a demo box and full mobile layouts. 69 unit tests pass, the build passes. Part B so far: question validation (Tier 5) and the seal with cloud re-checks (Tier 6) are done. Left: Firestore sync, the benchmark and the deploy.
+Part A is done. The whole seller journey works end to end with real models: a chat goes to Gemini in the cloud and comes back as a typed checklist, Gemini Nano checks the box on the device, plain code decides, the parcel is sealed and the customer gets a receipt. The site has its brand, a landing page, an onboarding journey, an Under the hood page, a demo box and full mobile layouts. 85 unit tests pass, the build passes. Part B so far: question validation (Tier 5) and the seal with cloud re-checks (Tier 6) are done. Left: Firestore sync, the benchmark and the deploy.
 
 ## Run it
 
@@ -13,7 +13,7 @@ Part A is done. The whole seller journey works end to end with real models: a ch
 npm install
 # get .env.local from Shawki (it is not in git), put it in the repo root
 npm run dev          # http://localhost:5173
-npm test             # 69 unit tests
+npm test             # 85 unit tests
 npm run build        # type check + production build
 ```
 
@@ -35,7 +35,9 @@ Dev console helpers (dev builds only): `await vouchSeed()` adds a reference orde
 | Firebase AI Logic | Gemini Developer API, App Check **enforced** |
 | App Check | Fraud Defense (reCAPTCHA Enterprise) key, allowed domains: `localhost`, `vouch-9315d.web.app`, `vouch-9315d.firebaseapp.com` |
 | Cloud model | `gemini-3.5-flash-lite` for compile and cloud checks (override with `VITE_COMPILER_MODEL`, `VITE_CHECK_MODEL`) |
-| Not set up yet | Firestore, Authentication, Hosting (all Part B) |
+| Authentication | Anonymous sign-in enabled (Nov 29) |
+| Firestore | **Not created yet**: needs the project owner (Ashfaq's account lacks permission). Then `firebase deploy --only firestore:rules` |
+| Not set up yet | Hosting (Tier 9) |
 
 If App Check rejects calls on a new machine: run on `localhost` (already allowed) or register a debug token in App Check and put it in `VITE_APPCHECK_DEBUG_TOKEN`. The Firebase console only saves a debug token after you press Done.
 
@@ -71,7 +73,11 @@ If App Check rejects calls on a new machine: run on `localhost` (already allowed
 | `src/ai/escalate.ts` | Cloud re-check at seal: one call per test with its reference product photos, in parallel |
 | `src/runtime/seal.ts` | `sealParcel`: final check on fresh frames, cloud re-check, `overrideAll`, gate, receipt, order marked vouched |
 | `src/runtime/motion.ts`, `camera.ts` | Motion gate (tested), camera and still-image capture |
-| `src/data/repo.ts` | `Repo` interface, IndexedDB `localRepo`, `setRepo()`. **Tier 7 swaps in Firestore** |
+| `src/data/repo.ts` | `Repo` interface, IndexedDB `localRepo`, `setRepo()` |
+| `src/data/firestoreRepo.ts` | Firestore `Repo`, set in `main.tsx`: anonymous sign-in, offline cache, writes not awaited on the server, sources kept in IndexedDB, one-time upload of older local orders |
+| `src/data/fastRead.ts` | Reads give the server 2.5 s, then use the cache. Without it a read waited 1 to 15+ s while the backend was unreachable |
+| `src/core/cloudRecords.ts` | What goes to Firestore (pure, tested): orders without sources, receipts with allowed fields only, customer flags |
+| `firestore.rules` | Orders owner-only; receipts readable by id, never listable, written by the seller; a customer may add one flag |
 | `src/lib/demo.ts` | Sample chat, demo box drawing, first-run flags |
 | `src/lib/photos.ts` | Unsplash photos (free license) with credits |
 | `src/lib/favicon.ts` | Tab icon turns green or red with the parcel |
@@ -97,7 +103,7 @@ If App Check rejects calls on a new machine: run on `localhost` (already allowed
 
 1. **Tier 5 validation. Done Nov 28.** Review screen "Test the questions". On Nano the sample order moved one notebook check to the cloud after a failed rewrite.
 2. **Tier 6 seal and cloud re-check. Done Nov 28.** Pressing Seal: up to 3 fresh frames on the device (2 must agree), then CLOUD tests and anything still UNCERTAIN go to cloud Gemini with the frame and the test's product photos, then the gate. Offline those tests stay UNCERTAIN; the pack station shows which checks need the internet and the Seal button stays off.
-3. **Tier 7 Firestore.** Implement `Repo` with Firestore (offline persistence on), call `setRepo()` in `main.tsx`. Receipts public by unguessable id, never copy `order.sources` into them. Then add Firestore, Authentication and Hosting to the `TECH` list in `src/screens/Engine.tsx` (it only lists what is live).
+3. **Tier 7 Firestore. Code done Nov 29, waiting on the database.** Firestore `Repo` with offline persistence, anonymous sign-in, public receipts, customer flags, rules. Voice notes verified end to end. Left: the owner creates the Firestore database, deploy `firestore.rules`, then run the end-to-end check (seller saves, receipt opens on another browser, a stranger is denied, the flag reaches Orders).
 4. **Tier 8 benchmark.** Real photos of real items. Configurations A to E from `vouch_initial_plan.md`. `callLog` already records source and latency.
 5. **Tier 9 deploy.** `firebase deploy --only hosting` with `dist/`. Test on a fresh Chrome profile with the flag on.
 
@@ -113,6 +119,7 @@ If App Check rejects calls on a new machine: run on `localhost` (already allowed
 ## Known gaps
 
 - A CLOUD test's verdict on the checklist comes from the last seal attempt and does not update live; it is always checked again on the next seal.
-- Orders and receipts live in this browser only (IndexedDB) until Tier 7, so a receipt link does not open on another device yet.
+- Until the Firestore database exists, orders and receipts sit in this browser's Firestore cache, so a receipt link does not open on another device yet. They upload by themselves once it exists.
+- Every read waits up to 2.5 s for the server while the database is missing.
 - Voice notes are wired but not tested end to end.
 - Photos on the landing page load from the Unsplash CDN, so the landing page needs internet. The packing tools do not.

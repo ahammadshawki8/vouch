@@ -24,9 +24,8 @@ export function ReceiptView({ id }: { id: string }) {
 
   const flag = async () => {
     if (!receipt) return;
-    const next = { ...receipt, flagged: { at: Date.now(), note: note.trim() } };
-    await repo().saveReceipt(next);
-    setReceipt(next);
+    const next = await repo().flagReceipt(receipt.id, note);
+    if (next) setReceipt(next);
     setReporting(false);
   };
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Order, Source, SourceKind } from "../core/types";
 import { compileOrder } from "../ai/compiler";
 import { firebaseConfigured } from "../firebase/app";
-import { dataUrl, fileToSource, textSource } from "../lib/files";
+import { dataUrl, fileToSource, textSource, AUDIO_PICKER } from "../lib/files";
 import { newId, repo } from "../data/repo";
 import { go } from "../router";
 import { DotArrow, Sticker } from "../components/Brand";
@@ -152,7 +152,7 @@ export function NewOrder() {
             <input
               ref={input}
               type="file"
-              accept="image/*,audio/*,.txt"
+              accept={`image/*,audio/*,${AUDIO_PICKER},.txt`}
               multiple
               hidden
               onChange={(e) => {

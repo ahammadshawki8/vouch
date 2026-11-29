@@ -117,12 +117,13 @@ Done Nov 28. Pure decisions in `src/core/escalation.ts` (tested), model calls in
 - [x] On approval: create the receipt record and trigger the seal moment (done in Part A, `src/runtime/seal.ts`)
 
 ### Tier 7. Persistence, auth, sync, receipts
-- [ ] Firebase Auth (anonymous or Google) for sellers
-- [ ] Firestore with offline persistence replaces the local repository (same interface)
-- [ ] Public receipt documents with unguessable ids, items and verdicts only, no chat text or personal data
-- [ ] Firestore security rules: sellers own their orders; receipts are public read, owner write
-- [ ] Customer "Something is not right" writes a flag back to the order
-- [ ] Voice notes: the upload and compiler path exist (audio goes to the cloud as inlineData); test end to end with a real voice note and fix anything that breaks
+Code done Nov 29. Waiting on the project owner to create the Firestore database (Ashfaq's account cannot), then deploy `firestore.rules` and run the end-to-end check. Until then the app works from the Firestore cache and syncs once the database exists.
+- [x] Firebase Auth (anonymous) for sellers. Enabled in the console, sign-in verified
+- [ ] Firestore with offline persistence replaces the local repository (same interface). Code in `src/data/firestoreRepo.ts`; verify once the database exists
+- [ ] Public receipt documents with unguessable ids, items and verdicts only, no chat text or personal data. Code and rules done; verify once the database exists
+- [ ] Firestore security rules: sellers own their orders; receipts are public read, owner write. `firestore.rules` written; deploy and verify
+- [ ] Customer "Something is not right" writes a flag back to the order. Flag on the receipt, shown on Orders; verify once the database exists
+- [x] Voice notes: tested end to end Nov 29 with a voice note as .opus (WhatsApp) and .m4a (iPhone): the change in the note became a change, an ATTRIBUTE and an ABSENCE test. Files with no browser type are recognised by extension
 
 ### Tier 8. Benchmark
 - [ ] Dataset: about 15 orders x about 7 labeled scenes, with planted faults (wrong color, missing, extra, replaced item left in, near-identical swap)

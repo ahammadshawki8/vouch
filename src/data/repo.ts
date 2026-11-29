@@ -1,9 +1,10 @@
 import { createStore, del, get, keys, set, getMany } from "idb-keyval";
 import type { Order, Receipt } from "../core/types";
+import { makeFlag } from "../core/cloudRecords";
 
 /**
- * Storage interface. Part A ships a local IndexedDB implementation so everything works offline.
- * Part B swaps in Firestore (with offline persistence) behind the same interface.
+ * Storage interface. `localRepo` keeps everything in this browser (IndexedDB). When Firebase is
+ * configured, main.tsx swaps in `firestoreRepo` (src/data/firestoreRepo.ts) behind the same interface.
  */
 export interface Repo {
   listOrders(): Promise<Order[]>;
@@ -12,22 +13,32 @@ export interface Repo {
   deleteOrder(id: string): Promise<void>;
   saveReceipt(receipt: Receipt): Promise<void>;
   getReceipt(id: string): Promise<Receipt | undefined>;
+  /** The customer says something is not right. Only adds the flag; returns the flagged receipt. */
+  flagReceipt(id: string, note: string): Promise<Receipt | undefined>;
 }
 
-const orders = createStore("vouch-orders", "orders");
-const receipts = createStore("vouch-receipts", "receipts");
+export const localOrders = createStore("vouch-orders", "orders");
+export const localReceipts = createStore("vouch-receipts", "receipts");
 
 export const localRepo: Repo = {
   async listOrders() {
-    const ids = (await keys(orders)) as string[];
-    const all = (await getMany<Order | undefined>(ids, orders)).filter((o): o is Order => Boolean(o));
+    const ids = (await keys(localOrders)) as string[];
+    const all = (await getMany<Order | undefined>(ids, localOrders)).filter((o): o is Order => Boolean(o));
     return all.sort((a, b) => b.updatedAt - a.updatedAt);
   },
-  getOrder: (id) => get<Order>(id, orders),
-  saveOrder: (order) => set(order.id, { ...order, updatedAt: Date.now() }, orders),
-  deleteOrder: (id) => del(id, orders),
-  saveReceipt: (r) => set(r.id, r, receipts),
-  getReceipt: (id) => get<Receipt>(id, receipts),
+  getOrder: (id) => get<Order>(id, localOrders),
+  saveOrder: (order) => set(order.id, { ...order, updatedAt: Date.now() }, localOrders),
+  deleteOrder: (id) => del(id, localOrders),
+  saveReceipt: (r) => set(r.id, r, localReceipts),
+  getReceipt: (id) => get<Receipt>(id, localReceipts),
+  async flagReceipt(id, note) {
+    const r = await get<Receipt>(id, localReceipts);
+    const flagged = makeFlag(note);
+    if (!r || !flagged || r.flagged) return r;
+    const next = { ...r, flagged };
+    await set(id, next, localReceipts);
+    return next;
+  },
 };
 
 let active: Repo = localRepo;

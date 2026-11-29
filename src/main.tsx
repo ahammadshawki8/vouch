@@ -8,6 +8,12 @@ import "./styles/photos.css";
 import "./styles/how.css";
 import "./styles/pages.css";
 import { App } from "./App";
+import { firebaseConfigured } from "./firebase/app";
+import { setRepo } from "./data/repo";
+import { firestoreRepo } from "./data/firestoreRepo";
+
+// Orders and receipts sync through Firestore when Firebase is configured; otherwise they stay in this browser.
+if (firebaseConfigured) setRepo(firestoreRepo);
 
 if (import.meta.env.DEV) {
   void import("./dev").then((m) => {

@@ -855,6 +855,14 @@ textarea {
   background: var(--pass-soft);
   color: var(--pass);
 }
+.status-tag.flagged {
+  background: var(--fail-soft);
+  color: var(--fail);
+}
+.flag-note {
+  color: var(--fail);
+  font-weight: 600;
+}
 .empty {
   border-radius: var(--r-lg);
   background: var(--card);

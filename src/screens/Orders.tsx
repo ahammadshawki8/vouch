@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Order } from "../core/types";
+import type { Order, Receipt } from "../core/types";
 import { repo } from "../data/repo";
 import { go, href, type Route } from "../router";
 import { StatusTag, timeAgo } from "../components/bits";
@@ -16,9 +16,23 @@ function destination(o: Order): Route {
 
 export function Orders() {
   const [orders, setOrders] = useState<Order[] | null>(null);
+  /** Customer flags from the receipts of sealed orders, by order id. */
+  const [flags, setFlags] = useState<Record<string, NonNullable<Receipt["flagged"]>>>({});
 
   useEffect(() => {
-    void repo().listOrders().then(setOrders);
+    void repo()
+      .listOrders()
+      .then(async (list) => {
+        setOrders(list);
+        const sealed = list.filter((o) => o.status === "vouched" && o.receiptId);
+        const receipts = await Promise.all(sealed.map((o) => repo().getReceipt(o.receiptId!)));
+        const found: Record<string, NonNullable<Receipt["flagged"]>> = {};
+        sealed.forEach((o, i) => {
+          const f = receipts[i]?.flagged;
+          if (f) found[o.id] = f;
+        });
+        setFlags(found);
+      });
   }, []);
 
   const waiting = orders?.filter((o) => o.status !== "vouched").length ?? 0;
@@ -74,13 +88,17 @@ export function Orders() {
                   <h3>{o.title}</h3>
                   <div className="meta">Updated {timeAgo(o.updatedAt)}</div>
                 </div>
-                <p className="muted hide-sm">{o.suite?.summary ?? "Not read yet"}</p>
+                {flags[o.id] ? (
+                  <p className="hide-sm flag-note">Customer: {flags[o.id].note}</p>
+                ) : (
+                  <p className="muted hide-sm">{o.suite?.summary ?? "Not read yet"}</p>
+                )}
                 <div className="count hide-sm">
                   {o.suite?.tests.length ?? 0}
                   <small>checks</small>
                 </div>
                 <div className="hide-sm">
-                  <StatusTag status={o.status} />
+                  {flags[o.id] ? <span className="status-tag flagged">Customer flagged</span> : <StatusTag status={o.status} />}
                 </div>
                 <span className="row-go" aria-hidden="true">
                   <ArrowIcon />

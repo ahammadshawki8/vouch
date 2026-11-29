@@ -1,0 +1,55 @@
+rules_version = '2';
+
+// Vouch security rules.
+// - Orders belong to the seller who created them (anonymous Firebase Auth uid in ownerId).
+// - Receipts are public by unguessable id: anyone with the link can read one, nobody can list them.
+//   Only the seller writes a receipt. A customer may add one flag, once, and nothing else.
+// - Receipts may only hold items, verdicts, the sealed photo and times: never the chat.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function ownedBy(data) {
+      return signedIn() && data.ownerId == request.auth.uid;
+    }
+
+    match /orders/{orderId} {
+      // A missing order reveals nothing, so reading one is allowed; it lets the app tell "new" from "not yours".
+      allow get: if resource == null || ownedBy(resource.data);
+      allow list: if signedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if ownedBy(request.resource.data)
+        && !("sources" in request.resource.data);
+      allow update: if ownedBy(resource.data) && ownedBy(request.resource.data)
+        && !("sources" in request.resource.data);
+      allow delete: if ownedBy(resource.data);
+    }
+
+    match /receipts/{receiptId} {
+      function receiptShape(data) {
+        return data.keys().hasOnly(["id", "orderId", "ownerId", "sealedAt", "photo", "items", "flagged"])
+          && data.id == receiptId
+          && data.items is list
+          && data.photo is string
+          && data.photo.size() < 900000;
+      }
+      function validFlag(data) {
+        return data.flagged.keys().hasOnly(["at", "note"])
+          && data.flagged.at is number
+          && data.flagged.note is string
+          && data.flagged.note.size() > 0
+          && data.flagged.note.size() <= 500;
+      }
+
+      allow get: if true;
+      allow list: if false;
+      allow create: if ownedBy(request.resource.data) && receiptShape(request.resource.data);
+      allow update: if (ownedBy(resource.data) && ownedBy(request.resource.data) && receiptShape(request.resource.data))
+        || (!("flagged" in resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["flagged"])
+          && validFlag(request.resource.data));
+      allow delete: if ownedBy(resource.data);
+    }
+  }
+}
