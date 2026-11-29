@@ -1,11 +1,49 @@
-# Handover: Part A to Part B
+# Handover
+
+## Part B to Part A
+
+From Ashfaq to Shawki, Nov 29, 2026. Part B is done and live at **https://vouch-9315d.web.app**.
+Checked on the live site in a fresh Chrome profile with Gemini Nano: sample order, pack station, seal, and the receipt link opened on a phone. 100 unit tests pass, the build passes, everything is pushed.
+
+### What Part B delivered
+
+| Tier | What | Commit |
+|---|---|---|
+| 5 | Question validation: every on-device question tested on the product photos, rewritten once, unreliable ones moved to the cloud | `9d47771` |
+| 6 | Seal: final check on up to 3 fresh frames on the device, then CLOUD and still-unsure checks go to cloud Gemini, then the gate. Offline those checks stay unsure and the pack station says which need the internet | `11a1ec0` |
+| 7 | Firestore with offline persistence, anonymous sign-in, public receipts by link, customer flag shown on Orders, security rules deployed. Voice notes (.opus, .m4a) verified end to end | `41c2207` |
+| 8 | Benchmarks: 21 chats in five languages and 18 photos of 3 real orders, configurations A to E. Dev page `#/bench`. Four bugs found and fixed | `8429907` |
+| 9 | Firebase Hosting with cache and security headers; the App Check debug token can never reach a production bundle | `5a1e873` |
+
+### Behaviour that changed since Part A (each one measured, details in `bench/RESULTS.md`)
+
+1. **Every COUNT check runs in the cloud.** On Gemini Nano the demo box pens were counted right 1 time in 5, so "Packed right" could never seal.
+2. **Every "nothing else in the box" check runs in the cloud** and names the order in the question ("Apart from one yellow notebook, two black pens, ... is there anything else?"). The old open question missed extra items.
+3. **Product photos are not sent with cloud re-checks.** With them, the cloud answered about the product photo instead of the parcel and let a wrong bottle through.
+4. **Compiler:** a quantity-only change needs no "must not be there" check, checks and questions are written in English whatever the chat language, and a change written in the customer's words matches its check through the quoted evidence.
+5. **Firestore reads** give the server 2.5 s and then use the local cache, so pages never hang on a slow connection.
+
+### Numbers for the README, Devpost and video
+
+- **Chats:** exact match 76% before the fixes, 90 to 100% after (three runs); every change and cancellation caught in every run after the fixes.
+- **Photos, run 2:** one open question to Nano caught 8 of 15 wrong parcels; compiled questions caught 14 of 15 (Nano alone, cloud only and Vouch alike). Vouch sealed 2 of 3 right parcels, cloud only 3 of 3. Cloud calls at seal came out about equal (2.7 and 2.8 per parcel).
+- **Honest framing:** compiling the chat into specific checks is what makes the difference. The hybrid matches cloud-only accuracy while every look during packing runs on the device, free and offline. It does not save cloud calls at seal on these orders. `bench/RESULTS.md` has the limits (18 photos, one table, one light).
+
+### Suggested for Tier 10
+
+- **Seller re-check button.** When Gemini Nano wrongly fails a check on a right parcel, the seller is stuck (benchmark run 2, order1). A button that asks the cloud to re-check that one row would fix it without weakening the gate. Sending every device failure to the cloud automatically let a wrong parcel through in our estimate, so keep it seller-triggered.
+- The production bundle is about 1 MB (310 KB gzip) since Firestore and Auth; code-split if load time matters on phones.
+- Test orders from verification live in Firestore under throwaway anonymous users; delete them from the console if you want a clean database.
+- Deploy: `npm run build`, then `firebase deploy --only hosting`. Rules: `firebase deploy --only firestore:rules`.
+
+## Part A to Part B
 
 From Shawki to Ashfaq, Nov 28, 2026. Deadline Nov 30, 2:00 PM PT (internal 12:00 PM PT).
 Read this, then `BUILD_PLAN.md` for the checklist. `vouch_initial_plan.md` has the pitch and the benchmark design.
 
 ## State in one paragraph
 
-Part A is done. The whole seller journey works end to end with real models: a chat goes to Gemini in the cloud and comes back as a typed checklist, Gemini Nano checks the box on the device, plain code decides, the parcel is sealed and the customer gets a receipt. The site has its brand, a landing page, an onboarding journey, an Under the hood page, a demo box and full mobile layouts. 99 unit tests pass, the build passes. Part B so far: question validation (Tier 5) and the seal with cloud re-checks (Tier 6) are done. Left: Firestore sync, the benchmark and the deploy.
+As of the Part A handover (Nov 28), with Part B notes added since. The whole seller journey works end to end with real models: a chat goes to Gemini in the cloud and comes back as a typed checklist, Gemini Nano checks the box on the device, plain code decides, the parcel is sealed and the customer gets a receipt. The site has its brand, a landing page, an onboarding journey, an Under the hood page, a demo box and full mobile layouts. 100 unit tests pass, the build passes. Part B (Tiers 5 to 9) is done: see Part B to Part A above.
 
 ## Run it
 
@@ -13,7 +51,7 @@ Part A is done. The whole seller journey works end to end with real models: a ch
 npm install
 # get .env.local from Shawki (it is not in git), put it in the repo root
 npm run dev          # http://localhost:5173
-npm test             # 99 unit tests
+npm test             # 100 unit tests
 npm run build        # type check + production build
 ```
 

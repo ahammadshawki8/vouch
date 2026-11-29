@@ -2,7 +2,7 @@
 
 Deadline: Nov 30, 2026, 2:00 PM PT. Internal deadline: Nov 30, 12:00 PM PT.
 
-Status on Nov 28: Part A is done and handed to Ashfaq. Suggested timing: Part B through Nov 29, handover back to Shawki by Nov 29 evening, finalize and record the video on the morning of Nov 30.
+Status on Nov 29: Part B is done, live at https://vouch-9315d.web.app, and handed back to Shawki (see the top of HANDOVER.md). Earlier: on Nov 28 Part A was done and handed to Ashfaq. Suggested timing: Part B through Nov 29, handover back to Shawki by Nov 29 evening, finalize and record the video on the morning of Nov 30.
 Strategy and pitch: see `vouch_initial_plan.md`.
 
 ## Ownership
@@ -135,10 +135,10 @@ Scaled down Nov 29 to 3 orders x 6 photos (team decision, free-tier cloud quota)
 
 ### Tier 9. Deploy
 - [x] Firebase Hosting deploy, live Nov 29 at https://vouch-9315d.web.app (`npm run build`, then `firebase deploy --only hosting`). Checked on the live site in a fresh headless Chrome: sample order compiled with App Check, pack station, seal, receipt opened in a second browser. The App Check debug token can no longer reach a production bundle (`src/firebase/app.ts` reads env values one by one)
-- [ ] Public demo URL works on a fresh Chrome profile with the flag enabled
+- [x] Public demo URL works on a fresh Chrome profile with the flag enabled (Nov 29: sample order, seal, receipt opened on a phone)
 
 ### Handover B to A
-- [ ] All Part B boxes ticked, tests and build green, pushed
+- [x] All Part B boxes ticked (except the Tier 5 stretch goal, generated mutant images), tests and build green, pushed. Note at the top of HANDOVER.md
 
 ---
 
