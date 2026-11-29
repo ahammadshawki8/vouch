@@ -59,7 +59,7 @@ export function Landing() {
           <span className="anno" style={{ top: "0.1em", right: "-2%" }}>
             <Sticker tilt={8} tone="signal">changed white to pink</Sticker>
           </span>
-          <span className="anno" style={{ bottom: "0.15em", left: "-4%" }}>
+          <span className="anno" style={{ bottom: "0.05em", left: "-10%" }}>
             <Sticker tilt={-7} tone="ink">checked offline</Sticker>
           </span>
         </h1>
