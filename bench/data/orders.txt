@@ -1,0 +1,3 @@
+order1: changed item = spiral notebook (dark navy blue -> yellow), counted = black pen x2, single = steel ruler, extra = blue pen, card = thank-you card
+order2: changed item = mug (white with a blue flower -> pink marble), counted = spoon x2, single = coffee sachet, extra = fork, card = thank-you card
+order4: changed item = water bottle (black -> clear with a beige band), counted = apple x2, single = yellow lunch box, extra = orange, card = thank-you card

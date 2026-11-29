@@ -1,0 +1,4 @@
+Customer: Hello, I'd like a black water bottle, a yellow lunch box and two apples.
+Shop: Sure, anything else?
+Customer: Can you change the bottle to the clear one with the beige band instead of the black one?
+Customer: Please put a thank-you card inside, it's for my daughter. Don't add anything else.

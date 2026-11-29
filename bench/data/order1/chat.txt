@@ -1,0 +1,5 @@
+Customer: Hi! Do you have the spiral notebook?
+Shop: Yes, in dark navy blue and yellow.
+Customer: One navy blue notebook, two black pens and a steel ruler please.
+Customer: Actually make the notebook yellow, not navy.
+Customer: It's a gift, please add a thank-you card. Nothing else in the box please, no flyers.

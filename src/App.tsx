@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { href, useRoute, type Route } from "./router";
 import { Landing } from "./screens/Landing";
 import { Orders } from "./screens/Orders";
@@ -7,6 +8,9 @@ import { PackStation } from "./screens/PackStation";
 import { ReceiptView } from "./screens/ReceiptView";
 import { Setup } from "./screens/Setup";
 import { Engine } from "./screens/Engine";
+
+// Development only: the benchmark page is not part of the production build.
+const BenchScreen = import.meta.env.DEV ? lazy(() => import("./bench/BenchScreen").then((m) => ({ default: m.BenchScreen }))) : null;
 import { DeviceStatus } from "./components/bits";
 import { Logo } from "./components/Brand";
 
@@ -84,6 +88,11 @@ export function App() {
         {route.name === "pack" && <PackStation id={route.id} />}
         {route.name === "setup" && <Setup />}
         {route.name === "engine" && <Engine />}
+        {route.name === "bench" && BenchScreen && (
+          <Suspense fallback={null}>
+            <BenchScreen />
+          </Suspense>
+        )}
       </main>
       <nav className="tabbar" aria-label="Main">
         {[...NAV.slice(0, 2), { name: "setup" as const, label: "Setup", to: { name: "setup" } as Route }, NAV[2]].map((n) => (

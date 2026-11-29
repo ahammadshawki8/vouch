@@ -117,20 +117,21 @@ Done Nov 28. Pure decisions in `src/core/escalation.ts` (tested), model calls in
 - [x] On approval: create the receipt record and trigger the seal moment (done in Part A, `src/runtime/seal.ts`)
 
 ### Tier 7. Persistence, auth, sync, receipts
-Code done Nov 29. Waiting on the project owner to create the Firestore database (Ashfaq's account cannot), then deploy `firestore.rules` and run the end-to-end check. Until then the app works from the Firestore cache and syncs once the database exists.
+Done Nov 29. Database (default) in asia-south1, rules deployed. End-to-end check in two browser contexts: 25 of 25 (sync, offline save, receipt by link without sign-in, customer flag reaching Orders, 10 stranger writes and reads denied).
 - [x] Firebase Auth (anonymous) for sellers. Enabled in the console, sign-in verified
-- [ ] Firestore with offline persistence replaces the local repository (same interface). Code in `src/data/firestoreRepo.ts`; verify once the database exists
-- [ ] Public receipt documents with unguessable ids, items and verdicts only, no chat text or personal data. Code and rules done; verify once the database exists
-- [ ] Firestore security rules: sellers own their orders; receipts are public read, owner write. `firestore.rules` written; deploy and verify
-- [ ] Customer "Something is not right" writes a flag back to the order. Flag on the receipt, shown on Orders; verify once the database exists
+- [x] Firestore with offline persistence replaces the local repository (same interface), `src/data/firestoreRepo.ts`
+- [x] Public receipt documents with unguessable ids, items and verdicts only, no chat text or personal data
+- [x] Firestore security rules: sellers own their orders; receipts are public read, owner write; a customer may add one flag (`firestore.rules`, deployed)
+- [x] Customer "Something is not right" writes a flag on the receipt; the seller sees it on Orders
 - [x] Voice notes: tested end to end Nov 29 with a voice note as .opus (WhatsApp) and .m4a (iPhone): the change in the note became a change, an ATTRIBUTE and an ABSENCE test. Files with no browser type are recognised by extension
 
 ### Tier 8. Benchmark
-- [ ] Dataset: about 15 orders x about 7 labeled scenes, with planted faults (wrong color, missing, extra, replaced item left in, near-identical swap)
-- [ ] Runner for configurations A to E (open-ended Nano, untested probes, tested probes, cloud only, Vouch hybrid)
-- [ ] Metrics: false approval rate, false rejection rate, uncertain rate, median latency, cloud calls per parcel, cost per 1000 parcels
-- [ ] Chat benchmark: about 20 orders in English plus 3 code-mixed languages, exact-match scoring
-- [ ] Results written to `bench/results.json` and a results table
+Scaled down Nov 29 to 3 orders x 6 photos (team decision, free-tier cloud quota). Results and method in `bench/RESULTS.md`.
+- [x] Dataset: 3 orders x 6 labeled photos of real items (right, wrong colour, missing, extra, replaced item left in, wrong count) plus 2 product photos each, in `bench/data`. Shot list in `bench/DATASET.md`
+- [x] Runner for configurations A to E (open-ended Nano, untested probes, tested probes, cloud only, Vouch hybrid): dev page `#/bench`; E runs exactly the Seal button's checks (`runSealChecks`). Cloud calls paced under the free tier limit
+- [x] Metrics: false approval rate, false rejection rate, uncertain rate, median latency, cloud calls per parcel, cost per 1000 parcels (`src/core/bench.ts`, tested)
+- [x] Chat benchmark: 21 chats in English, Hinglish, Banglish, Taglish and Spanglish, 3 with voice notes, exact-match scoring. 76% before fixes, 90 to 100% after (`bench/chat-results.json`)
+- [x] Results in `bench/results-run1.json`, `bench/results-run2.json`, `bench/chat-results.json` and the tables in `bench/RESULTS.md`. Run 2: Vouch and cloud only each caught 14 of 15 wrong parcels; one open Nano question caught 8
 
 ### Tier 9. Deploy
 - [ ] Firebase Hosting deploy (App Check is already enforced on AI Logic and the reCAPTCHA Enterprise key already allows `vouch-9315d.web.app` and `vouch-9315d.firebaseapp.com`)

@@ -6,6 +6,7 @@ export type Route =
   | { name: "orders" }
   | { name: "setup" }
   | { name: "engine" }
+  | { name: "bench" }
   | { name: "new" }
   | { name: "review"; id: string }
   | { name: "pack"; id: string }
@@ -17,6 +18,7 @@ export function parseHash(hash: string): Route {
   if (head === "orders") return { name: "orders" };
   if (head === "setup") return { name: "setup" };
   if (head === "engine") return { name: "engine" };
+  if (head === "bench") return { name: "bench" };
   if (head === "new") return { name: "new" };
   if (head === "order" && id) return { name: "review", id };
   if (head === "pack" && id) return { name: "pack", id };
@@ -34,6 +36,8 @@ export function href(r: Route): string {
       return "#/setup";
     case "engine":
       return "#/engine";
+    case "bench":
+      return "#/bench";
     case "new":
       return "#/new";
     case "review":

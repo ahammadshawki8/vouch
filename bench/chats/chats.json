@@ -1,0 +1,203 @@
+[
+  {
+    "id": "en-1",
+    "language": "English",
+    "chat": "Customer: Hi! I'd like the ceramic mug in white and two lavender soaps.\nShop: Sure! Anything else?\nCustomer: That's all, thanks.",
+    "expected": [
+      { "kind": "HAS", "item": "mug", "value": "white" },
+      { "kind": "COUNT", "item": "soap", "count": 2 }
+    ]
+  },
+  {
+    "id": "en-2",
+    "language": "English",
+    "chat": "Customer: one red tote bag and a keychain please\nShop: got it\nCustomer: actually change the bag to navy",
+    "expected": [
+      { "kind": "HAS", "item": "bag", "value": "navy" },
+      { "kind": "NOT", "item": "bag", "value": "red" },
+      { "kind": "HAS", "item": "keychain" }
+    ]
+  },
+  {
+    "id": "en-3",
+    "language": "English",
+    "chat": "Customer: I'll take the green scarf, the striped mug and a bookmark.\nCustomer: oh wait, skip the mug, my sister already got me one.",
+    "expected": [
+      { "kind": "HAS", "item": "scarf", "value": "green" },
+      { "kind": "HAS", "item": "bookmark" },
+      { "kind": "NOT", "item": "mug", "value": "striped" }
+    ]
+  },
+  {
+    "id": "en-4",
+    "language": "English",
+    "chat": "Customer: 2 beeswax candles please\nShop: noted!\nCustomer: make it 3 candles, one is for my mom",
+    "expected": [{ "kind": "COUNT", "item": "candle", "count": 3 }]
+  },
+  {
+    "id": "en-5",
+    "language": "English",
+    "chat": "Customer: It's a surprise gift, so please put only the silver bracelet in the box. Nothing else, no flyers or samples.",
+    "expected": [
+      { "kind": "HAS", "item": "bracelet", "value": "silver" },
+      { "kind": "NO_EXTRAS" }
+    ]
+  },
+  {
+    "id": "en-6",
+    "language": "English",
+    "chat": "Customer: Hi, one blue water bottle and one black notebook please.\nShop: Sure, sending tomorrow.\nCustomer: (sent a voice note)",
+    "voice": "en-6.opus",
+    "voiceText": "Hey, it's me again. Can you make the water bottle pink instead of blue? Thanks!",
+    "expected": [
+      { "kind": "HAS", "item": "bottle", "value": "pink" },
+      { "kind": "NOT", "item": "bottle", "value": "blue" },
+      { "kind": "HAS", "item": "notebook", "value": "black" }
+    ]
+  },
+  {
+    "id": "en-7",
+    "language": "English",
+    "chat": "Customer: I'd like two yellow mugs.\nShop: Okay!\nCustomer: (sent a voice note)",
+    "voice": "en-7.opus",
+    "voiceText": "Sorry, change of plan. Just one yellow mug, and please add a white candle.",
+    "expected": [
+      { "kind": "HAS", "item": "mug", "value": "yellow" },
+      { "kind": "HAS", "item": "candle", "value": "white" }
+    ]
+  },
+  {
+    "id": "en-8",
+    "language": "English",
+    "chat": "Customer: one floral scarf please. It's a birthday gift, can you add a folded note that says happy birthday Rina?",
+    "expected": [
+      { "kind": "HAS", "item": "scarf", "value": "floral" },
+      { "kind": "HAND", "item": "note" }
+    ]
+  },
+  {
+    "id": "hi-1",
+    "language": "Hinglish",
+    "chat": "Customer: bhaiya ek black hoodie aur do white caps chahiye\nShop: ok ji\nCustomer: hoodie grey kar do, black nahi",
+    "expected": [
+      { "kind": "HAS", "item": "hoodie", "value": "grey" },
+      { "kind": "NOT", "item": "hoodie", "value": "black" },
+      { "kind": "COUNT", "item": "cap", "count": 2 }
+    ]
+  },
+  {
+    "id": "hi-2",
+    "language": "Hinglish",
+    "chat": "Customer: mujhe 3 diyas chahiye aur ek red candle\nShop: done\nCustomer: candle cancel kar do, sirf diyas",
+    "expected": [
+      { "kind": "COUNT", "item": "diya", "count": 3 },
+      { "kind": "NOT", "item": "candle", "value": "red" }
+    ]
+  },
+  {
+    "id": "hi-3",
+    "language": "Hinglish",
+    "chat": "Customer: ek blue pouch aur ek steel bottle bhejna\nShop: haan bilkul\nCustomer: pouch ka color pink kar dena please",
+    "expected": [
+      { "kind": "HAS", "item": "pouch", "value": "pink" },
+      { "kind": "NOT", "item": "pouch", "value": "blue" },
+      { "kind": "HAS", "item": "bottle" }
+    ]
+  },
+  {
+    "id": "hi-4",
+    "language": "Hinglish",
+    "chat": "Customer: ek white mug aur ek black cap chahiye. aur gift ke liye ek chhota card daal dena andar, sealed envelope mein",
+    "expected": [
+      { "kind": "HAS", "item": "mug", "value": "white" },
+      { "kind": "HAS", "item": "cap", "value": "black" },
+      { "kind": "HAND", "item": "card" }
+    ]
+  },
+  {
+    "id": "bn-1",
+    "language": "Banglish",
+    "chat": "Customer: apu ekta lal saree ar duita choto pouch dite parben?\nShop: jee apu\nCustomer: saree ta lal na, sobuj dien",
+    "expected": [
+      { "kind": "HAS", "item": "saree", "value": "green" },
+      { "kind": "NOT", "item": "saree", "value": "red" },
+      { "kind": "COUNT", "item": "pouch", "count": 2 }
+    ]
+  },
+  {
+    "id": "bn-2",
+    "language": "Banglish",
+    "chat": "Customer: ekta kalo mug ar ekta sada candle\nShop: thik ache\nCustomer: candle ta lagbe na",
+    "expected": [
+      { "kind": "HAS", "item": "mug", "value": "black" },
+      { "kind": "NOT", "item": "candle", "value": "white" }
+    ]
+  },
+  {
+    "id": "bn-3",
+    "language": "Banglish",
+    "chat": "Customer: tinta bookmark ar ekta notebook, notebook ta holud hobe\nShop: ok\nCustomer: bookmark duita hole hobe",
+    "expected": [
+      { "kind": "COUNT", "item": "bookmark", "count": 2 },
+      { "kind": "HAS", "item": "notebook", "value": "yellow" }
+    ]
+  },
+  {
+    "id": "bn-4",
+    "language": "Banglish",
+    "chat": "Customer: gift hisebe pathaben, box e shudhu earring ta diben, ar kichu na. earring golden color er.",
+    "expected": [
+      { "kind": "HAS", "item": "earring", "value": "gold" },
+      { "kind": "NO_EXTRAS" }
+    ]
+  },
+  {
+    "id": "tl-1",
+    "language": "Taglish",
+    "chat": "Customer: pabili po ng isang white na tumbler at dalawang black na notebook\nShop: sige po\nCustomer: wait, gawin niyo na lang pong blue yung tumbler",
+    "expected": [
+      { "kind": "HAS", "item": "tumbler", "value": "blue" },
+      { "kind": "NOT", "item": "tumbler", "value": "white" },
+      { "kind": "COUNT", "item": "notebook", "count": 2 }
+    ]
+  },
+  {
+    "id": "tl-2",
+    "language": "Taglish",
+    "chat": "Customer: isang pink na hair clip at isang scrunchie po\nShop: noted po\nCustomer: cancel ko na po yung scrunchie",
+    "expected": [
+      { "kind": "HAS", "item": "clip", "value": "pink" },
+      { "kind": "NOT", "item": "scrunchie" }
+    ]
+  },
+  {
+    "id": "tl-3",
+    "language": "Taglish",
+    "chat": "Customer: isang green na tote bag po\nShop: okay po\nCustomer: (sent a voice note)",
+    "voice": "tl-3.opus",
+    "voiceText": "Hi, can you also add two stickers? Thank you.",
+    "expected": [
+      { "kind": "HAS", "item": "bag", "value": "green" },
+      { "kind": "COUNT", "item": "sticker", "count": 2 }
+    ]
+  },
+  {
+    "id": "es-1",
+    "language": "Spanglish",
+    "chat": "Customer: hola! quiero one red mug y dos white candles\nShop: perfecto\nCustomer: cambia el mug a azul, no rojo porfa",
+    "expected": [
+      { "kind": "HAS", "item": "mug", "value": "blue" },
+      { "kind": "NOT", "item": "mug", "value": "red" },
+      { "kind": "COUNT", "item": "candle", "count": 2 }
+    ]
+  },
+  {
+    "id": "es-2",
+    "language": "Spanglish",
+    "chat": "Customer: necesito un black wallet para mi papa\nShop: claro\nCustomer: y tambien un keychain, el plateado (silver)",
+    "expected": [
+      { "kind": "HAS", "item": "wallet", "value": "black" },
+      { "kind": "HAS", "item": "keychain", "value": "silver" }
+    ]
+  }
+]

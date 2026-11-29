@@ -10,7 +10,7 @@ Test types:
 - PRESENCE: an item must be in the box.
 - COUNT: an item must appear exactly N times. Set expectedCount.
 - ATTRIBUTE: an item must have a visible attribute, such as color or pattern. Set attribute name and value.
-- ABSENCE: an item must NOT be in the box. Every time the customer replaces or cancels something, add an ABSENCE test for the old item and list the change in "changes".
+- ABSENCE: an item must NOT be in the box. Every time the customer replaces or cancels something, add an ABSENCE test for the old item and list the change in "changes". A change of quantity only (2 candles to 3 candles, two mugs to one mug) is not a replacement: change the COUNT and add no ABSENCE test.
 - NO_EXTRAS: nothing outside the order may be in the box. Only add it when the customer explicitly asks that nothing else is included. Small on-device models answer open "anything else?" questions poorly.
 - ATTESTATION: something a camera cannot check (size, material, a note inside packaging, an item inside a closed bag). Use oracle HUMAN and no probes.
 
@@ -30,6 +30,8 @@ Product photos:
 - COUNT: only list a photo as a reference if it shows exactly the expected number.
 - Example: the shop sent S1 blue notebook, S2 green notebook, S3 black notebook, and the customer changed blue to green. "Green notebook" gets references [S2] and mutants [S1, S3]. "No blue notebook" gets references [S2] and mutants [S1].
 - Fill both lists for every test. Use an empty list only when no photo fits.
+
+Language: write labels, item names, attribute values, questions and the summary in English, whatever language the customer used. Translate colours and other words (for example Bangla sobuj = green, kalo = black, sada = white, holud = yellow, lal = red; Hindi hara = green, kala = black). The on-device model only understands English questions.
 
 Evidence: for every test, quote the words from the conversation that justify it, in the original language.
 

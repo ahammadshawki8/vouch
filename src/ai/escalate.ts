@@ -1,8 +1,14 @@
 import type { Source, Test } from "../core/types";
 import { runProbes, type ReferenceImage } from "./probeRunner";
 
-/** At most this many product photos go with the frame for one test, to keep the call small. */
-const MAX_REFERENCES = 2;
+/**
+ * Product photos sent with the frame for one test. Off: measured Nov 29 on the photo benchmark
+ * (order4, black bottle packed instead of the clear one), "Is there a black water bottle?" was
+ * answered "no" in 13 of 13 cloud calls with the clear bottle's product photo attached and "yes"
+ * in 6 of 6 without it. The model answered about the product photo instead of the parcel, which
+ * turns a wrong parcel into an approval. The option stays for future measurement.
+ */
+const MAX_REFERENCES = 0;
 
 export interface EscalationResult {
   /** Answers from the cloud, by probe id. Tests whose call failed have none. */
@@ -23,9 +29,9 @@ export function referencesFor(test: Test, sources: Source[]): ReferenceImage[] {
 }
 
 /**
- * Cloud re-check at seal. Each test is asked in its own call, with its own reference photos after
- * the frame, so one test's product photos never sit next to another test's questions. The calls run
- * in parallel. The cloud only answers the questions; the verdict is decided by code afterwards.
+ * Cloud re-check at seal. Each test is asked in its own call, on the frame alone (reference photos
+ * are off, see MAX_REFERENCES). The calls run in parallel. The cloud only answers the questions;
+ * the verdict is decided by code afterwards.
  */
 export async function escalate(tests: Test[], frame: string, sources: Source[]): Promise<EscalationResult> {
   const runs = await Promise.allSettled(

@@ -1,0 +1,426 @@
+{
+  "generatedAt": "2026-11-29T05:50:53.319Z",
+  "model": "gemini-3.5-flash-lite (cloud compiler)",
+  "dataset": "bench/chats/chats.json (21 chats: English 8, Hinglish 4, Banglish 4, Taglish 3, Spanglish 2; 3 with voice notes)",
+  "runs": {
+    "beforeFixes": {
+      "chats": 21,
+      "exact": 16,
+      "exactMatchRate": 0.762,
+      "recall": 0.92,
+      "precision": 0.885,
+      "changesCaughtRate": 0.952,
+      "sellerFixesPerChat": 0.48,
+      "repairs": 5,
+      "medianMs": 3701
+    },
+    "afterFixesRun1": {
+      "chats": 21,
+      "exact": 20,
+      "exactMatchRate": 0.952,
+      "recall": 1,
+      "precision": 0.98,
+      "changesCaughtRate": 1,
+      "sellerFixesPerChat": 0.05,
+      "repairs": 4,
+      "medianMs": 2880
+    },
+    "afterFixesRun2": {
+      "chats": 21,
+      "exact": 19,
+      "exactMatchRate": 0.905,
+      "recall": 1,
+      "precision": 0.962,
+      "changesCaughtRate": 1,
+      "sellerFixesPerChat": 0.1,
+      "repairs": 3,
+      "medianMs": 2437
+    },
+    "final": {
+      "chats": 21,
+      "exact": 21,
+      "exactMatchRate": 1,
+      "recall": 1,
+      "precision": 1,
+      "changesCaughtRate": 1,
+      "sellerFixesPerChat": 0,
+      "repairs": 4,
+      "medianMs": 3265
+    }
+  },
+  "finalByChat": [
+    {
+      "id": "en-1",
+      "language": "English",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 3265,
+      "attempts": 1,
+      "checks": [
+        "PRESENCE White ceramic mug",
+        "COUNT Two lavender soaps"
+      ]
+    },
+    {
+      "id": "en-2",
+      "language": "English",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 2049,
+      "attempts": 1,
+      "checks": [
+        "ABSENCE No red tote bag",
+        "PRESENCE Navy tote bag",
+        "PRESENCE Keychain"
+      ]
+    },
+    {
+      "id": "en-3",
+      "language": "English",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 2704,
+      "attempts": 1,
+      "checks": [
+        "PRESENCE Green scarf",
+        "PRESENCE Bookmark",
+        "ABSENCE No striped mug"
+      ]
+    },
+    {
+      "id": "en-4",
+      "language": "English",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 1950,
+      "attempts": 1,
+      "checks": [
+        "COUNT Three beeswax candles"
+      ]
+    },
+    {
+      "id": "en-5",
+      "language": "English",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 4708,
+      "attempts": 2,
+      "checks": [
+        "PRESENCE Silver bracelet",
+        "ATTRIBUTE Silver bracelet",
+        "NO_EXTRAS No extras"
+      ]
+    },
+    {
+      "id": "en-6",
+      "language": "English",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 2795,
+      "attempts": 1,
+      "checks": [
+        "PRESENCE Pink water bottle",
+        "ABSENCE No blue water bottle",
+        "PRESENCE Black notebook"
+      ]
+    },
+    {
+      "id": "en-7",
+      "language": "English",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 4425,
+      "attempts": 1,
+      "checks": [
+        "COUNT Yellow mug",
+        "PRESENCE White candle"
+      ]
+    },
+    {
+      "id": "en-8",
+      "language": "English",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 7129,
+      "attempts": 1,
+      "checks": [
+        "PRESENCE Floral scarf",
+        "ATTESTATION Folded note with message"
+      ]
+    },
+    {
+      "id": "hi-1",
+      "language": "Hinglish",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 3528,
+      "attempts": 1,
+      "checks": [
+        "PRESENCE Grey hoodie",
+        "ABSENCE No black hoodie",
+        "COUNT Two white caps"
+      ]
+    },
+    {
+      "id": "hi-2",
+      "language": "Hinglish",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 8783,
+      "attempts": 1,
+      "checks": [
+        "COUNT Three diyas",
+        "ABSENCE No red candle"
+      ]
+    },
+    {
+      "id": "hi-3",
+      "language": "Hinglish",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 24414,
+      "attempts": 1,
+      "checks": [
+        "PRESENCE Pink pouch",
+        "ATTRIBUTE Pink pouch",
+        "ABSENCE No blue pouch",
+        "PRESENCE Steel bottle"
+      ]
+    },
+    {
+      "id": "hi-4",
+      "language": "Hinglish",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 2374,
+      "attempts": 1,
+      "checks": [
+        "PRESENCE White mug",
+        "PRESENCE Black cap",
+        "ATTESTATION Card in sealed envelope"
+      ]
+    },
+    {
+      "id": "bn-1",
+      "language": "Banglish",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 2420,
+      "attempts": 1,
+      "checks": [
+        "PRESENCE Green saree",
+        "ABSENCE No red saree",
+        "COUNT Two small pouches"
+      ]
+    },
+    {
+      "id": "bn-2",
+      "language": "Banglish",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 4256,
+      "attempts": 2,
+      "checks": [
+        "PRESENCE Black mug",
+        "ABSENCE No white candle"
+      ]
+    },
+    {
+      "id": "bn-3",
+      "language": "Banglish",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 1904,
+      "attempts": 1,
+      "checks": [
+        "COUNT Two bookmarks",
+        "PRESENCE One yellow notebook"
+      ]
+    },
+    {
+      "id": "bn-4",
+      "language": "Banglish",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 9961,
+      "attempts": 2,
+      "checks": [
+        "PRESENCE Golden earrings",
+        "ATTRIBUTE Golden color",
+        "NO_EXTRAS No extra items"
+      ]
+    },
+    {
+      "id": "tl-1",
+      "language": "Taglish",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 21998,
+      "attempts": 2,
+      "checks": [
+        "PRESENCE Blue tumbler",
+        "ABSENCE No white tumbler",
+        "COUNT Two black notebooks"
+      ]
+    },
+    {
+      "id": "tl-2",
+      "language": "Taglish",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 2264,
+      "attempts": 1,
+      "checks": [
+        "PRESENCE Pink hair clip",
+        "ABSENCE No scrunchie"
+      ]
+    },
+    {
+      "id": "tl-3",
+      "language": "Taglish",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 18229,
+      "attempts": 1,
+      "checks": [
+        "PRESENCE Green tote bag",
+        "COUNT Two stickers"
+      ]
+    },
+    {
+      "id": "es-1",
+      "language": "Spanglish",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 2697,
+      "attempts": 1,
+      "checks": [
+        "PRESENCE Blue mug",
+        "ATTRIBUTE Blue mug color",
+        "ABSENCE No red mug",
+        "COUNT White candles"
+      ]
+    },
+    {
+      "id": "es-2",
+      "language": "Spanglish",
+      "exact": true,
+      "missing": [],
+      "extra": [],
+      "changesCaught": true,
+      "ms": 2116,
+      "attempts": 1,
+      "checks": [
+        "PRESENCE Black wallet",
+        "PRESENCE Silver keychain"
+      ]
+    }
+  ],
+  "beforeFixesMisses": [
+    {
+      "id": "en-4",
+      "missing": [],
+      "extra": [
+        "NOT|candle|"
+      ],
+      "checks": [
+        "COUNT Three beeswax candles",
+        "ABSENCE No 2 beeswax candles"
+      ]
+    },
+    {
+      "id": "en-7",
+      "missing": [],
+      "extra": [
+        "NOT|mug|yellow"
+      ],
+      "checks": [
+        "COUNT One yellow mug",
+        "ABSENCE No second yellow mug",
+        "PRESENCE White candle"
+      ]
+    },
+    {
+      "id": "bn-1",
+      "missing": [
+        "HAS|saree|green"
+      ],
+      "extra": [
+        "HAS|saree|"
+      ],
+      "checks": [
+        "PRESENCE Sobuj saree",
+        "COUNT Choto pouch",
+        "ABSENCE No red saree"
+      ]
+    },
+    {
+      "id": "bn-2",
+      "missing": [
+        "HAS|mug|black",
+        "NOT|candle|white"
+      ],
+      "extra": [
+        "HAS|mug|",
+        "NOT|candle|"
+      ],
+      "checks": [
+        "PRESENCE Kalo mug",
+        "ABSENCE No sada candle"
+      ]
+    },
+    {
+      "id": "bn-3",
+      "missing": [
+        "HAS|notebook|yellow"
+      ],
+      "extra": [
+        "HAS|notebook|"
+      ],
+      "checks": [
+        "PRESENCE Holud notebook",
+        "COUNT Duita tinta bookmark"
+      ]
+    }
+  ]
+}

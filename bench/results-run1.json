@@ -1,0 +1,1900 @@
+{
+  "generatedAt": "2026-11-29T07:15:04.410Z",
+  "models": {
+    "compiler": "gemini-3.5-flash-lite",
+    "check": "gemini-3.5-flash-lite",
+    "device": "Gemini Nano (Chrome built-in)"
+  },
+  "cloudCallUsd": 0.0001,
+  "configs": {
+    "A": "Nano, one open question",
+    "B": "Nano, compiled questions, untested",
+    "C": "Nano, compiled questions, tested and rewritten",
+    "D": "Cloud only",
+    "E": "Vouch hybrid"
+  },
+  "orders": [
+    {
+      "id": "order1",
+      "items": "order1: changed item = spiral notebook (dark navy blue -> yellow), counted = black pen x2, single = steel ruler, extra = blue pen, card = thank-you card",
+      "scenes": [
+        "right",
+        "wrong-color",
+        "missing",
+        "extra",
+        "left-in",
+        "count"
+      ],
+      "summary": "One yellow notebook, two black pens, a steel ruler and a thank-you card.",
+      "validation": {
+        "at": 1795934728778,
+        "looks": 12,
+        "medianMs": 4079,
+        "passed": 0,
+        "rewritten": 2,
+        "rerouted": 0,
+        "untested": 3
+      },
+      "tests": [
+        {
+          "id": "t1",
+          "type": "ATTRIBUTE",
+          "check": "Yellow notebook",
+          "oracle": "DEVICE",
+          "validation": "rewritten",
+          "questions": [
+            "Is the notebook cover yellow?"
+          ],
+          "compiledQuestions": [
+            "Is there a yellow notebook?"
+          ]
+        },
+        {
+          "id": "t2",
+          "type": "ABSENCE",
+          "check": "No navy blue notebook",
+          "oracle": "DEVICE",
+          "validation": "rewritten",
+          "questions": [
+            "Is the notebook cover navy blue?"
+          ],
+          "compiledQuestions": [
+            "Is there a navy blue notebook?"
+          ]
+        },
+        {
+          "id": "t3",
+          "type": "COUNT",
+          "check": "Black pens",
+          "oracle": "CLOUD",
+          "questions": [
+            "How many black pens are visible?"
+          ],
+          "compiledQuestions": [
+            "How many black pens are visible?"
+          ]
+        },
+        {
+          "id": "t4",
+          "type": "PRESENCE",
+          "check": "Steel ruler",
+          "oracle": "DEVICE",
+          "validation": "untested",
+          "questions": [
+            "Is there a steel ruler?"
+          ],
+          "compiledQuestions": [
+            "Is there a steel ruler?"
+          ]
+        },
+        {
+          "id": "t5",
+          "type": "PRESENCE",
+          "check": "Thank-you card",
+          "oracle": "DEVICE",
+          "validation": "untested",
+          "questions": [
+            "Is there a thank-you card?"
+          ],
+          "compiledQuestions": [
+            "Is there a thank-you card?"
+          ]
+        },
+        {
+          "id": "t6",
+          "type": "NO_EXTRAS",
+          "check": "No extra items",
+          "oracle": "DEVICE",
+          "validation": "untested",
+          "questions": [
+            "Are there any flyers or extra items?"
+          ],
+          "compiledQuestions": [
+            "Are there any flyers or extra items?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "order2",
+      "items": "order2: changed item = mug (white with a blue flower -> pink marble), counted = spoon x2, single = coffee sachet, extra = fork, card = thank-you card",
+      "scenes": [
+        "right",
+        "wrong-color",
+        "missing",
+        "extra",
+        "left-in",
+        "count"
+      ],
+      "summary": "One pink marble design mug, two spoons, one coffee sachet, and a thank-you card.",
+      "validation": {
+        "at": 1795934776768,
+        "looks": 12,
+        "medianMs": 3242,
+        "passed": 1,
+        "rewritten": 0,
+        "rerouted": 1,
+        "untested": 3
+      },
+      "tests": [
+        {
+          "id": "t1",
+          "type": "ABSENCE",
+          "check": "No white mug with blue flowers",
+          "oracle": "DEVICE",
+          "validation": "passed",
+          "questions": [
+            "Is there a white mug with blue flowers?"
+          ],
+          "compiledQuestions": [
+            "Is there a white mug with blue flowers?"
+          ]
+        },
+        {
+          "id": "t2",
+          "type": "ATTRIBUTE",
+          "check": "Pink marble design mug",
+          "oracle": "CLOUD",
+          "validation": "rerouted",
+          "questions": [
+            "Is there a pink marble design mug?"
+          ],
+          "compiledQuestions": [
+            "Is there a pink marble design mug?"
+          ]
+        },
+        {
+          "id": "t3",
+          "type": "COUNT",
+          "check": "Spoons",
+          "oracle": "CLOUD",
+          "questions": [
+            "How many spoons are visible?"
+          ],
+          "compiledQuestions": [
+            "How many spoons are visible?"
+          ]
+        },
+        {
+          "id": "t4",
+          "type": "PRESENCE",
+          "check": "Coffee sachet",
+          "oracle": "DEVICE",
+          "validation": "untested",
+          "questions": [
+            "Is there a coffee sachet?"
+          ],
+          "compiledQuestions": [
+            "Is there a coffee sachet?"
+          ]
+        },
+        {
+          "id": "t5",
+          "type": "PRESENCE",
+          "check": "Thank-you card",
+          "oracle": "DEVICE",
+          "validation": "untested",
+          "questions": [
+            "Is there a thank-you card?"
+          ],
+          "compiledQuestions": [
+            "Is there a thank-you card?"
+          ]
+        },
+        {
+          "id": "t6",
+          "type": "NO_EXTRAS",
+          "check": "No extra items",
+          "oracle": "DEVICE",
+          "validation": "untested",
+          "questions": [
+            "Are there any extra items?"
+          ],
+          "compiledQuestions": [
+            "Are there any extra items?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "order4",
+      "items": "order4: changed item = water bottle (black -> clear with a beige band), counted = apple x2, single = yellow lunch box, extra = orange, card = thank-you card",
+      "scenes": [
+        "right",
+        "wrong-color",
+        "missing",
+        "extra",
+        "left-in",
+        "count"
+      ],
+      "summary": "A clear water bottle with a beige band, a yellow lunch box, two apples, and a thank-you card.",
+      "validation": {
+        "at": 1795934840440,
+        "looks": 12,
+        "medianMs": 4330,
+        "passed": 0,
+        "rewritten": 1,
+        "rerouted": 1,
+        "untested": 3
+      },
+      "tests": [
+        {
+          "id": "t1",
+          "type": "ABSENCE",
+          "check": "No black water bottle",
+          "oracle": "CLOUD",
+          "validation": "rerouted",
+          "questions": [
+            "Is there a black water bottle?"
+          ],
+          "compiledQuestions": [
+            "Is there a black water bottle?"
+          ]
+        },
+        {
+          "id": "t2",
+          "type": "ATTRIBUTE",
+          "check": "Clear water bottle with beige band",
+          "oracle": "DEVICE",
+          "validation": "rewritten",
+          "questions": [
+            "Is there a clear water bottle with a beige band?"
+          ],
+          "compiledQuestions": [
+            "Is there a clear water bottle with a beige band?"
+          ]
+        },
+        {
+          "id": "t3",
+          "type": "ATTRIBUTE",
+          "check": "Yellow lunch box",
+          "oracle": "DEVICE",
+          "validation": "untested",
+          "questions": [
+            "Is there a yellow lunch box?"
+          ],
+          "compiledQuestions": [
+            "Is there a yellow lunch box?"
+          ]
+        },
+        {
+          "id": "t4",
+          "type": "COUNT",
+          "check": "Two apples",
+          "oracle": "CLOUD",
+          "questions": [
+            "How many apples are visible?"
+          ],
+          "compiledQuestions": [
+            "How many apples are visible?"
+          ]
+        },
+        {
+          "id": "t5",
+          "type": "PRESENCE",
+          "check": "Thank-you card",
+          "oracle": "DEVICE",
+          "validation": "untested",
+          "questions": [
+            "Is there a thank-you card?"
+          ],
+          "compiledQuestions": [
+            "Is there a thank-you card?"
+          ]
+        },
+        {
+          "id": "t6",
+          "type": "NO_EXTRAS",
+          "check": "No extra items",
+          "oracle": "DEVICE",
+          "validation": "untested",
+          "questions": [
+            "Are there any extra items not listed?"
+          ],
+          "compiledQuestions": [
+            "Are there any extra items not listed?"
+          ]
+        }
+      ]
+    }
+  ],
+  "scores": [
+    {
+      "config": "A",
+      "name": "Nano, one open question",
+      "scenes": 18,
+      "falseApprovalRate": 0.3333333333333333,
+      "falseRejectionRate": 0.6666666666666666,
+      "unsureRate": 0,
+      "medianMs": 5217,
+      "cloudCallsPerParcel": 0,
+      "deviceCallsPerParcel": 3,
+      "costPer1000": 0,
+      "approvedFaults": {
+        "missing": 1,
+        "wrong-color": 1,
+        "left-in": 2,
+        "count": 1
+      }
+    },
+    {
+      "config": "B",
+      "name": "Nano, compiled questions, untested",
+      "scenes": 18,
+      "falseApprovalRate": 0.13333333333333333,
+      "falseRejectionRate": 0.3333333333333333,
+      "unsureRate": 0.05555555555555555,
+      "medianMs": 18713,
+      "cloudCallsPerParcel": 0,
+      "deviceCallsPerParcel": 9,
+      "costPer1000": 0,
+      "approvedFaults": {
+        "extra": 2
+      }
+    },
+    {
+      "config": "C",
+      "name": "Nano, compiled questions, tested and rewritten",
+      "scenes": 18,
+      "falseApprovalRate": 0.06666666666666667,
+      "falseRejectionRate": 1,
+      "unsureRate": 0.1111111111111111,
+      "medianMs": 19053,
+      "cloudCallsPerParcel": 0,
+      "deviceCallsPerParcel": 9,
+      "costPer1000": 0,
+      "approvedFaults": {
+        "extra": 1
+      }
+    },
+    {
+      "config": "D",
+      "name": "Cloud only",
+      "scenes": 18,
+      "falseApprovalRate": 0.13333333333333333,
+      "falseRejectionRate": 0.3333333333333333,
+      "unsureRate": 0,
+      "medianMs": 9196,
+      "cloudCallsPerParcel": 3,
+      "deviceCallsPerParcel": 0,
+      "costPer1000": 0.3,
+      "approvedFaults": {
+        "extra": 2
+      }
+    },
+    {
+      "config": "E",
+      "name": "Vouch hybrid",
+      "scenes": 18,
+      "falseApprovalRate": 0.2,
+      "falseRejectionRate": 0,
+      "unsureRate": 0,
+      "medianMs": 19167,
+      "cloudCallsPerParcel": 1.7222222222222223,
+      "deviceCallsPerParcel": 6.722222222222222,
+      "costPer1000": 0.17222222222222225,
+      "approvedFaults": {
+        "extra": 2,
+        "wrong-color": 1
+      }
+    }
+  ],
+  "table": "| Config | What | False approvals | False rejections | Unsure | Median time | Cloud calls per parcel | Cost per 1000 parcels |\n|---|---|---|---|---|---|---|---|\n| A | Nano, one open question | 33% | 67% | 0% | 5.2 s | 0.0 | $0.00 |\n| B | Nano, compiled questions, untested | 13% | 33% | 6% | 18.7 s | 0.0 | $0.00 |\n| C | Nano, compiled questions, tested and rewritten | 7% | 100% | 11% | 19.1 s | 0.0 | $0.00 |\n| D | Cloud only | 13% | 33% | 0% | 9.2 s | 3.0 | $0.30 |\n| E | Vouch hybrid | 20% | 0% | 0% | 19.2 s | 1.7 | $0.17 |",
+  "runs": [
+    {
+      "config": "A",
+      "order": "order1",
+      "scene": "right",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 25767,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order1",
+      "scene": "right",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "FAIL",
+        "t3": "PASS",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 18592,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order1",
+      "scene": "right",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "FAIL"
+      },
+      "ms": 19239,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order1",
+      "scene": "right",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "FAIL"
+      },
+      "ms": 22151,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order1",
+      "scene": "right",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 26291,
+      "deviceCalls": 9,
+      "cloudCalls": 2
+    },
+    {
+      "config": "A",
+      "order": "order1",
+      "scene": "wrong-color",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 5147,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order1",
+      "scene": "wrong-color",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "FAIL",
+        "t3": "PASS",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 18097,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order1",
+      "scene": "wrong-color",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "FAIL",
+        "t3": "FAIL",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 18674,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order1",
+      "scene": "wrong-color",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "FAIL",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "FAIL"
+      },
+      "ms": 7266,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order1",
+      "scene": "wrong-color",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "FAIL",
+        "t3": "PASS",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "FAIL"
+      },
+      "ms": 19390,
+      "deviceCalls": 9,
+      "cloudCalls": 1
+    },
+    {
+      "config": "A",
+      "order": "order1",
+      "scene": "missing",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 4992,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order1",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 27536,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order1",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 19629,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order1",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "FAIL"
+      },
+      "ms": 9100,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order1",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 19799,
+      "deviceCalls": 6,
+      "cloudCalls": 1
+    },
+    {
+      "config": "A",
+      "order": "order1",
+      "scene": "extra",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 5202,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order1",
+      "scene": "extra",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "UNCERTAIN",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 18834,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order1",
+      "scene": "extra",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 19126,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order1",
+      "scene": "extra",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "FAIL"
+      },
+      "ms": 21217,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order1",
+      "scene": "extra",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 26243,
+      "deviceCalls": 9,
+      "cloudCalls": 1
+    },
+    {
+      "config": "A",
+      "order": "order1",
+      "scene": "left-in",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 4778,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order1",
+      "scene": "left-in",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "FAIL",
+        "t3": "FAIL",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 16973,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order1",
+      "scene": "left-in",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "FAIL",
+        "t3": "PASS",
+        "t4": "UNCERTAIN",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 17337,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order1",
+      "scene": "left-in",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "FAIL",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "FAIL"
+      },
+      "ms": 9123,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order1",
+      "scene": "left-in",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "FAIL",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "FAIL",
+        "t6": "PASS"
+      },
+      "ms": 20123,
+      "deviceCalls": 9,
+      "cloudCalls": 1
+    },
+    {
+      "config": "A",
+      "order": "order1",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 5378,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order1",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "FAIL",
+        "t5": "FAIL",
+        "t6": "PASS"
+      },
+      "ms": 24582,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order1",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 33239,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order1",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "FAIL"
+      },
+      "ms": 21719,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order1",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 46269,
+      "deviceCalls": 9,
+      "cloudCalls": 1
+    },
+    {
+      "config": "A",
+      "order": "order2",
+      "scene": "right",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 9966,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order2",
+      "scene": "right",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 35965,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order2",
+      "scene": "right",
+      "sealed": false,
+      "unsure": true,
+      "verdicts": {
+        "t1": "UNCERTAIN",
+        "t2": "UNCERTAIN",
+        "t3": "PASS",
+        "t4": "UNCERTAIN",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 20694,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order2",
+      "scene": "right",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 17954,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order2",
+      "scene": "right",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 14622,
+      "deviceCalls": 6,
+      "cloudCalls": 2
+    },
+    {
+      "config": "A",
+      "order": "order2",
+      "scene": "wrong-color",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 6213,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order2",
+      "scene": "wrong-color",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "FAIL",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 34371,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order2",
+      "scene": "wrong-color",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "UNCERTAIN",
+        "t3": "FAIL",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 24415,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order2",
+      "scene": "wrong-color",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "FAIL",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 8494,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order2",
+      "scene": "wrong-color",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "FAIL",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 17047,
+      "deviceCalls": 6,
+      "cloudCalls": 2
+    },
+    {
+      "config": "A",
+      "order": "order2",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 6284,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order2",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 26321,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order2",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 17935,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order2",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 18850,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order2",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 34980,
+      "deviceCalls": 9,
+      "cloudCalls": 2
+    },
+    {
+      "config": "A",
+      "order": "order2",
+      "scene": "extra",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 9337,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order2",
+      "scene": "extra",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 39813,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order2",
+      "scene": "extra",
+      "sealed": false,
+      "unsure": true,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "UNCERTAIN",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 38659,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order2",
+      "scene": "extra",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 8138,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order2",
+      "scene": "extra",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 22057,
+      "deviceCalls": 6,
+      "cloudCalls": 2
+    },
+    {
+      "config": "A",
+      "order": "order2",
+      "scene": "left-in",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 8893,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order2",
+      "scene": "left-in",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "UNCERTAIN",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 37160,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order2",
+      "scene": "left-in",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "UNCERTAIN",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 41898,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order2",
+      "scene": "left-in",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 10780,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order2",
+      "scene": "left-in",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 23596,
+      "deviceCalls": 6,
+      "cloudCalls": 2
+    },
+    {
+      "config": "A",
+      "order": "order2",
+      "scene": "count",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 8618,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order2",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 36890,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order2",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 20815,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order2",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 14788,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order2",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 18944,
+      "deviceCalls": 9,
+      "cloudCalls": 2
+    },
+    {
+      "config": "A",
+      "order": "order4",
+      "scene": "right",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 5232,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order4",
+      "scene": "right",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 18463,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order4",
+      "scene": "right",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "FAIL",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 18979,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order4",
+      "scene": "right",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 16201,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order4",
+      "scene": "right",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 11194,
+      "deviceCalls": 4,
+      "cloudCalls": 2
+    },
+    {
+      "config": "A",
+      "order": "order4",
+      "scene": "wrong-color",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 5068,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order4",
+      "scene": "wrong-color",
+      "sealed": false,
+      "unsure": true,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "UNCERTAIN",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 18558,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order4",
+      "scene": "wrong-color",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "FAIL",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 16881,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order4",
+      "scene": "wrong-color",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "FAIL",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 7391,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order4",
+      "scene": "wrong-color",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 14285,
+      "deviceCalls": 6,
+      "cloudCalls": 2
+    },
+    {
+      "config": "A",
+      "order": "order4",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 4697,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order4",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 16885,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order4",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 16402,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order4",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 8076,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order4",
+      "scene": "missing",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "FAIL",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 14754,
+      "deviceCalls": 6,
+      "cloudCalls": 2
+    },
+    {
+      "config": "A",
+      "order": "order4",
+      "scene": "extra",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 4580,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order4",
+      "scene": "extra",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 16744,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order4",
+      "scene": "extra",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 18251,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order4",
+      "scene": "extra",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 9268,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order4",
+      "scene": "extra",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 11330,
+      "deviceCalls": 4,
+      "cloudCalls": 2
+    },
+    {
+      "config": "A",
+      "order": "order4",
+      "scene": "left-in",
+      "sealed": true,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 5080,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order4",
+      "scene": "left-in",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 17608,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order4",
+      "scene": "left-in",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 16725,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order4",
+      "scene": "left-in",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 6888,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order4",
+      "scene": "left-in",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "PASS",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 11059,
+      "deviceCalls": 4,
+      "cloudCalls": 2
+    },
+    {
+      "config": "A",
+      "order": "order4",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {},
+      "ms": 5030,
+      "deviceCalls": 3,
+      "cloudCalls": 0
+    },
+    {
+      "config": "B",
+      "order": "order4",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 17940,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "C",
+      "order": "order4",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "FAIL",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "UNCERTAIN"
+      },
+      "ms": 16063,
+      "deviceCalls": 9,
+      "cloudCalls": 0
+    },
+    {
+      "config": "D",
+      "order": "order4",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 7242,
+      "deviceCalls": 0,
+      "cloudCalls": 3
+    },
+    {
+      "config": "E",
+      "order": "order4",
+      "scene": "count",
+      "sealed": false,
+      "unsure": false,
+      "verdicts": {
+        "t1": "PASS",
+        "t2": "PASS",
+        "t3": "PASS",
+        "t4": "FAIL",
+        "t5": "PASS",
+        "t6": "PASS"
+      },
+      "ms": 11022,
+      "deviceCalls": 4,
+      "cloudCalls": 2
+    }
+  ],
+  "chats": null
+}

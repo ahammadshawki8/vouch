@@ -225,6 +225,66 @@ describe("change coverage matching", () => {
   });
 });
 
+describe("nothing-else checks", () => {
+  it("run in the cloud and ask with the order named", async () => {
+    const { extrasQuestion } = await import("./validateSuite");
+    expect(extrasQuestion("One yellow notebook, two black pens and a thank-you card.")).toBe(
+      "Apart from one yellow notebook, two black pens and a thank-you card, is there anything else?",
+    );
+    expect(extrasQuestion("")).toBeNull();
+
+    const s = notebookSuite();
+    s.tests.push({
+      id: "t6",
+      type: "NO_EXTRAS",
+      label: "No extra items",
+      item: "extras",
+      evidence: "nothing else please",
+      oracle: "DEVICE",
+      probes: [{ id: "p6", kind: "yesno", question: "Are there any extra items?", pass: "no" }],
+    });
+    const t6 = validateSuite(s).suite.tests.find((t) => t.id === "t6")!;
+    expect(t6.oracle).toBe("CLOUD");
+    expect(t6.probes).toEqual([
+      { id: "p6", kind: "yesno", pass: "no", question: `Apart from ${s.summary.charAt(0).toLowerCase()}${s.summary.slice(1, -1)}, is there anything else?` },
+    ]);
+  });
+});
+
+describe("quantity changes", () => {
+  it("need no ABSENCE test, while a real replacement still does", async () => {
+    const { isQuantityChange } = await import("./validateSuite");
+    expect(isQuantityChange({ from: "2 beeswax candles", to: "3 beeswax candles" })).toBe(true);
+    expect(isQuantityChange({ from: "two yellow mugs", to: "one yellow mug" })).toBe(true);
+    expect(isQuantityChange({ from: "blue notebook", to: "green notebook" })).toBe(false);
+    expect(isQuantityChange({ from: "red candle", to: "" })).toBe(false);
+    expect(isQuantityChange({ from: "tinta bookmark", to: "duita bookmark" })).toBe(true);
+    expect(isQuantityChange({ from: "dos velas", to: "tres velas" })).toBe(true);
+
+    const s = notebookSuite();
+    const quantityOnly = validateSuite({
+      ...s,
+      changes: [...s.changes, { from: "two black pens", to: "three black pens", evidence: "make it 3" }],
+    });
+    expect(quantityOnly.errors).toEqual([]);
+    const replaced = validateSuite({
+      ...s,
+      tests: s.tests.filter((t) => t.type !== "ABSENCE"),
+    });
+    expect(replaced.ok).toBe(false);
+  });
+
+  it("accept a change in the customer's language when the ABSENCE evidence quotes it", () => {
+    const s = notebookSuite();
+    const r = validateSuite({
+      ...s,
+      changes: [{ from: "lal saree", to: "sobuj saree", evidence: "saree ta lal na, sobuj dien" }],
+      tests: s.tests.map((t) => (t.id === "t2" ? { ...t, label: "No red saree", item: "saree", evidence: "saree ta lal na" } : t)),
+    });
+    expect(r.errors).toEqual([]);
+  });
+});
+
 describe("probe grouping", () => {
   it("batches positive questions and isolates each must-not-be-there question", async () => {
     const { groupProbes } = await import("../ai/probeRunner");

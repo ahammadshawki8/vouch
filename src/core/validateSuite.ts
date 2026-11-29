@@ -68,15 +68,23 @@ export function validateSuite(input: TestSuite): SuiteCheck {
     if (t.type === "ATTRIBUTE" && (!t.attribute?.name || !t.attribute?.value)) {
       errors.push(`${where}: ATTRIBUTE test needs attribute name and value.`);
     }
+    if (t.type === "NO_EXTRAS") {
+      t.oracle = "CLOUD";
+      const question = extrasQuestion(input.summary);
+      if (question && t.probes[0]?.kind === "yesno") t.probes = [{ ...t.probes[0], question, pass: "no" }];
+    }
     return t;
   });
 
   // Every change the customer made must produce an ABSENCE test for the item they replaced.
+  // A change of quantity only (2 candles to 3 candles) replaces nothing: the COUNT test covers it.
   for (const change of input.changes ?? []) {
+    if (isQuantityChange(change)) continue;
     const wanted = keyWords(change.from);
     const covered = tests.some((t) => {
       if (t.type !== "ABSENCE") return false;
-      const have = new Set(keyWords(`${t.label} ${t.item} ${t.attribute?.value ?? ""}`));
+      // The evidence is quoted in the customer's language, like the change itself ("lal saree").
+      const have = new Set(keyWords(`${t.label} ${t.item} ${t.attribute?.value ?? ""} ${t.evidence}`));
       return wanted.length > 0 && wanted.every((w) => have.has(w));
     });
     if (!covered) errors.push(`Change "${change.from}" to "${change.to}" has no ABSENCE test for "${change.from}".`);
@@ -96,7 +104,34 @@ export function validateSuite(input: TestSuite): SuiteCheck {
 
 const FILLER = new Set([
   "a", "an", "the", "no", "not", "one", "two", "three", "four", "five", "any", "some", "of", "in", "x",
+  // Number words customers write in Hinglish, Banglish, Taglish and Spanglish.
+  "ek", "do", "teen", "char", "ekta", "ekti", "duita", "duto", "tinta", "tinte", "charta",
+  "isang", "dalawang", "tatlong", "apat", "uno", "una", "dos", "tres", "cuatro",
 ]);
+
+/**
+ * The "nothing else in the box" question, naming the order. A model cannot tell what is extra
+ * without knowing what was ordered. Measured Nov 29 in the cloud on the photo benchmark (right and
+ * extra-item photos of 3 orders): "Are there any extra items?" said yes on a right parcel and no
+ * on an extra orange; this wording answered all 12 looks right. These tests run in the cloud: the
+ * question is long, and small on-device models answer open questions poorly.
+ */
+export function extrasQuestion(summary: string | undefined): string | null {
+  const list = (summary ?? "").trim().replace(/\.$/, "");
+  if (!list) return null;
+  return `Apart from ${list.charAt(0).toLowerCase()}${list.slice(1)}, is there anything else?`;
+}
+
+/**
+ * True when a change only alters how many: "2 beeswax candles" to "3 beeswax candles", "two yellow
+ * mugs" to "one yellow mug". Measured Nov 29 in the chat benchmark: without this, the change rule
+ * pushed the compiler to invent checks like "No 2 beeswax candles", which can block a right parcel.
+ */
+export function isQuantityChange(change: { from: string; to: string }): boolean {
+  const from = new Set(keyWords(change.from));
+  const to = new Set(keyWords(change.to));
+  return from.size > 0 && from.size === to.size && [...from].every((w) => to.has(w));
+}
 
 /** Content words of an item phrase: "one blue notebook" and "No blue notebook" both give [blue, notebook]. */
 export function keyWords(phrase: string): string[] {
