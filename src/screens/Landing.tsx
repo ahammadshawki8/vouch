@@ -147,7 +147,7 @@ export function Landing() {
             </span>
             <h3>Gemini in the cloud</h3>
             <ul>
-              <li>Understands screenshots, voice notes and code-mixed chat</li>
+              <li>Understands screenshots, voice notes and casual chat</li>
               <li>Resolves every change into typed checks</li>
               <li>Writes yes or no questions a small model can answer reliably</li>
               <li>Takes over only for checks the device cannot judge</li>

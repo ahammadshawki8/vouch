@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="anim.css">
+<style>
+html, body { width: 960px; height: 540px; background: var(--paper); }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 380ms ease; }
+.slide.on { opacity: 1; }
+.head { position: absolute; top: 26px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 12px; font-family: "D"; font-weight: 760; font-size: 27px; letter-spacing: -0.02em; }
+.num { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 15px; font-family: "S"; font-weight: 800; }
+.pop { opacity: 0; transform: translateY(10px); transition: opacity 360ms, transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.on .pop { opacity: 1; transform: none; }
+/* Slide 1 and 2 chat */
+.s1 .chat { position: absolute; left: 344px; top: 82px; width: 272px; height: 300px; }
+.s2 .chat { position: absolute; left: 160px; top: 96px; width: 272px; height: 300px; }
+.s2 .list { position: absolute; left: 470px; top: 96px; width: 300px; }
+/* Slide 3 */
+.cam { position: absolute; left: 118px; top: 96px; width: 360px; height: 270px; border-radius: 16px; overflow: hidden; box-shadow: 0 14px 34px rgba(22, 19, 17, 0.14); }
+.cam img { width: 100%; height: 100%; object-fit: cover; }
+.cam span { position: absolute; left: 10px; top: 10px; font-size: 10.5px; font-weight: 800; color: #fff; background: rgba(22, 19, 17, 0.7); padding: 4px 9px; border-radius: 999px; }
+.s3 .cap { position: absolute; left: 118px; top: 378px; width: 360px; text-align: center; font-size: 11.5px; color: var(--ink-3); }
+.s3 .list { position: absolute; left: 512px; top: 96px; width: 300px; }
+/* Slide 4 */
+.phone { position: absolute; left: 382px; top: 82px; width: 196px; height: 440px; border-radius: 30px; background: var(--ink); padding: 9px; box-shadow: 0 20px 40px rgba(22, 19, 17, 0.22); }
+.screen { background: #fbf6f1; border-radius: 22px; height: 100%; padding: 22px 14px; overflow: hidden; }
+.screen h5 { font-family: "D"; font-weight: 780; font-size: 15px; line-height: 1.1; letter-spacing: -0.02em; }
+.shot { position: relative; margin-top: 12px; border-radius: 12px; overflow: hidden; height: 112px; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+.stamp { position: absolute; right: -6px; top: 12px; background: var(--pass); color: #fff; font-family: "D"; font-weight: 800; font-size: 14px; padding: 5px 12px; border-radius: 8px; transform: rotate(-8deg) scale(1.6); opacity: 0; transition: transform 380ms cubic-bezier(0.3, 1.6, 0.5, 1), opacity 200ms; }
+.on .stamp { transform: rotate(-8deg) scale(1); opacity: 1; transition-delay: 900ms; }
+.mini { margin-top: 10px; }
+.mini div { display: flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 700; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.mini i { width: 12px; height: 12px; border-radius: 50%; background: var(--pass); }
+.side { position: absolute; top: 270px; width: 190px; font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--ink-2); }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="tick" viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<section class="slide s1" id="s1">
+  <div class="head"><span class="num">1</span>Paste the customer's chat</div>
+  <div class="chat">
+    <div class="who"><span class="av">N</span>Nadia</div>
+    <div class="msg pop" style="transition-delay:200ms">one white mug, two spoons and a coffee sachet please</div>
+    <div class="msg mine pop" style="transition-delay:700ms">sure! sending tomorrow</div>
+    <span class="tag pop" style="transition-delay:1300ms">Changed her mind</span>
+    <div class="msg change pop" style="transition-delay:1300ms;margin-top:6px">wait, actually make it the pink marble one. not the white</div>
+    <div class="msg pop" style="transition-delay:1900ms">its a gift, add a thank-you card</div>
+  </div>
+</section>
+
+<section class="slide s2" id="s2">
+  <div class="head"><span class="num">2</span>Vouch turns it into a checklist</div>
+  <div class="chat">
+    <div class="who"><span class="av">N</span>Nadia</div>
+    <div class="msg">one white mug, two spoons and a coffee sachet please</div>
+    <div class="msg mine">sure! sending tomorrow</div>
+    <span class="tag">Changed her mind</span>
+    <div class="msg change" style="margin-top:6px">wait, actually make it the pink marble one. not the white</div>
+    <div class="msg">its a gift, add a thank-you card</div>
+  </div>
+  <div class="list">
+    <h4>Checklist</h4>
+    <div class="row pop" style="transition-delay:250ms"><span class="dot"><svg><use href="#tick"/></svg></span>Pink marble mug</div>
+    <div class="row pop" style="transition-delay:600ms"><span class="dot"><svg><use href="#tick"/></svg></span>No white mug<small>must not be in</small></div>
+    <div class="row pop" style="transition-delay:950ms"><span class="dot"><svg><use href="#tick"/></svg></span>Two spoons<small>exactly 2</small></div>
+    <div class="row pop" style="transition-delay:1300ms"><span class="dot"><svg><use href="#tick"/></svg></span>Coffee sachet</div>
+    <div class="row pop" style="transition-delay:1650ms"><span class="dot"><svg><use href="#tick"/></svg></span>Thank-you card</div>
+  </div>
+</section>
+
+<section class="slide s3" id="s3">
+  <div class="head"><span class="num">3</span>Pack in front of your camera</div>
+  <div class="cam"><img src="../../../public/demo/right.jpg" alt=""><span>Camera</span></div>
+  <p class="cap">Every check turns green when the right thing is in the box</p>
+  <div class="list">
+    <h4>Checklist</h4>
+    <div class="row" data-at="500"><span class="dot"><svg><use href="#tick"/></svg></span>Pink marble mug</div>
+    <div class="row" data-at="950"><span class="dot"><svg><use href="#tick"/></svg></span>No white mug<small>must not be in</small></div>
+    <div class="row" data-at="1400"><span class="dot"><svg><use href="#tick"/></svg></span>Two spoons<small>exactly 2</small></div>
+    <div class="row" data-at="1850"><span class="dot"><svg><use href="#tick"/></svg></span>Coffee sachet</div>
+    <div class="row" data-at="2300"><span class="dot"><svg><use href="#tick"/></svg></span>Thank-you card</div>
+  </div>
+</section>
+
+<section class="slide s4" id="s4">
+  <div class="head"><span class="num">4</span>Your customer gets photo proof</div>
+  <p class="side pop" style="left:150px;text-align:right;transition-delay:600ms">The parcel is sealed only when every check passes.</p>
+  <div class="phone"><div class="screen">
+    <h5>Packed exactly as you asked.</h5>
+    <div class="shot"><img src="../../../public/demo/right.jpg" alt=""><span class="stamp">Vouched</span></div>
+    <div class="mini">
+      <div><i></i>Pink marble mug</div><div><i></i>No white mug</div><div><i></i>Two spoons</div><div><i></i>Coffee sachet</div><div><i></i>Thank-you card</div>
+    </div>
+  </div></div>
+  <p class="side pop" style="left:620px;transition-delay:1400ms">The customer gets a link: the photo and every check.</p>
+</section>
+
+<script>
+  // One pass of the timeline. The recorder calls start() once fonts and images are ready.
+  const plan = [["s1", 0], ["s2", 3200], ["s3", 6400], ["s4", 9800]];
+  window.start = () => {
+    for (const [id, at] of plan) {
+      setTimeout(() => {
+        document.querySelectorAll(".slide").forEach((s) => s.classList.toggle("on", s.id === id));
+        if (id === "s3") document.querySelectorAll("#s3 .row").forEach((r) => setTimeout(() => r.classList.add("ok"), +r.dataset.at));
+      }, at);
+    }
+  };
+</script>
+</body></html>

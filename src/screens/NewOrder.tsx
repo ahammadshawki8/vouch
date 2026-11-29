@@ -231,7 +231,7 @@ export function NewOrder() {
             <textarea
               id="chat"
               value={chat}
-              placeholder={"Any language, as it was written.\n\nhi! one blue notebook, two black pens and a yellow highlighter\nwait, notebook ta green kore dao, blue na"}
+              placeholder={"Paste the messages as they were written.\n\nhi! one blue notebook, two black pens and a yellow highlighter\nactually make it the green notebook, not the blue"}
               onChange={(e) => setChat(e.target.value)}
             />
             <span className="hint">Leave out phone numbers and addresses. Vouch only needs what goes in the box.</span>

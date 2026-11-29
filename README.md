@@ -10,7 +10,7 @@ Built for #BuildHybridAI 2026 on Firebase AI Logic, with Gemini in the cloud and
 
 ## The problem
 
-Small sellers on Facebook, Instagram, WhatsApp and Messenger take orders in chat. Orders arrive as screenshots, voice notes and half-sentences in two languages, and customers change their minds halfway through. There is no catalogue and no barcode, so the seller packs from memory, often late at night. A barcode can tell you what a product is. It cannot tell you what the customer asked for.
+Small sellers on Facebook, Instagram, WhatsApp and Messenger take orders in chat. Orders arrive as screenshots, voice notes and half-sentences, and customers change their minds halfway through. There is no catalogue and no barcode, so the seller packs from memory, often late at night. A barcode can tell you what a product is. It cannot tell you what the customer asked for.
 
 ## How it works
 
@@ -41,7 +41,7 @@ The cloud model compiles once per order; the device model runs on every frame. F
 
 Open the live site in Chrome 139 or newer on a laptop or desktop. For on-device checks, enable `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`, restart Chrome, then follow **Setup** in the app to download Gemini Nano. Without it, Vouch runs every check in the cloud.
 
-No products at hand? Choose **Use demo** on New order. It fills in a real chat (a customer who switches from a white mug to a pink marble one, in two languages) and real photos of a real parcel. Build the checklist, start packing, choose **Use the demo photos**, try the mistakes (White mug, Both mugs, No coffee, One spoon, Extra fork), then **Packed right**, confirm the card by hand and seal. The receipt page lets you send the proof on WhatsApp or copy the link.
+No products at hand? Choose **Use demo** on New order. It fills in a real chat (a customer who switches from a white mug to a pink marble one halfway through) and real photos of a real parcel. Build the checklist, start packing, choose **Use the demo photos**, try the mistakes (White mug, Both mugs, No coffee, One spoon, Extra fork), then **Packed right**, confirm the card by hand and seal. The receipt page lets you send the proof on WhatsApp or copy the link.
 
 ## Run it locally
 

@@ -85,8 +85,7 @@ function ChatScene() {
           <span className="len">0:07</span>
         </div>
         <div className="msg in change" style={d(4)}>
-          wait, mug ta pink marble ta dien, white na
-          <span className="translate">make it the pink marble mug, not the white one</span>
+          wait, actually make it the pink marble one. not the white
           <time>21:09</time>
           <span className="msg-sticker">
             <Sticker tilt={-8} tone="signal">
@@ -228,7 +227,7 @@ const STEPS = [
     n: "1",
     where: <span className="oracle cloud">Cloud, once per order</span>,
     title: "Read the chat once.",
-    body: "Screenshots, voice notes, half-sentences in two languages. Gemini follows the whole conversation, catches the change in the middle, and writes the final order as checks, including what must not go in the box.",
+    body: "Screenshots, voice notes, half-sentences and typos. Gemini follows the whole conversation, catches the change in the middle, and writes the final order as checks, including what must not go in the box.",
     tags: ["Screenshots", "Voice notes", "Any language", "Changes and cancellations"],
     tone: "blush",
     scene: (

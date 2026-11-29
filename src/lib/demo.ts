@@ -11,7 +11,7 @@ export const DEMO_TITLE = "Nadia, coffee gift";
 export const DEMO_CHAT = `Nadia: hi! is the marble mug still available?
 Shop: yes! white with a blue flower, or pink marble (sent 2 photos)
 Nadia: one white mug, two spoons and a coffee sachet please
-Nadia: wait, mug ta pink marble ta dien, white na
+Nadia: wait, actually make it the pink marble one. not the white
 Nadia: its a gift, add a thank-you card. nothing else in the box please`;
 
 const DEMO_PRODUCTS = ["white-mug.jpg", "pink-marble-mug.jpg"];

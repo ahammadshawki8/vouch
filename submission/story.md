@@ -2,7 +2,7 @@
 
 **Vouch turns a customer's chat into a checklist the parcel has to pass, then watches the box while you pack, so a small seller never ships the wrong thing again.**
 
-A seller pastes the conversation: screenshots, voice notes, half-sentences in two languages, the customer changing her mind halfway through. Gemini in the cloud reads it once and writes the final order as small yes or no checks. Gemini Nano runs those checks on the seller's own laptop, on every settled camera frame, for free and without internet. Plain code, not a model, decides when the parcel may be sealed. Then the customer gets a link with the sealed photo and every check, before the parcel even arrives.
+A seller pastes the conversation: screenshots, voice notes, half-sentences and typos, the customer changing her mind halfway through. Gemini in the cloud reads it once and writes the final order as small yes or no checks. Gemini Nano runs those checks on the seller's own laptop, on every settled camera frame, for free and without internet. Plain code, not a model, decides when the parcel may be sealed. Then the customer gets a link with the sealed photo and every check, before the parcel even arrives.
 
 - **Live app:** https://vouch-9315d.web.app
 - **Code (MIT):** https://github.com/ahammadshawki8/vouch
@@ -11,7 +11,7 @@ A seller pastes the conversation: screenshots, voice notes, half-sentences in tw
 
 > **Try it in 60 seconds, no login needed**
 > 1. Open the live app and go to **New order**, then **Use demo**. It fills in a real chat and the shop's two product photos.
-> 2. Press **Build the checklist**. Watch Gemini catch the change of mind written in Banglish.
+> 2. Press **Build the checklist**. Watch Gemini catch the customer changing her mind halfway through.
 > 3. **Start packing**, then **Use the demo photos**: real photos of a real parcel. Tap **I checked this** on the card.
 > 4. The parcel opens packed wrong. Press **Seal the parcel** and watch Vouch refuse. Switch to **Packed right** and seal it.
 > 5. On the receipt, **Copy link** and open it on your phone. That is what the customer sees.
@@ -26,7 +26,7 @@ A seller pastes the conversation: screenshots, voice notes, half-sentences in tw
 
 It is past one in the morning, and Rumi is still on her bedroom floor with thirty open boxes. She makes ceramic mugs and sells them through a Facebook page and WhatsApp. There is no shop, no catalogue and no barcode. Every order is a chat.
 
-At 9:06 that evening, Nadia asked for one white mug, two spoons and a coffee sachet. It was a gift for her mother. At 9:09, she changed her mind in the way people really write: *"wait, mug ta pink marble ta dien, white na."* Make it the pink marble one, not the white. At 9:10 she added a thank-you card, and asked for nothing else in the box.
+At 9:06 that evening, Nadia asked for one white mug, two spoons and a coffee sachet. It was a gift for her mother. At 9:09, she changed her mind in the way people really write: *"wait, actually make it the pink marble one. not the white."* At 9:10 she added a thank-you card, and asked for nothing else in the box.
 
 Rumi read that chat once, between forty others. At 1 a.m. she packed from memory. The white mug went in.
 
@@ -39,10 +39,10 @@ Nobody here was careless. Rumi is one person doing the work of a whole warehouse
 ## Inspiration
 
 - **Selling in chat is now a trillion-dollar habit.** Shopping on social platforms was forecast to reach **$1.2 trillion by 2025**, growing three times as fast as traditional ecommerce ([Accenture, 2022](https://newsroom.accenture.com/news/2022/shopping-on-social-media-platforms-expected-to-reach-1-2-trillion-globally-by-2025-new-accenture-study-finds)). **59%** of social buyers said they are more likely to support small and medium businesses this way.
-- **The sellers are small, and they are everywhere.** WhatsApp Business alone passed **200 million monthly users**, up from 50 million in 2020 ([TechCrunch, 2023](https://techcrunch.com/2023/06/27/whatsapp-business-crosses-200m-maus-introduces-personlized-messages-feature/)). In Bangladesh, about **12,000 of 20,000** Facebook selling pages were run by women entrepreneurs ([The Daily Star, citing e-CAB, 2019](https://www.thedailystar.net/star-weekend/business/news/her-business-revolution-1769959)).
+- **The sellers are small, and they are everywhere.** WhatsApp Business alone passed **200 million monthly users**, up from 50 million in 2020 ([TechCrunch, 2023](https://techcrunch.com/2023/06/27/whatsapp-business-crosses-200m-maus-introduces-personlized-messages-feature/)).
 - **Trust is the bottleneck.** **Half** of social media users worry that a social purchase will not be protected or refunded properly ([Accenture, 2022](https://newsroom.accenture.com/news/2022/shopping-on-social-media-platforms-expected-to-reach-1-2-trillion-globally-by-2025-new-accenture-study-finds)).
 - **Packing mistakes are common, and customers remember them.** **41%** of shoppers returned an item because the retailer got it wrong: wrong size, wrong colour or the wrong item altogether. **97%** say the way a seller handles returns decides whether they buy again ([Voxware consumer survey, 2020](https://www.mmh.com/article/voxware_returns_survey_mistakes_lead_to_costly_returns)).
-- **Warehouses solved this with scanners. Chat sellers have nothing.** Their "order" is a conversation in screenshots, voice notes and mixed languages, and the most important line is often the one where the customer changes her mind.
+- **Warehouses solved this with scanners. Chat sellers have nothing.** Their "order" is a conversation in screenshots, voice notes and half-sentences, and the most important line is often the one where the customer changes her mind.
 
 ![Orders live in chat. Mistakes live in the box: $1.2T in social commerce, 1 in 2 shoppers fear purchases will not be protected, 41% returned an item because the seller got it wrong, 97% say returns decide if they buy again](https://ahammadshawki8.github.io/panaroma/files/e4f87f6a-75bb-4a40-ad42-46b952987b13.png)
 
@@ -61,7 +61,7 @@ Vouch is a packing table in a browser tab. It follows the seller from the chat t
 
 ![Building the checklist from the demo chat: one click, then the review page shows the change spotted and six checks](https://ahammadshawki8.github.io/panaroma/files/d2f8404e-7485-4fae-9e7c-e2ceed3e8134.gif)
 
-*One click turns a messy, two-language chat into six checks, including the one the seller would have missed.*
+*One click turns a messy chat into six checks, including the one the seller would have missed.*
 
 **2. Review it in plain words.** The seller sees what goes in the box, the change the customer made, and every check, with the customer's own words beside each one as evidence. Anything can be removed or added by hand. Technical details stay folded away.
 
@@ -89,7 +89,7 @@ Vouch is a packing table in a browser tab. It follows the seller from the chat t
 
 This is the demo order exactly as the live app handles it, timed from our recordings.
 
-1. **The chat:** five messages and two product photos. The customer changes the mug in Banglish and adds "nothing else in the box please".
+1. **The chat:** five messages and two product photos. Halfway through, the customer swaps the white mug for the pink marble one and adds "nothing else in the box please".
 2. **Build the checklist: about 8 seconds.** Gemini returns *One pink marble mug, two spoons, a coffee sachet and a thank-you card*, flags "The customer changed one thing: white mug to pink marble mug", and writes six checks.
 3. **Pack it wrong: caught in about 5 seconds.** With the white mug in the box, the pink marble mug check fails and the seal locks.
 4. **Pack it right, then seal: under 9 seconds from press to receipt.** That includes the final look, the online double-check of the spoons, the white mug and "nothing else", and the seal moment.
@@ -148,7 +148,7 @@ Vouch has its own identity: a tape-tick mark, Funnel Display and Funnel Sans, a 
 - **One big question misses wrong parcels.** Asking a small model "is this exactly the order?" caught only 8 of 15 wrong parcels in our benchmark. Breaking the order into specific, tested yes or no questions caught 14 of 15.
 - **Counting is hard for small models.** In our tests, Nano counted two pens right only 1 time in 5, so every count is decided in the cloud.
 - **The cloud answered about the wrong photo.** When we sent product photos alongside the parcel frame, the cloud judged the product photo instead of the box. Re-checks now send the frame alone.
-- **Changes written in the customer's own words.** "Lal saree" had to match the English check "No red saree", and "make it 3 candles" must not invent a "No 2 candles" check. Our chat benchmark found both; the fixes took the exact-match rate from 76% to 100% in the final run.
+- **Changes written in the customer's own words.** A change written in another language had to match its English check, and "make it 3 candles" must not invent a "No 2 candles" check. Our chat benchmark found both; the fixes took the exact-match rate from 76% to 100% in the final run.
 - **Rate limits on a free tier.** When a browser has no Gemini Nano, every look goes to the cloud. The live loop now looks again only when the scene changes, and errors are explained in plain words.
 
 ## Accomplishments that we're proud of
@@ -196,7 +196,6 @@ Most entries in a hybrid AI hackathon send the same prompt to the device first a
 - Accenture. *Shopping on social media platforms expected to reach $1.2 trillion globally by 2025*. January 2022. Survey of 10,053 social media users in five countries. [Link](https://newsroom.accenture.com/news/2022/shopping-on-social-media-platforms-expected-to-reach-1-2-trillion-globally-by-2025-new-accenture-study-finds)
 - Voxware. *Returns survey: retailer mistakes lead to costly returns*. Fifth biennial consumer survey, October 2020, as reported by Modern Materials Handling, December 2020. [Link](https://www.mmh.com/article/voxware_returns_survey_mistakes_lead_to_costly_returns)
 - TechCrunch. *WhatsApp Business crosses 200M monthly active users*. June 2023. [Link](https://techcrunch.com/2023/06/27/whatsapp-business-crosses-200m-maus-introduces-personlized-messages-feature/)
-- The Daily Star. *Her business revolution*. July 2019, citing the e-Commerce Association of Bangladesh. [Link](https://www.thedailystar.net/star-weekend/business/news/her-business-revolution-1769959)
 - Firebase. *Hybrid inference with Firebase AI Logic* and the Chrome built-in AI Prompt API, which Vouch is built on.
 - Our own benchmark: method, datasets and raw results in [`bench/RESULTS.md`](https://github.com/ahammadshawki8/vouch/blob/main/bench/RESULTS.md).
 - Photography on the landing page from Unsplash (Unsplash License): Filipp Romanovski, Rifki Kurniawan, RoseBox, Vitaly Gariev. Demo and benchmark parcels photographed by the team.

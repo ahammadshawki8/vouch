@@ -22,7 +22,7 @@ Gemini Nano: Chrome 139+ on a desktop or laptop, `chrome://flags/#prompt-api-for
 ## Demo script (for the video)
 
 1. Landing: the hero animation, then How it works (chat, checklist, camera, receipt; all the same mug order the demo uses).
-2. New order, **Use demo**. Point out the chat: the customer changes "one white mug" to "pink marble" in Banglish. **Build the checklist** (cloud, about 3 to 15 s).
+2. New order, **Use demo**. Point out the chat: halfway through, the customer changes "one white mug" to "the pink marble one". **Build the checklist** (cloud, about 3 to 15 s).
 3. Review: "The customer changed one thing", the checklist (Pink marble mug, No white mug, Exactly 2 spoons, Coffee sachet, Thank-you card by hand, Nothing else). Optional: open Technical details and run **Test the questions** to show validation on the device.
 4. **Start packing**, then **Use the demo photos**. Press **I checked this** on the card. It starts on **White mug**: the device usually shows the pink mug Missing within a few seconds and the tab icon turns red (Nano is not right every time; that is what the seal is for). Press **Seal the parcel** anyway: a final look on the device, then "Double-checking 3 items online", then "Not sealed. The final check found: Remove from the box: No white mug".
 5. **Packed right**: the cloud rows reset to "At seal" and the device checks turn green. **Seal the parcel**: a final look, the online double-check (white mug, spoons, nothing else), then the seal moment.

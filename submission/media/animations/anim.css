@@ -1,0 +1,29 @@
+@font-face { font-family: "D"; src: url(../posters/display.woff2) format("woff2"); font-weight: 300 800; }
+@font-face { font-family: "S"; src: url(../posters/sans.woff2) format("woff2"); font-weight: 300 800; }
+:root {
+  --paper: #f6efe8; --card: #fffaf5; --ink: #161311; --ink-2: #554c46; --ink-3: #8b8078; --line: #e8dbcf;
+  --signal: #ff5b1f; --pass: #1e7a4e; --bubble: #efe4da; --mine: #d8efe2; --kraft: #d6b48b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "S", sans-serif; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+.ease { transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* Chat card */
+.chat { background: var(--card); border-radius: 18px; box-shadow: 0 14px 34px rgba(22, 19, 17, 0.1), 0 0 0 1px rgba(22, 19, 17, 0.04); padding: 16px 16px 18px; }
+.chat .who { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 13px; margin-bottom: 12px; }
+.chat .av { width: 26px; height: 26px; border-radius: 50%; background: #e7c4c0; display: grid; place-items: center; font-weight: 800; font-size: 12px; }
+.msg { font-size: 12.5px; line-height: 1.4; padding: 9px 12px; border-radius: 12px; background: var(--bubble); max-width: 82%; margin-top: 9px; }
+.msg.mine { background: var(--mine); margin-left: auto; }
+.msg.change { box-shadow: 0 0 0 2px var(--signal); }
+.tag { display: inline-block; margin-top: 12px; font-size: 9.5px; font-weight: 800; color: #fff; background: var(--signal); border-radius: 999px; padding: 3px 8px; }
+
+/* Checklist card */
+.list { background: var(--card); border-radius: 18px; box-shadow: 0 14px 34px rgba(22, 19, 17, 0.1), 0 0 0 1px rgba(22, 19, 17, 0.04); padding: 16px 18px 10px; }
+.list h4 { font-family: "D"; font-weight: 750; font-size: 16px; letter-spacing: -0.01em; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 12.5px; }
+.row:last-child { border-bottom: 0; }
+.row small { margin-left: auto; font-weight: 600; font-size: 9.5px; color: var(--ink-3); }
+.dot { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 2px #cfc3b8; display: grid; place-items: center; transition: background 300ms, box-shadow 300ms; }
+.dot svg { width: 11px; opacity: 0; transition: opacity 200ms; }
+.row.ok .dot { background: var(--pass); box-shadow: none; }
+.row.ok .dot svg { opacity: 1; }

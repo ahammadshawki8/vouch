@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="anim.css">
+<style>
+html, body { width: 720px; height: 450px; }
+body { background: repeating-linear-gradient(135deg, #d6b48b 0 14px, #d2af85 14px 15px); }
+h2 { position: absolute; left: 28px; top: 26px; font-family: "D"; font-weight: 780; font-size: 30px; letter-spacing: -0.025em; }
+.zone { position: absolute; left: 28px; right: 28px; top: 196px; height: 182px; border: 3px dashed rgba(22, 19, 17, 0.45); border-radius: 22px; transition: border-color 300ms, background 300ms; }
+.zone p { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-family: "D"; font-weight: 700; font-size: 18px; transition: color 300ms; }
+.zone.done { border: 3px solid var(--pass); background: rgba(30, 122, 78, 0.08); }
+.zone.done p { color: var(--pass); }
+.item { position: absolute; opacity: 0; transform: translate(var(--fx, 0), var(--fy, -160px)) rotate(var(--r0, -10deg)); transition: transform 700ms cubic-bezier(0.2, 0.9, 0.25, 1.05), opacity 300ms; }
+.item.in { opacity: 1; transform: rotate(var(--r, 0deg)); }
+.shot { width: 128px; background: #fff; border-radius: 12px; padding: 8px; box-shadow: 0 12px 26px rgba(22, 19, 17, 0.2); }
+.shot .msg { font-size: 9px; padding: 6px 8px; border-radius: 8px; margin-top: 6px; max-width: 100%; }
+.photo { width: 96px; height: 106px; background: #fff; border-radius: 10px; padding: 6px 6px 16px; box-shadow: 0 12px 26px rgba(22, 19, 17, 0.2); }
+.photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.voice { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 8px 14px 8px 8px; box-shadow: 0 12px 26px rgba(22, 19, 17, 0.2); font-size: 11px; font-weight: 700; }
+.voice b { width: 24px; height: 24px; border-radius: 50%; background: var(--pass); display: grid; place-items: center; }
+.voice b::after { content: ""; border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
+.voice span { display: flex; gap: 2px; align-items: center; }
+.voice span i { width: 2.5px; background: var(--ink); border-radius: 2px; }
+.label { position: absolute; font-size: 11px; font-weight: 800; color: #fff; background: var(--ink); padding: 5px 11px; border-radius: 999px; opacity: 0; transition: opacity 300ms; }
+.label.in { opacity: 1; }
+.btn { position: absolute; left: 50%; top: 112px; transform: translateX(-50%) translateY(10px); opacity: 0; background: var(--ink); color: #fff; font-weight: 800; font-size: 14px; padding: 11px 22px; border-radius: 999px; transition: opacity 300ms, transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.btn.in { opacity: 1; transform: translateX(-50%); }
+</style></head>
+<body>
+<h2>Drop everything the customer sent</h2>
+<div class="zone" id="zone"><p id="zt">Drop the whole conversation here</p></div>
+
+<span class="label" id="l1" style="left:52px;top:160px">Chat screenshots</span>
+<div class="item shot" id="i1" style="left:52px;top:190px;--r:-3deg;--fx:-120px;--fy:-60px">
+  <div class="msg">one white mug, two spoons and a coffee sachet please</div>
+  <div class="msg mine">sure! sending tomorrow</div>
+  <div class="msg">wait, actually make it the pink marble one. not the white</div>
+</div>
+
+<span class="label" id="l2" style="left:236px;top:164px">Product photos you sent</span>
+<div class="item photo" id="i2" style="left:230px;top:200px;--r:-4deg"><img src="../../../public/demo/white-mug.jpg" alt=""></div>
+<div class="item photo" id="i3" style="left:318px;top:206px;--r:3deg;--fx:80px"><img src="../../../public/demo/pink-marble-mug.jpg" alt=""></div>
+
+<span class="label" id="l3" style="left:470px;top:184px">Voice notes</span>
+<div class="item voice" id="i4" style="left:452px;top:220px;--r:0deg;--fx:120px;--fy:-40px"><b></b><span><i style="height:8px"></i><i style="height:14px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:7px"></i></span>0:07</div>
+
+<div class="btn" id="btn">Build the checklist</div>
+
+<script>
+  const steps = [
+    [500, () => { i1.classList.add("in"); }],
+    [900, () => l1.classList.add("in")],
+    [1500, () => i2.classList.add("in")],
+    [1900, () => { i3.classList.add("in"); l2.classList.add("in"); }],
+    [2700, () => { i4.classList.add("in"); l3.classList.add("in"); }],
+    [3700, () => { zone.classList.add("done"); zt.textContent = "4 files added"; }],
+    [4500, () => btn.classList.add("in")],
+  ];
+  window.start = () => steps.forEach(([at, fn]) => setTimeout(fn, at));
+</script>
+</body></html>
