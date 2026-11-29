@@ -1,8 +1,44 @@
+import type { Source } from "../core/types";
+import { toBase64 } from "./files";
+
 /**
- * Demo material so anyone can try Vouch end to end without products or a webcam.
- * The AI really runs on these: the sample chat goes through the cloud compiler, and the demo box
- * is a drawn photo that the on-device model checks like any camera frame.
+ * The demo order, so anyone can try Vouch end to end without products or a webcam. It is a real
+ * parcel photographed for the benchmark (bench/data/order2): the chat goes through the cloud
+ * compiler and the photos are checked like any camera frame. Served from public/demo.
  */
+export const DEMO_TITLE = "Nadia, coffee gift";
+
+export const DEMO_CHAT = `Nadia: hi! is the marble mug still available?
+Shop: yes! white with a blue flower, or pink marble (sent 2 photos)
+Nadia: one white mug, two spoons and a coffee sachet please
+Nadia: wait, mug ta pink marble ta dien, white na
+Nadia: its a gift, add a thank-you card. nothing else in the box please`;
+
+const DEMO_PRODUCTS = ["white-mug.jpg", "pink-marble-mug.jpg"];
+
+/** Photos of the demo parcel: packed right, and each mistake Vouch should catch. */
+export const DEMO_SCENES = [
+  { id: "right", label: "Packed right" },
+  { id: "wrong-color", label: "White mug" },
+  { id: "left-in", label: "Both mugs" },
+  { id: "missing", label: "No coffee" },
+  { id: "count", label: "One spoon" },
+  { id: "extra", label: "Extra fork" },
+] as const;
+export type DemoScene = (typeof DEMO_SCENES)[number]["id"];
+export const demoPhoto = (scene: DemoScene) => `/demo/${scene}.jpg`;
+
+/** The product photos the shop sent, as order sources. */
+export async function demoSources(): Promise<Source[]> {
+  return Promise.all(
+    DEMO_PRODUCTS.map(async (name, i) => {
+      const blob = await (await fetch(`/demo/${name}`)).blob();
+      return { id: `S${i + 1}`, kind: "product" as const, name, mimeType: "image/jpeg", data: await toBase64(blob) };
+    }),
+  );
+}
+
+/* The drawn reference order below is used by the developer console helpers in src/dev.ts only. */
 
 export const SAMPLE_TITLE = "Maya, stationery gift";
 
@@ -108,13 +144,13 @@ export function markSetupDone() {
   }
 }
 
-/** Hand-off from setup or the sample button to the New order form. */
+/** Hand-off from a "Use demo" button elsewhere to the New order form, which fills in the demo. */
 const PREFILL_KEY = "vouch.prefill";
-export function queueSample() {
-  sessionStorage.setItem(PREFILL_KEY, "sample");
+export function queueDemo() {
+  sessionStorage.setItem(PREFILL_KEY, "demo");
 }
-export function takeSample(): boolean {
-  const v = sessionStorage.getItem(PREFILL_KEY) === "sample";
+export function takeDemo(): boolean {
+  const v = sessionStorage.getItem(PREFILL_KEY) === "demo";
   sessionStorage.removeItem(PREFILL_KEY);
   return v;
 }

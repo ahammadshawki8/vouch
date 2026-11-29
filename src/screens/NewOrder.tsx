@@ -6,7 +6,7 @@ import { dataUrl, fileToSource, textSource, AUDIO_PICKER } from "../lib/files";
 import { newId, repo } from "../data/repo";
 import { go } from "../router";
 import { DotArrow, Sticker } from "../components/Brand";
-import { SAMPLE_CHAT, SAMPLE_PHOTOS, SAMPLE_TITLE, drawNotebookPhoto, takeSample } from "../lib/demo";
+import { DEMO_CHAT, DEMO_TITLE, demoSources, takeDemo } from "../lib/demo";
 
 const KIND_TEXT: Record<SourceKind, string> = {
   screenshot: "Chat screenshot",
@@ -26,22 +26,23 @@ export function NewOrder() {
   const input = useRef<HTMLInputElement>(null);
   const counter = useRef(1);
 
-  const useSample = () => {
-    setTitle(SAMPLE_TITLE);
-    setChat(SAMPLE_CHAT);
-    setFiles(
-      SAMPLE_PHOTOS.map((color, i) => ({
-        id: `S${i + 1}`,
-        kind: "product",
-        name: `notebook-${color}.jpg`,
-        mimeType: "image/jpeg",
-        data: drawNotebookPhoto(color).split(",")[1],
-      })),
-    );
-    counter.current = SAMPLE_PHOTOS.length + 1;
+  /** Fill the form with the demo order: a real chat and the shop's real product photos. */
+  const [isDemo, setIsDemo] = useState(false);
+  const useDemo = async () => {
+    setError(null);
+    try {
+      const photos = await demoSources();
+      setTitle(DEMO_TITLE);
+      setChat(DEMO_CHAT);
+      setFiles(photos);
+      counter.current = photos.length + 1;
+      setIsDemo(true);
+    } catch (e) {
+      setError(`The demo photos did not load: ${e instanceof Error ? e.message : String(e)}`);
+    }
   };
   useEffect(() => {
-    if (takeSample()) useSample();
+    if (takeDemo()) void useDemo();
   }, []);
 
   useEffect(() => {
@@ -82,6 +83,7 @@ export function NewOrder() {
       updatedAt: now,
       status: "draft",
       sources,
+      ...(isDemo ? { demo: true } : {}),
     };
     try {
       await repo().saveOrder(order);
@@ -108,6 +110,9 @@ export function NewOrder() {
             packing table.
           </p>
         </div>
+        <button className="btn pill big" onClick={() => void useDemo()} disabled={busy}>
+          Use demo
+        </button>
       </div>
 
       {!firebaseConfigured && (
@@ -142,6 +147,13 @@ export function NewOrder() {
                 Drop or click
               </Sticker>
             </span>
+            <img
+              className="how-gif"
+              src="/media/upload.gif"
+              width={480}
+              height={300}
+              alt="Chat screenshots, the product photos you sent and a voice note all go into this box together."
+            />
             <strong>Drop the whole conversation here</strong>
             <span className="muted">Phone screenshots work best. Add the product photos you showed the customer.</span>
             <div className="kinds" aria-hidden="true">
@@ -213,12 +225,7 @@ export function NewOrder() {
             />
           </div>
           <div className="field">
-            <div className="label-row">
-              <label htmlFor="chat">Or paste the messages</label>
-              <button type="button" className="text-btn" onClick={useSample}>
-                Use the sample order
-              </button>
-            </div>
+            <label htmlFor="chat">Or paste the messages</label>
             <textarea
               id="chat"
               value={chat}

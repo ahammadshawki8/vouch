@@ -1002,3 +1002,114 @@ code {
     font-size: 24px;
   }
 }
+
+/* ---------- How-to animations (setup, new order, pack station) ---------- */
+
+.how-gif {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  border-radius: var(--r-md);
+  box-shadow: 0 10px 30px rgba(22, 19, 17, 0.25);
+  background: #2a2420;
+}
+.ts-empty .how-gif {
+  max-width: min(480px, 92%);
+}
+.dropzone .how-gif {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  margin-bottom: 8px;
+}
+.demo-switch {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+/* Pack station: the empty camera area fits short laptop screens; buttons never fall below the edge. */
+.stage-empty {
+  max-height: 100%;
+  overflow-y: auto;
+  gap: 14px;
+  padding: 28px 32px;
+}
+.stage-empty h2 {
+  font-size: clamp(30px, min(3.4vw, 5.6vh), 56px);
+}
+.stage-empty p {
+  font-size: 16px;
+}
+.stage-empty .how-gif {
+  width: min(400px, 100%, 48vh);
+  max-width: none;
+}
+.details-toggle {
+  border: 0;
+  background: none;
+  padding: 6px 4px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-3);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.details-toggle:hover {
+  color: var(--ink);
+}
+
+/* Review: the seller's checklist first, technical details folded away at the bottom. */
+.check-row.simple {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 18px 4px;
+}
+.check-row.simple h4 {
+  font-size: 24px;
+}
+.review-go {
+  margin-top: 28px;
+  display: flex;
+  justify-content: flex-end;
+}
+details.tech {
+  margin-top: 56px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+details.tech > summary {
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 15px;
+  color: var(--ink-3);
+  list-style-position: inside;
+}
+details.tech > summary:hover {
+  color: var(--ink);
+}
+details.tech[open] > summary {
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+details.tech .where-strip {
+  margin: 16px 0;
+}
+
+/* Landing: the four-step animation that explains Vouch, right under the call to action. */
+.hero-story {
+  margin: 56px auto 0;
+  max-width: 1000px;
+  padding: 0 4px;
+}
+.hero-story img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 60px rgba(22, 19, 17, 0.16), inset 0 0 0 1px var(--line);
+  background: var(--paper);
+}

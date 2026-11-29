@@ -3,8 +3,8 @@ import { prepareDeviceModel, useDeviceStatus } from "../ai/device";
 import { firebaseConfigured } from "../firebase/app";
 import { startCamera, stopCamera } from "../runtime/camera";
 import { go, href } from "../router";
-import { markSetupDone, queueSample } from "../lib/demo";
-import { DotArrow, TapeTick } from "../components/Brand";
+import { markSetupDone, queueDemo } from "../lib/demo";
+import { DotArrow } from "../components/Brand";
 import { CheckIcon } from "../components/Icons";
 
 type StepId = "browser" | "nano" | "camera" | "start";
@@ -63,13 +63,12 @@ export function Setup() {
     }
   };
 
-  const finish = (sample: boolean) => {
+  /** Leave setup for a new order: the seller's own, or the demo filled in for them. */
+  const finish = (demo: boolean) => {
     stopCamera(streamRef.current);
     markSetupDone();
-    if (sample) {
-      queueSample();
-      go({ name: "new" });
-    } else go({ name: "orders" });
+    if (demo) queueDemo();
+    go({ name: "new" });
   };
 
   const nanoText = nanoOk
@@ -104,8 +103,18 @@ export function Setup() {
             )}
             {cam !== "on" && (
               <div className="ts-empty">
-                <TapeTick size={120} />
-                <p>{cam === "skipped" ? "No camera. You will use photos or the demo box." : "The camera view appears here."}</p>
+                <img
+                  className="how-gif"
+                  src="/media/camera.gif"
+                  width={480}
+                  height={300}
+                  alt="A camera held above the open box, looking straight down. As each item goes in, its check turns green."
+                />
+                <p>
+                  {cam === "skipped"
+                    ? "No camera. You can check parcels from photos instead."
+                    : "Hold the camera above the box, looking straight down. The live view appears here."}
+                </p>
               </div>
             )}
           </div>
@@ -202,7 +211,7 @@ export function Setup() {
               state={states.camera}
               active={active === "camera"}
               title="Point a camera into the box"
-              summary={cam === "on" ? "Camera is live" : cam === "skipped" ? "Skipped, using photos or the demo box" : "Any webcam works"}
+              summary={cam === "on" ? "Camera is live" : cam === "skipped" ? "Skipped, using photos instead" : "Any webcam works"}
               onOpen={setOpen}
             >
               <p>Any webcam works. Aim it down into an open box on your table. The picture stays on this computer.</p>
@@ -230,20 +239,20 @@ export function Setup() {
               state={active === "start" ? "now" : "todo"}
               active={active === "start"}
               title="Pack your first order"
-              summary="The sample order, packed wrong first, then right"
+              summary="Your own order, or the demo"
               onOpen={setOpen}
             >
               <p>
-                Start with a real-looking chat from a customer who changes her mind halfway through. Then pack it with
-                the demo box: wrong first, to see Vouch stop you, then right.
+                Add the chat from a real customer and pack it with your own products. No products at hand? The demo
+                fills in a real customer chat and photos of a real parcel for you.
               </p>
               <div className="row-actions">
-                <button className="btn primary big" onClick={() => finish(true)}>
-                  Try the sample order
+                <button className="btn primary big" onClick={() => finish(false)}>
+                  Add my first order
                   <DotArrow />
                 </button>
-                <button className="btn pill big" onClick={() => finish(false)}>
-                  Go to my orders
+                <button className="btn pill big" onClick={() => finish(true)}>
+                  Use demo
                 </button>
               </div>
             </AccStep>

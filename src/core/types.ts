@@ -124,6 +124,8 @@ export interface Order {
   sources: Source[];
   suite?: TestSuite;
   receiptId?: string;
+  /** Made with "Use demo": the pack station offers the demo parcel photos for it. */
+  demo?: boolean;
 }
 
 /** Per-test outcome on a single frame. */

@@ -7,6 +7,7 @@ import { DotArrow, TapeTick } from "../components/Brand";
 import { ArrowIcon } from "../components/Icons";
 import { PhotoCard } from "../components/PhotoCard";
 import { PHOTOS } from "../lib/photos";
+import { queueDemo } from "../lib/demo";
 
 function destination(o: Order): Route {
   if (o.status === "vouched" && o.receiptId) return { name: "receipt", id: o.receiptId };
@@ -61,10 +62,21 @@ export function Orders() {
             Start with the customer's chat: screenshots, pasted messages, voice notes and the product photos you sent
             them.
           </p>
-          <a className="btn primary big" href={href({ name: "new" })}>
-            Add the first order
-            <DotArrow />
-          </a>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <a className="btn primary big" href={href({ name: "new" })}>
+              Add the first order
+              <DotArrow />
+            </a>
+            <button
+              className="btn pill big"
+              onClick={() => {
+                queueDemo();
+                go({ name: "new" });
+              }}
+            >
+              Use demo
+            </button>
+          </div>
           <span className="bg-tick">
             <TapeTick size={360} />
           </span>

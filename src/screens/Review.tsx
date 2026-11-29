@@ -10,13 +10,19 @@ import { DotArrow, Sticker } from "../components/Brand";
 import { QuestionTest } from "../components/QuestionTest";
 
 const TYPE_TEXT: Record<TestType, string> = {
-  PRESENCE: "Must be in the box",
-  COUNT: "Exact quantity",
-  ATTRIBUTE: "Right variant",
+  PRESENCE: "In the box",
+  COUNT: "Exact number",
+  ATTRIBUTE: "The right one",
   ABSENCE: "Must not be in the box",
-  NO_EXTRAS: "Nothing extra",
-  ATTESTATION: "You confirm by hand",
+  NO_EXTRAS: "Nothing else in the box",
+  ATTESTATION: "You check this by hand",
 };
+
+/** What a check means, in the seller's words. */
+function plainKind(t: Test): string {
+  if (t.type === "COUNT" && t.expectedCount) return `Exactly ${t.expectedCount}`;
+  return TYPE_TEXT[t.type];
+}
 
 const VALIDATION_TEXT: Record<TestValidation, string> = {
   passed: "Tested on the photos",
@@ -129,10 +135,7 @@ export function Review({ id }: { id: string }) {
                 <img src={dataUrl(s)} alt={s.name} />
               </div>
               <div className="meta">
-                <span>
-                  <span className="sid">{s.id}</span>{" "}
-                  <span className="faint">{s.kind === "product" ? "Product photo" : "Chat screenshot"}</span>
-                </span>
+                <span className="faint">{s.kind === "product" ? "Product photo" : "Chat screenshot"}</span>
               </div>
             </div>
           ))}
@@ -164,42 +167,80 @@ export function Review({ id }: { id: string }) {
             </div>
           )}
 
-          {(suite.openQuestions.length > 0 || notes.length > 0) && (
-            <div style={{ display: "grid", gap: 10, marginTop: 32 }}>
-              {suite.openQuestions.length > 0 && (
-                <div className="note warn">
-                  <strong>Ask the customer before packing.</strong> {suite.openQuestions.join(" ")}
-                </div>
-              )}
-              {notes.map((w) => (
-                <div className="note warn" key={w}>
-                  {w}
-                </div>
-              ))}
+          {suite.openQuestions.length > 0 && (
+            <div className="note warn" style={{ marginTop: 32 }}>
+              <strong>Ask the customer before packing.</strong> {suite.openQuestions.join(" ")}
             </div>
           )}
 
-          <section className="block" aria-labelledby="where-title">
+          <section className="block" aria-labelledby="checks-title">
             <div className="block-head">
-              <h2 id="where-title">Where each check runs</h2>
+              <h2 id="checks-title">Your checklist</h2>
               <span className="small muted">
-                {suite.validated
-                  ? "On-device questions were tested on the right item and the wrong variants."
-                  : "Test the questions on the product photos before you pack."}
+                Vouch checks each line while you pack. Remove anything that is wrong, or add something to check by hand.
               </span>
             </div>
+            <ul className="checks">
+              {suite.tests.map((t, i) => (
+                <li className="check-row simple" key={t.id} style={{ "--i": i } as React.CSSProperties}>
+                  <div>
+                    <h4>{checkLabel(t)}</h4>
+                    <div className="kind">
+                      <span>{plainKind(t)}</span>
+                      {t.evidence && <span className="quote">{t.evidence}</span>}
+                    </div>
+                  </div>
+                  <button className="btn ghost small" onClick={() => removeTest(t.id)}>
+                    Remove
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <div className="add-row">
+              <input
+                type="text"
+                aria-label="Add something you will confirm by hand"
+                placeholder="Add something to confirm by hand, like size M or a gift note"
+                value={manual}
+                onChange={(e) => setManual(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && addManual()}
+              />
+              <button className="btn pill" onClick={addManual} disabled={!manual.trim()}>
+                Add check
+              </button>
+            </div>
+          </section>
+
+          <div className="review-go">
+            <button className="btn primary big" onClick={confirm} disabled={suite.tests.length === 0}>
+              Start packing
+              <DotArrow />
+            </button>
+          </div>
+
+          <details className="tech">
+            <summary>Technical details</summary>
+            <p className="small muted">
+              Where each check runs, the yes or no questions the camera model answers, and how they were tested. You do
+              not need any of this to pack.
+            </p>
+            {notes.map((w) => (
+              <div className="note" key={w}>
+                {w}
+              </div>
+            ))}
             <div className="where-strip">
-              <div className="where-cell device" style={{ "--i": 0 } as React.CSSProperties}>
+              <div className="where-cell device">
                 <span className="n num">{counts.DEVICE}</span>
                 <span className="muted">on this device, offline, free</span>
               </div>
-              <div className="where-cell" style={{ "--i": 1 } as React.CSSProperties}>
+              <div className="where-cell">
                 <span className="n num" style={{ color: "#2b4fc9" }}>
                   {counts.CLOUD}
                 </span>
                 <span className="muted">in the cloud, for fine detail</span>
               </div>
-              <div className="where-cell" style={{ "--i": 2 } as React.CSSProperties}>
+              <div className="where-cell">
                 <span className="n num" style={{ color: "#a3330a" }}>
                   {counts.HUMAN}
                 </span>
@@ -207,22 +248,14 @@ export function Review({ id }: { id: string }) {
               </div>
             </div>
             <QuestionTest order={order} onDone={saveSuite} />
-          </section>
-
-          <section className="block" aria-labelledby="checks-title">
-            <div className="block-head">
-              <h2 id="checks-title">The checklist</h2>
-              <span className="small muted">{suite.tests.length} checks</span>
-            </div>
             <ul className="checks">
-              {suite.tests.map((t, i) => (
-                <li className="check-row" key={t.id} style={{ "--i": i } as React.CSSProperties}>
+              {suite.tests.map((t) => (
+                <li className="check-row" key={t.id}>
                   <div>
-                    <h4>{checkLabel(t)}</h4>
+                    <h4 style={{ fontSize: 20 }}>{checkLabel(t)}</h4>
                     <div className="kind">
-                      <span>{TYPE_TEXT[t.type]}</span>
+                      <span>{t.type}</span>
                       {t.validation && <span className={`vtag ${t.validation}`}>{VALIDATION_TEXT[t.validation]}</span>}
-                      <span className="quote">{t.evidence}</span>
                     </div>
                     {t.probes.length > 0 && (
                       <ul className="probe-list">
@@ -255,26 +288,11 @@ export function Review({ id }: { id: string }) {
                       </div>
                     )}
                   </div>
-                  <button className="btn ghost small" onClick={() => removeTest(t.id)}>
-                    Remove
-                  </button>
+                  <span />
                 </li>
               ))}
             </ul>
-            <div className="add-row">
-              <input
-                type="text"
-                aria-label="Add something you will confirm by hand"
-                placeholder="Add something to confirm by hand, like size M or a gift note"
-                value={manual}
-                onChange={(e) => setManual(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && addManual()}
-              />
-              <button className="btn pill" onClick={addManual} disabled={!manual.trim()}>
-                Add check
-              </button>
-            </div>
-          </section>
+          </details>
         </div>
       </div>
     </div>

@@ -29,6 +29,18 @@ Checked on the live site in a fresh Chrome profile with Gemini Nano: sample orde
 - **Photos, run 2:** one open question to Nano caught 8 of 15 wrong parcels; compiled questions caught 14 of 15 (Nano alone, cloud only and Vouch alike). Vouch sealed 2 of 3 right parcels, cloud only 3 of 3. Cloud calls at seal came out about equal (2.7 and 2.8 per parcel).
 - **Honest framing:** compiling the chat into specific checks is what makes the difference. The hybrid matches cloud-only accuracy while every look during packing runs on the device, free and offline. It does not save cloud calls at seal on these orders. `bench/RESULTS.md` has the limits (18 photos, one table, one light).
 
+### Website pass for sellers (Nov 29, after the Part B handover)
+
+The site read like a technical tutorial, so it was reworked from a seller's point of view:
+
+- **Landing:** the hero shows a four-step animation (`public/media/story.gif`): paste the chat, Vouch builds the checklist, pack in front of the camera, the customer gets photo proof. It replaces the stock-photo collage in the hero.
+- **How-to animations** instead of text: where the camera goes (`public/media/camera.gif`, on setup and the pack station) and what to drop on New order (`public/media/upload.gif`). Made from the real demo photos; the source scenes are plain HTML rendered frame by frame.
+- **Real demo:** "Use demo" fills in the demo order with a real chat and real photos (benchmark order2: pink marble mug, `public/demo`). The drawn demo box is gone from the site; it stays only for the dev console helpers. Demo photos are offered at the pack station only for demo orders (`Order.demo`). The seller's own order is always the first option; the demo is a second button.
+- **Review page:** the order, the changes and a plain checklist ("In the box", "Must not be in the box", "Exactly 2") with Start packing. Everything technical sits in a collapsed "Technical details" section at the bottom.
+- **Pack station:** only the checklist and "x of y done"; where checks run, the cloud switch, timings and look counts are behind "Details". Seal messages say "double-check online" instead of "cloud". The empty camera area fits short laptop screens (checked at 1903x870 and 1366x650).
+
+Still open from the seller review: a simpler landing text and menu, and a "Send to customer" (copy link, WhatsApp) button after sealing.
+
 ### Suggested for Tier 10
 
 - **Seller re-check button.** When Gemini Nano wrongly fails a check on a right parcel, the seller is stuck (benchmark run 2, order1). A button that asks the cloud to re-check that one row would fix it without weakening the gate. Sending every device failure to the cloud automatically let a wrong parcel through in our estimate, so keep it seller-triggered.
@@ -60,7 +72,7 @@ Gemini Nano on your machine:
 2. `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` set to Enabled, restart Chrome.
 3. Open `#/setup` in the app and click "Download Gemini Nano". It is a few GB; let it finish.
 
-Fastest way to see everything working: `#/setup`, then "Try the sample order", "Build the checklist", "Start packing", "Try the demo box". Flip "Packed wrong" and "Packed right", press "I checked this" on any hand check, then "Seal the parcel".
+Fastest way to see everything working: `#/new`, then "Use demo" (a real chat and real product photos of a real parcel, `public/demo`), "Build the checklist", "Start packing", "Use the demo photos". Try the mistakes ("White mug", "Both mugs", "No coffee", "One spoon", "Extra fork"), then "Packed right", press "I checked this" on the card, then "Seal the parcel". The demo photos are offered only for demo orders; every other order uses the camera or a photo.
 
 Dev console helpers (dev builds only): `await vouchSeed()` adds a reference order without a cloud call; `await vouchSmoke("correct" | "wrong", "device" | "cloud")` runs the reference questions on the demo box and returns answers, verdicts, latency and where it ran. `await vouchValidate()` runs question validation on the reference suite against the sample notebook photos and returns the report and each test's result. `await vouchEscalate("right" | "wrong", { all?: boolean, orderId?: string })` runs the cloud re-check from the seal on the demo box for the CLOUD tests of the latest order (or every camera test with `all: true`), with the product photos, and returns each question's answer and the verdict.
 
@@ -83,12 +95,12 @@ If App Check rejects calls on a new machine: run on `localhost` (already allowed
 
 | Route | Screen | Notes |
 |---|---|---|
-| `#/` | Landing | Hero, photos, How it works scenes, Built on strip, people, hybrid panels |
+| `#/` | Landing | Hero with the four-step animation (`public/media/story.gif`: chat, checklist, camera, receipt), How it works scenes, people, hybrid panels |
 | `#/setup` | Setup | Onboarding: Chrome, Nano download, camera, first order |
 | `#/orders` | Orders | List with status |
-| `#/new` | New order | Drop screenshots, photos, voice notes or paste chat; "Use the sample order" (chat plus three notebook photos) |
-| `#/order/:id` | Review | Summary, changes, where each check runs, "Test the questions", checklist with DEVICE/CLOUD toggle and test results |
-| `#/pack/:id` | Pack station | Camera or photo or demo box, live checklist, seal |
+| `#/new` | New order | Drop screenshots, photos, voice notes or paste chat; "Use demo" fills in the demo order. Animation of what to drop (`public/media/upload.gif`) |
+| `#/order/:id` | Review | What goes in the box, the changes, the checklist in plain words, Start packing. "Technical details" (collapsed, at the bottom): where each check runs, Test the questions, the questions and the device or cloud switch |
+| `#/pack/:id` | Pack station | Camera or photo (demo orders: the demo photos), live checklist, seal. Animation of where the camera goes (`public/media/camera.gif`, also on setup) |
 | `#/receipt/:id` | Receipt | What the customer sees. Items and verdicts only |
 | `#/engine` | Under the hood | Architecture, sponsor tech, live call log, data notes |
 
@@ -117,7 +129,7 @@ If App Check rejects calls on a new machine: run on `localhost` (already allowed
 | `src/data/fastRead.ts` | Reads give the server 2.5 s, then use the cache. Without it a read waited 1 to 15+ s while the backend was unreachable |
 | `src/core/cloudRecords.ts` | What goes to Firestore (pure, tested): orders without sources, receipts with allowed fields only, customer flags |
 | `firestore.rules` | Orders owner-only; receipts readable by id, never listable, written by the seller; a customer may add one flag |
-| `src/lib/demo.ts` | Sample chat, demo box drawing, first-run flags |
+| `src/lib/demo.ts` | The demo order (chat, product photos and parcel photos from `bench/data/order2`), first-run flags; the drawn reference order only for the dev console helpers |
 | `src/lib/photos.ts` | Unsplash photos (free license) with credits |
 | `src/lib/favicon.ts` | Tab icon turns green or red with the parcel |
 | `src/screens/*` | One file per page |

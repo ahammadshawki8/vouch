@@ -15,7 +15,7 @@ import { CheckIcon, CrossIcon, HandIcon } from "../components/Icons";
 import { SealMoment } from "../components/SealMoment";
 import { go } from "../router";
 import { resetTab, setTabState } from "../lib/favicon";
-import { drawDemoBox, type DemoVariant } from "../lib/demo";
+import { DEMO_SCENES, demoPhoto, type DemoScene } from "../lib/demo";
 
 function stateWord(t: Test, v: Verdict, online: boolean): string {
   if (v === "ATTESTED") return "Confirmed";
@@ -40,8 +40,8 @@ function stateWord(t: Test, v: Verdict, online: boolean): string {
 }
 
 function sealStageText(stage: SealStage, count: number): string {
-  if (stage.phase === "final") return `Final check, look ${stage.look} of up to ${stage.of}`;
-  if (stage.phase === "cloud") return `Checking ${count === 1 ? "1 item" : `${count} items`} in the cloud`;
+  if (stage.phase === "final") return `Final look, ${stage.look} of up to ${stage.of}`;
+  if (stage.phase === "cloud") return `Double-checking ${count === 1 ? "1 item" : `${count} items`} online`;
   return "Sealing";
 }
 
@@ -78,7 +78,9 @@ export function PackStation({ id }: { id: string }) {
   /** How the cloud part of the last seal attempt went, and which tests it decided. */
   const [lastCloud, setLastCloud] = useState<{ status: CloudStatus; tests: string[]; error?: string } | null>(null);
   const [sealed, setSealed] = useState<{ receiptId: string; at: number } | null>(null);
-  const [demo, setDemo] = useState<DemoVariant | null>(null);
+  const [demo, setDemo] = useState<DemoScene | null>(null);
+  /** Technical details (where checks run, timings, the cloud switch) stay hidden unless asked for. */
+  const [details, setDetails] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -111,15 +113,15 @@ export function PackStation({ id }: { id: string }) {
     if (where === "device" && firebaseConfigured) void warmDevice();
   }, [where]);
 
-  /** The demo box: a drawn parcel for trying Vouch without products. The model checks it like any frame. */
-  const showDemo = (variant: DemoVariant) => {
+  /** Demo orders only: real photos of the demo parcel, checked like any camera frame. */
+  const showDemo = (variant: DemoScene) => {
     clearSealResult();
     stopCamera(streamRef.current);
     streamRef.current = null;
     if (photoUrl?.startsWith("blob:")) URL.revokeObjectURL(photoUrl);
     setDemo(variant);
     setSource(null);
-    setPhotoUrl(drawDemoBox(variant));
+    setPhotoUrl(demoPhoto(variant));
   };
   const canRun = firebaseConfigured && (where === "device" || online);
   const loop = usePackLoop(order?.suite, source, canRun && !sealed && !stage, where);
@@ -257,8 +259,15 @@ export function PackStation({ id }: { id: string }) {
 
         {!live && (
           <div className="stage-empty">
+            <img
+              className="how-gif"
+              src="/media/camera.gif"
+              width={480}
+              height={300}
+              alt="A camera held above the open box, looking straight down. As each item goes in, its check turns green."
+            />
             <h2>Point the camera into the open box.</h2>
-            <p>Put items in one at a time. Each check turns green the moment Vouch sees the right thing.</p>
+            <p>Hold it above the box, looking straight down, so every item is in view. Each check turns green the moment Vouch sees the right thing.</p>
             <div className="actions">
               <button className="btn primary big" onClick={() => start()}>
                 Start the camera
@@ -268,9 +277,11 @@ export function PackStation({ id }: { id: string }) {
                 Use a photo
               </button>
             </div>
-            <button className="demo-link" onClick={() => showDemo("wrong")}>
-              No products at hand? <b>Try the demo box</b>, a drawn parcel for the sample order.
-            </button>
+            {order.demo && (
+              <button className="demo-link" onClick={() => showDemo("wrong-color")}>
+                This is the demo order. <b>Use the demo photos</b> of the real parcel instead of a camera.
+              </button>
+            )}
             {camError && <p style={{ color: "#f5b7c1" }}>The camera did not start: {camError}</p>}
           </div>
         )}
@@ -298,25 +309,24 @@ export function PackStation({ id }: { id: string }) {
                 <span className="lamp" />
                 {motionText}
               </span>
-              {ranOn && (
+              {details && ranOn && (
                 <span className={`hud-chip ${ranOn}`}>
                   <span className="lamp" />
                   {ranOn === "device" ? "Checked on device" : "Checked in the cloud"}
                   {med > 0 && <span className="num"> {(med / 1000).toFixed(1)} s</span>}
                 </span>
               )}
-              <span className="hud-chip num">{loop.checks} looks</span>
+              {details && <span className="hud-chip num">{loop.checks} looks</span>}
             </div>
             <div className="hud-bottom">
               {demo ? (
-                <div className="demo-switch" role="group" aria-label="Demo box contents">
-                  <span>Demo box</span>
-                  <button aria-pressed={demo === "wrong"} onClick={() => showDemo("wrong")}>
-                    Packed wrong
-                  </button>
-                  <button aria-pressed={demo === "right"} onClick={() => showDemo("right")}>
-                    Packed right
-                  </button>
+                <div className="demo-switch" role="group" aria-label="Demo parcel photos">
+                  <span>Demo photos</span>
+                  {DEMO_SCENES.map((d) => (
+                    <button key={d.id} aria-pressed={demo === d.id} onClick={() => showDemo(d.id)}>
+                      {d.label}
+                    </button>
+                  ))}
                 </div>
               ) : cameras.length > 1 ? (
                 <span className="hud-chip">
@@ -357,15 +367,19 @@ export function PackStation({ id }: { id: string }) {
             <span className="mini-pill num">
               {done} of {total} done
             </span>
-            <span className={`mini-pill ${online ? "ok" : "warn"}`}>
-              <span className="lamp" />
-              {online ? "Online" : "Offline"}
-            </span>
-            <span className={`mini-pill ${where === "device" ? "ok" : "warn"}`}>
-              <span className="lamp" />
-              {where === "device" ? "Checks run on this device" : "Checks run in the cloud"}
-            </span>
-            {device.status === "available" && (
+            {(!online || details) && (
+              <span className={`mini-pill ${online ? "ok" : "warn"}`}>
+                <span className="lamp" />
+                {online ? "Online" : "Offline"}
+              </span>
+            )}
+            {details && (
+              <span className={`mini-pill ${where === "device" ? "ok" : "warn"}`}>
+                <span className="lamp" />
+                {where === "device" ? "Checks run on this device" : "Checks run in the cloud"}
+              </span>
+            )}
+            {details && device.status === "available" && (
               <span className="mini-pill">
                 <label>
                   <input type="checkbox" checked={useCloud} onChange={(e) => setUseCloud(e.target.checked)} />
@@ -373,6 +387,9 @@ export function PackStation({ id }: { id: string }) {
                 </label>
               </span>
             )}
+            <button className="details-toggle" onClick={() => setDetails((d) => !d)} aria-pressed={details}>
+              {details ? "Hide details" : "Details"}
+            </button>
           </div>
           {!canRun && (
             <p className="small muted">Offline and the on-device model is not ready, so checks are paused.</p>
@@ -396,7 +413,7 @@ export function PackStation({ id }: { id: string }) {
             const cls = human ? "human" : inCloud ? "uncertain" : idle ? "idle" : v.toLowerCase();
             const cloudSaid = !stage && lastCloud?.tests.includes(t.id) ? lastCloud : null;
             const state = inCloud
-              ? "Checking in the cloud"
+              ? "Double-checking"
               : lookingAgain
                 ? "Looking again"
                 : waitsForSeal || !idle
@@ -418,8 +435,8 @@ export function PackStation({ id }: { id: string }) {
                 <div>
                   <div className="label">{checkLabel(t)}</div>
                   <div className="sub">
-                    <OracleTag oracle={t.oracle} />
-                    {cloudSaid && v !== "UNCERTAIN" && <span>Checked in the cloud at seal</span>}
+                    {details && <OracleTag oracle={t.oracle} />}
+                    {details && cloudSaid && v !== "UNCERTAIN" && <span>Checked in the cloud at seal</span>}
                     {cloudSaid && v === "UNCERTAIN" && (
                       <span>{cloudSaid.status === "offline" ? "Offline at seal, not checked" : "The cloud did not answer"}</span>
                     )}
@@ -449,22 +466,22 @@ export function PackStation({ id }: { id: string }) {
           {!stage && readiness?.offlineBlocked && (
             <div className="seal-note offline" role="status">
               <b>You are offline.</b>{" "}
-              {plural(readiness.cloud.length, "One check is", `${readiness.cloud.length} checks are`)} decided in the
-              cloud when you seal: {readiness.cloud.map((t) => checkLabel(t)).join(", ")}. Connect to the internet to
+              {plural(readiness.cloud.length, "One check is", `${readiness.cloud.length} checks are`)} checked online
+              when you seal: {readiness.cloud.map((t) => checkLabel(t)).join(", ")}. Connect to the internet to
               seal. Checks on this device keep running.
             </div>
           )}
           {!stage && !readiness?.offlineBlocked && lastCloud?.status === "failed" && (
             <div className="seal-note" role="status">
-              <b>The cloud check did not answer.</b> Those checks stay unconfirmed. Seal again to retry.
+              <b>The online double-check did not answer.</b> Those checks stay unconfirmed. Seal again to retry.
               {lastCloud.error && <span className="seal-error"> {lastCloud.error}</span>}
             </div>
           )}
           {!stage && readiness?.ready && cloudOracle.length > 0 && (
             <p className="seal-hint">
-              Sealing looks again on fresh frames, then asks the cloud about{" "}
+              Sealing takes a final look, then double-checks{" "}
               {cloudOracle.map((t) => checkLabel(t)).join(", ")}
-              {readiness.cloud.length > cloudOracle.length ? " and anything still unsure" : ""}.
+              {readiness.cloud.length > cloudOracle.length ? " and anything still unsure" : ""} online.
             </p>
           )}
           {!stage && blockers.length > 0 && (

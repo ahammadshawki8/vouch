@@ -75,47 +75,14 @@ export function Landing() {
             See how it works
           </a>
         </div>
-        <div className="hero-photos" aria-label="Small sellers at their packing tables">
-          <PhotoCard
-            photo={PHOTOS.artisan}
-            width={340}
-            ratio={1.3}
-            tilt={-6}
-            className="hp-left"
-            eager
-            sticker={
-              <Sticker tilt={-4} tone="paper">
-                Handmade, 12 orders tonight
-              </Sticker>
-            }
+        <figure className="hero-story">
+          <img
+            src="/media/story.gif"
+            width={960}
+            height={540}
+            alt="How Vouch works in four steps: paste the customer's chat, where she changes the mug from white to pink marble. Vouch turns it into a checklist. Pack in front of your camera while each check turns green. The customer gets a link with the sealed photo and every check."
           />
-          <PhotoCard
-            photo={PHOTOS.packer}
-            width={480}
-            ratio={0.78}
-            tilt={1.5}
-            className="hp-center"
-            eager
-            sticker={
-              <Sticker tilt={5} tone="pass">
-                4 of 4 checks
-              </Sticker>
-            }
-          />
-          <PhotoCard
-            photo={PHOTOS.phone}
-            width={320}
-            ratio={1.25}
-            tilt={7}
-            className="hp-right"
-            eager
-            sticker={
-              <Sticker tilt={-6} tone="signal">
-                Order changed in chat
-              </Sticker>
-            }
-          />
-        </div>
+        </figure>
         <div className="hero-tape">
           <Tape />
         </div>
