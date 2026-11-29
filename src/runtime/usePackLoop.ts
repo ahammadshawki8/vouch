@@ -6,7 +6,7 @@ import { deviceProbes } from "../core/validateSuite";
 import { runProbes } from "../ai/probeRunner";
 import type { CallRecord } from "../ai/callLog";
 import { captureJpeg, captureThumb, type FrameSource } from "./camera";
-import { frameDiff, initialMotion, stepMotion, toGray, type MotionState } from "./motion";
+import { DEFAULT_MOTION, DEVICE_MOTION, frameDiff, initialMotion, stepMotion, toGray, type MotionState } from "./motion";
 
 const SAMPLE_MS = 200;
 const FLASH_MS = 800;
@@ -40,7 +40,9 @@ export function usePackLoop(
   enabled: boolean,
   where: "device" | "cloud",
 ): PackLoop {
-  const ids = useMemo(() => suite?.tests.map((t) => t.id) ?? [], [suite]);
+  // Keyed by the test ids, not the suite object: moving a check to the cloud keeps the other rows.
+  const idsKey = suite?.tests.map((t) => t.id).join("|") ?? "";
+  const ids = useMemo(() => (idsKey ? idsKey.split("|") : []), [idsKey]);
   const probes = useMemo(() => (suite ? deviceProbes(suite) : []), [suite]);
 
   const [smoothing, setSmoothing] = useState(() => initialSmoothing(ids));
@@ -104,13 +106,19 @@ export function usePackLoop(
       const gray = toGray(rgba);
       const diff = prevGray.current ? frameDiff(prevGray.current, gray) : 255;
       prevGray.current = gray;
-      const { state, fire } = stepMotion(motionRef.current, diff, performance.now());
-      motionRef.current = state;
+      const prev = motionRef.current;
+      const { state, fire } = stepMotion(prev, diff, performance.now(), where === "device" ? DEVICE_MOTION : DEFAULT_MOTION);
+      if (fire && inFlight.current) {
+        // A look is still running on the old picture: keep the change pending so it gets its own look.
+        motionRef.current = { ...state, dirty: prev.dirty, lastCheckAt: prev.lastCheckAt };
+      } else {
+        motionRef.current = state;
+        if (fire) void runCheck();
+      }
       setMotion(state.phase);
-      if (fire && !inFlight.current) void runCheck();
     }, SAMPLE_MS);
     return () => window.clearInterval(timer);
-  }, [enabled, source, runCheck]);
+  }, [enabled, source, runCheck, where]);
 
   const confirm = useCallback((testId: string) => {
     const next = attest(smoothingRef.current, testId);

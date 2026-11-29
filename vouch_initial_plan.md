@@ -4,7 +4,7 @@
 **Competition:** #BuildHybridAI 2026 (Firebase AI Logic hybrid inference)
 **Deadline:** November 30, 2026, 2:00 PM PT. **Our internal deadline is Nov 30, 12:00 PM PT.**
 **Platform:** Web (Chrome on desktop, using on-device Gemini Nano through Firebase AI Logic). This also makes us eligible for the **Best Web** prize.
-**Judging criteria (equal weight):** Implementation · Design · Impact · Originality
+**Judging criteria (equal weight):** Implementation, Design, Impact, Originality
 
 ---
 
@@ -26,7 +26,7 @@
 
 Around the world, a huge share of small online businesses sell through chat instead of a storefront: Facebook pages, Instagram, WhatsApp, Messenger, TikTok, LINE, Telegram. You see it across Southeast Asia, South Asia, Latin America, Africa and the Middle East. These sellers are often home-based, often run by one person, and often women. Their orders arrive as:
 
-- **screenshots and chat threads**, often in code-mixed language (Hinglish, Taglish, Spanglish, Arabizi, Banglish…);
+- **screenshots and chat threads**, often in code-mixed language (Hinglish, Taglish, Spanglish, Arabizi, Banglish...);
 - **voice notes** ("actually not the blue one, send the green, same size");
 - **product photos** from the seller's own posts ("this one, but in the second color");
 - **changes partway through**, cancellations, and references to earlier messages.

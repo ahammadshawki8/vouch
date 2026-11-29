@@ -48,7 +48,7 @@ export function Review({ id }: { id: string }) {
       .then((o) => setOrder(o ?? null));
   }, [id]);
 
-  if (order === undefined) return null;
+  if (order === undefined) return <div className="page loading-note" aria-busy="true">Opening the order</div>;
   if (order === null || !order.suite) {
     return (
       <div className="page">

@@ -76,6 +76,8 @@ export function validateSuite(input: TestSuite): SuiteCheck {
     return t;
   });
 
+  routeVariantAbsence(tests);
+
   // Every change the customer made must produce an ABSENCE test for the item they replaced.
   // A change of quantity only (2 candles to 3 candles) replaces nothing: the COUNT test covers it.
   for (const change of input.changes ?? []) {
@@ -120,6 +122,24 @@ export function extrasQuestion(summary: string | undefined): string | null {
   const list = (summary ?? "").trim().replace(/\.$/, "");
   if (!list) return null;
   return `Apart from ${list.charAt(0).toLowerCase()}${list.slice(1)}, is there anything else?`;
+}
+
+/**
+ * A must-not-be-there check for another variant of an item that is in the box ("No white mug" next to
+ * "Pink marble mug") runs in the cloud. Telling two variants of one item apart in a cluttered parcel is
+ * the near-identical case small on-device models get wrong. Measured Nov 29 on the demo parcel: Gemini
+ * Nano answered "Is there a white mug with a blue flower?" yes on the right parcel in 5 of 6 looks (a
+ * cup printed on the coffee sachet) and flipped between looks live; cloud Gemini was right on all 6
+ * demo photos, twice each. Question validation cannot catch it: on the product photos alone the
+ * question passes. The seller can still move the check back to the device on review.
+ */
+export function routeVariantAbsence(tests: Test[]): void {
+  const inBox = tests.filter((t) => t.type === "PRESENCE" || t.type === "ATTRIBUTE" || t.type === "COUNT");
+  for (const t of tests) {
+    if (t.type !== "ABSENCE" || t.oracle !== "DEVICE") continue;
+    const item = new Set(keyWords(t.item ?? ""));
+    if (inBox.some((b) => keyWords(b.item ?? "").some((w) => item.has(w)))) t.oracle = "CLOUD";
+  }
 }
 
 /**

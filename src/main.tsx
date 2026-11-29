@@ -9,17 +9,11 @@ import "./styles/how.css";
 import "./styles/pages.css";
 import { App } from "./App";
 import { firebaseConfigured } from "./firebase/app";
-import { setRepo } from "./data/repo";
-import { firestoreRepo } from "./data/firestoreRepo";
+import { switchRepo } from "./data/repo";
 
 // Orders and receipts sync through Firestore when Firebase is configured; otherwise they stay in this browser.
-if (firebaseConfigured) setRepo(firestoreRepo);
-
-if (import.meta.env.DEV) {
-  void import("./dev").then((m) => {
-    Object.assign(window, { vouchSeed: m.seedReferenceOrder, vouchSmoke: m.smokeTest, vouchValidate: m.validateReference, vouchEscalate: m.escalateTest });
-  });
-}
+// Loaded on its own so the landing page does not wait for it.
+if (firebaseConfigured) switchRepo(import("./data/firestoreRepo").then((m) => m.firestoreRepo));
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

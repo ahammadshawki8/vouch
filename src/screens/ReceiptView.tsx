@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Oracle, Receipt } from "../core/types";
 import { repo } from "../data/repo";
-import { Logo, Sticker, TapeTick } from "../components/Brand";
+import { href } from "../router";
+import { DotArrow, Logo, Sticker, TapeTick } from "../components/Brand";
 import { CheckIcon } from "../components/Icons";
 
 const CHECKED_BY: Record<Oracle, string> = {
@@ -15,11 +16,18 @@ export function ReceiptView({ id }: { id: string }) {
   const [receipt, setReceipt] = useState<Receipt | null | undefined>(undefined);
   const [note, setNote] = useState("");
   const [reporting, setReporting] = useState(false);
+  /** Set when the person viewing is the seller who sealed it: they get the tools to send it. */
+  const [sellerOrder, setSellerOrder] = useState<string | null>(null);
 
   useEffect(() => {
     void repo()
       .getReceipt(id)
-      .then((r) => setReceipt(r ?? null));
+      .then(async (r) => {
+        setReceipt(r ?? null);
+        if (!r) return;
+        const order = await repo().getOrder(r.orderId).catch(() => undefined);
+        if (order) setSellerOrder(order.title);
+      });
   }, [id]);
 
   const flag = async () => {
@@ -34,6 +42,7 @@ export function ReceiptView({ id }: { id: string }) {
       <div className="receipt-top">
         <Logo size={30} />
       </div>
+      {receipt && sellerOrder !== null && <SendBar receiptId={receipt.id} title={sellerOrder} />}
       {receipt === undefined ? null : receipt === null ? (
         <div className="receipt">
           <div className="note error">This receipt does not exist, or it has not synced yet.</div>
@@ -80,7 +89,7 @@ export function ReceiptView({ id }: { id: string }) {
                   id="note"
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder="I asked for the green notebook, not the blue one."
+                  placeholder="I asked for the pink mug, not the white one."
                   style={{ minHeight: 110 }}
                 />
               </div>
@@ -107,5 +116,56 @@ export function ReceiptView({ id }: { id: string }) {
         </article>
       )}
     </div>
+  );
+}
+
+/**
+ * Only the seller sees this, above the receipt: the receipt is what they send to the customer.
+ * The link is the receipt; it opens on any device and shows no chat, names or phone numbers.
+ */
+function SendBar({ receiptId, title }: { receiptId: string; title: string }) {
+  const [copied, setCopied] = useState(false);
+  const [showLink, setShowLink] = useState(false);
+  const link = `${location.origin}${location.pathname}${href({ name: "receipt", id: receiptId })}`;
+  const message = `Your order is packed and sealed. Here is the proof: ${link}`;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // No clipboard access (an insecure page or a denied permission): show the link to copy by hand.
+      setShowLink(true);
+    }
+  };
+  return (
+    <aside className="send-bar" aria-label="Send this receipt to your customer">
+      <div className="send-text">
+        <b>Sealed. Now send your customer the proof.</b>
+        <span>
+          {title}. This page is what they see: the sealed photo and every check, never the chat.
+        </span>
+      </div>
+      <div className="send-actions">
+        <a
+          className="btn primary"
+          href={`https://wa.me/?text=${encodeURIComponent(message)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Send on WhatsApp
+          <DotArrow />
+        </a>
+        <button className="btn pill" onClick={copy} aria-live="polite">
+          {copied ? "Link copied" : "Copy link"}
+        </button>
+        <a className="text-btn" href={href({ name: "orders" })}>
+          Back to orders
+        </a>
+      </div>
+      {showLink && (
+        <input className="send-link" readOnly value={link} onFocus={(e) => e.target.select()} autoFocus aria-label="Receipt link" />
+      )}
+    </aside>
   );
 }

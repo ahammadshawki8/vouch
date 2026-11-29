@@ -54,6 +54,26 @@ export function combineFrames(tests: Test[], frames: FrameVerdicts[], agree = SM
 }
 
 /**
+ * The device contradicting itself is doubt, not evidence. A device test the live checklist showed
+ * as passing, that the final check now sees failing, becomes unsure, so the cloud decides it at
+ * seal. A test the device fails both live and at the final check stays failed and blocks.
+ * Measured on the demo parcel: a printed cup on a coffee sachet made Gemini Nano report a white
+ * mug in some looks and not others, while cloud Gemini answered right on every photo.
+ */
+export function reconcileFinal(final: FrameVerdicts, live: Record<string, Verdict>): FrameVerdicts {
+  const out: FrameVerdicts = { ...final };
+  for (const [id, v] of Object.entries(final)) {
+    if (v === "FAIL" && live[id] === "PASS") out[id] = "UNCERTAIN";
+  }
+  return out;
+}
+
+/** Move one test to the cloud checker, at the seller's request. Returns the new test list. */
+export function sendToCloud(tests: Test[], testId: string): Test[] {
+  return tests.map((t) => (t.id === testId && isCameraTest(t) ? { ...t, oracle: "CLOUD" as const, movedBySeller: true } : t));
+}
+
+/**
  * True when more fresh frames cannot change the outcome: every device test already has `agree`
  * matching verdicts, so no other verdict can reach `agree` within FINAL_FRAMES frames.
  * Saves a look on most seals without changing what 3 frames would decide.

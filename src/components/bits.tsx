@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Oracle, OrderStatus, Verdict } from "../core/types";
+import type { Oracle, OrderStatus } from "../core/types";
 import { prepareDeviceModel, useDeviceStatus } from "../ai/device";
 import { firebaseConfigured } from "../firebase/app";
 
@@ -19,13 +19,6 @@ export const STATUS_TEXT: Record<OrderStatus, string> = {
 export function StatusTag({ status }: { status: OrderStatus }) {
   return <span className={`status-tag ${status}`}>{STATUS_TEXT[status]}</span>;
 }
-
-export const VERDICT_TEXT: Record<Verdict, string> = {
-  PASS: "Packed",
-  FAIL: "Wrong",
-  UNCERTAIN: "Checking",
-  ATTESTED: "Confirmed",
-};
 
 /** On-device model status as a pill, with the one action that moves it forward. */
 export function DeviceStatus() {

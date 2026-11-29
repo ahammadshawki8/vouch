@@ -58,6 +58,8 @@ export interface Test {
   probeStats?: Record<string, ProbeStats>;
   /** Outcome of question validation for this test. Absent until validation has run. */
   validation?: TestValidation;
+  /** The seller asked for this check to be decided online, after the device failed it. */
+  movedBySeller?: boolean;
 }
 
 /**

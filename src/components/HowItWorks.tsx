@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Sticker, TapeTick } from "./Brand";
 import { CheckIcon, CrossIcon, HandIcon } from "./Icons";
-import { photoUrl, PHOTOS } from "../lib/photos";
 
 /** Adds "in" once the element scrolls into view, so each scene plays once, when you get to it. */
 function useInView<T extends HTMLElement>(threshold = 0.35) {
@@ -55,30 +54,29 @@ function ChatScene() {
     <div className="phone">
       <div className="phone-notch" aria-hidden="true" />
       <div className="chat-head">
-        <span className="avatar">M</span>
+        <span className="avatar">N</span>
         <span>
-          <b>Maya R.</b>
+          <b>Nadia K.</b>
           <small>online</small>
         </span>
       </div>
       <div className="chat-body">
         <span className="day">Today</span>
         <div className="msg in" style={d(0)}>
-          hi! is the A5 notebook still available?<time>21:04</time>
+          hi! is the marble mug still available?<time>21:04</time>
         </div>
         <div className="msg out photo" style={d(1)}>
           <span className="swatches" aria-hidden="true">
-            <i style={{ background: "#2457b8" }} />
-            <i style={{ background: "#2e8b3d" }} />
-            <i style={{ background: "#1d1b19" }} />
+            <i style={{ backgroundImage: "url(/demo/white-mug.jpg)" }} />
+            <i style={{ backgroundImage: "url(/demo/pink-marble-mug.jpg)" }} />
           </span>
-          yes! blue, green or black
+          yes! white with a blue flower, or pink marble
           <time>
             21:05 <ReadTicks />
           </time>
         </div>
         <div className="msg in" style={d(2)}>
-          one <span className="was">blue notebook</span>, two black pens and a yellow highlighter pls
+          one <span className="was">white mug</span>, two spoons and a coffee sachet please
           <time>21:06</time>
         </div>
         <div className="msg in voice" style={d(3)}>
@@ -87,8 +85,8 @@ function ChatScene() {
           <span className="len">0:07</span>
         </div>
         <div className="msg in change" style={d(4)}>
-          wait, notebook ta green kore dao, blue na
-          <span className="translate">make the notebook green, not blue</span>
+          wait, mug ta pink marble ta dien, white na
+          <span className="translate">make it the pink marble mug, not the white one</span>
           <time>21:09</time>
           <span className="msg-sticker">
             <Sticker tilt={-8} tone="signal">
@@ -97,7 +95,7 @@ function ChatScene() {
           </span>
         </div>
         <div className="msg in" style={d(5)}>
-          its a gift, add a small thank-you card?<time>21:10</time>
+          its a gift, add a thank-you card. nothing else in the box please<time>21:10</time>
         </div>
       </div>
       <div className="chat-input" aria-hidden="true">
@@ -107,22 +105,25 @@ function ChatScene() {
   );
 }
 
+/** The checks Gemini compiled from this chat, as the demo order produces them. */
+const CHECKS: { mark: "yes" | "no" | "hand"; label: string; kind: string }[] = [
+  { mark: "yes", label: "Pink marble mug", kind: "right variant" },
+  { mark: "no", label: "No white mug", kind: "must not be in the box" },
+  { mark: "yes", label: "Two spoons", kind: "exactly 2" },
+  { mark: "yes", label: "Coffee sachet", kind: "in the box" },
+  { mark: "hand", label: "Thank-you card", kind: "you confirm by hand" },
+  { mark: "no", label: "Nothing else", kind: "nothing extra in the box" },
+];
+
 function CompiledCard() {
-  const rows: { mark: "yes" | "no" | "hand"; label: string; kind: string }[] = [
-    { mark: "yes", label: "Green notebook", kind: "right variant" },
-    { mark: "no", label: "No blue notebook", kind: "must not be in the box" },
-    { mark: "yes", label: "Black pen x 2", kind: "exact quantity" },
-    { mark: "yes", label: "Yellow highlighter", kind: "in the box" },
-    { mark: "hand", label: "Thank-you card", kind: "you confirm by hand" },
-  ];
   return (
     <div className="compiled">
       <div className="compiled-head">
         <span className="oracle cloud">Gemini, in the cloud</span>
-        <b>5 checks</b>
+        <b>{CHECKS.length} checks</b>
       </div>
       <ul>
-        {rows.map((r, i) => (
+        {CHECKS.map((r, i) => (
           <li key={r.label} style={d(i)}>
             <span className={`cm ${r.mark}`} aria-hidden="true">
               {r.mark === "yes" ? <CheckIcon size={14} /> : r.mark === "no" ? <CrossIcon size={13} /> : <HandIcon size={14} />}
@@ -140,61 +141,31 @@ function CompiledCard() {
 
 /* ---------- Scene 2: the box under the camera ---------- */
 
+/** The real demo parcel, packed right: the same photo the pack station checks. */
+const PARCEL = "/demo/right.jpg";
+
 function BoxScene() {
   return (
     <div className="scan">
       <div className="scan-view">
-        <svg viewBox="0 0 400 300" className="box-art" aria-hidden="true">
-          <rect width="400" height="300" fill="#b8915f" />
-          <rect x="18" y="16" width="364" height="268" rx="6" fill="#c9a06a" />
-          <rect x="18" y="16" width="364" height="268" rx="6" fill="url(#kraft)" opacity="0.5" />
-          <defs>
-            <pattern id="kraft" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-              <rect width="6" height="6" fill="none" />
-              <line x1="0" y1="0" x2="0" y2="6" stroke="#a87f4d" strokeWidth="1" opacity="0.35" />
-            </pattern>
-          </defs>
-          <g transform="rotate(-4 120 150)">
-            <rect x="52" y="56" width="134" height="178" rx="5" fill="#2e8b3d" />
-            <rect x="52" y="56" width="134" height="178" rx="5" fill="url(#kraft)" opacity="0.15" />
-            {Array.from({ length: 11 }, (_, i) => (
-              <rect key={i} x="44" y={68 + i * 15} width="16" height="6" rx="3" fill="#e9e4dc" />
-            ))}
-            <rect x="88" y="92" width="72" height="22" rx="3" fill="#f4efe6" />
-          </g>
-          <g transform="rotate(12 255 140)">
-            <rect x="232" y="44" width="14" height="190" rx="3" fill="#1d1b19" />
-            <rect x="232" y="226" width="14" height="16" fill="#bfbfbf" />
-          </g>
-          <g transform="rotate(16 290 140)">
-            <rect x="268" y="40" width="14" height="190" rx="3" fill="#1d1b19" />
-            <rect x="268" y="222" width="14" height="16" fill="#bfbfbf" />
-          </g>
-          <g transform="rotate(-28 338 214)">
-            <rect x="320" y="150" width="30" height="118" rx="5" fill="#f2d91c" />
-            <rect x="320" y="250" width="30" height="24" rx="4" fill="#3a3632" />
-          </g>
-        </svg>
+        <img className="box-art" src={PARCEL} alt="" loading="lazy" />
         <span className="scanline" aria-hidden="true" />
-        <span className="det" style={{ left: "10%", top: "13%", width: "38%", height: "68%", ...d(0) }}>
-          <em>green notebook, yes</em>
+        <span className="det" style={{ left: "62%", top: "15%", width: "36%", height: "44%", ...d(0) }}>
+          <em>pink marble mug, yes</em>
         </span>
-        <span className="det" style={{ left: "55%", top: "9%", width: "21%", height: "76%", ...d(1) }}>
-          <em>black pens, 2</em>
+        <span className="det" style={{ left: "34%", top: "8%", width: "25%", height: "68%", ...d(1) }}>
+          <em>spoons, 2</em>
         </span>
-        <span className="det" style={{ left: "76%", top: "46%", width: "20%", height: "46%", ...d(2) }}>
-          <em>highlighter, yes</em>
-        </span>
-        <span className="det absent" style={{ ...d(3) }}>
-          <em>blue notebook, no</em>
+        <span className="det" style={{ left: "7%", top: "31%", width: "29%", height: "32%", ...d(2) }}>
+          <em>coffee sachet, yes</em>
         </span>
         <span className="scan-chip">
-          <span className="lamp" /> On device, 2.2 s
+          <span className="lamp" /> On device, about 2 s
         </span>
         <span className="scan-chip offline">Wi-Fi off</span>
       </div>
       <ul className="scan-list">
-        {["Green notebook", "No blue notebook", "Black pen x 2", "Yellow highlighter"].map((l, i) => (
+        {["Pink marble mug", "Coffee sachet"].map((l, i) => (
           <li key={l} style={d(i)}>
             <span className="sm" aria-hidden="true">
               <CheckIcon size={13} />
@@ -217,7 +188,7 @@ function ReceiptScene() {
           <TapeTick size={22} />
         </span>
         <span>
-          <b>Your parcel from Maya's Paper Co.</b>
+          <b>Your parcel from Clay and Kiln</b>
           <small>Packed exactly as you asked. See the proof.</small>
         </span>
         <time>now</time>
@@ -230,16 +201,16 @@ function ReceiptScene() {
           </span>
           <h4>Packed exactly as you asked.</h4>
           <div className="rp-photo">
-            <img src={photoUrl(PHOTOS.packer, 360, 0.62)} alt="" loading="lazy" />
+            <img src={PARCEL} alt="" loading="lazy" />
             <span className="rp-tape">Vouched</span>
           </div>
           <ul>
-            {["Green notebook", "No blue notebook", "Black pen x 2", "Yellow highlighter", "Thank-you card"].map((l, i) => (
-              <li key={l} style={d(i)}>
+            {CHECKS.map((c, i) => (
+              <li key={c.label} style={d(i)}>
                 <span className="sm" aria-hidden="true">
                   <CheckIcon size={11} />
                 </span>
-                {l}
+                {c.label}
               </li>
             ))}
           </ul>

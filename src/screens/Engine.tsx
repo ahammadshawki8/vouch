@@ -217,8 +217,9 @@ export function Engine() {
           ))}
         </ul>
         <p className="small muted" style={{ marginTop: 12 }}>
-          Cloud checks use {CHECK_MODEL}. Measured on our test laptop in November 2026: about 3 s to compile an order,
-          about 2.2 s per on-device look once Gemini Nano is warm, with must-not-be-there questions asked on their own for accuracy.
+          Cloud checks use {CHECK_MODEL}. Measured on our test laptop in November 2026: 3 to 15 s to compile an order,
+          under 2 s per on-device look once Gemini Nano is warm (about 1 s per call, with must-not-be-there questions
+          asked on their own for accuracy), about 3 s for the cloud re-check at seal.
         </p>
       </section>
 
@@ -232,7 +233,7 @@ export function Engine() {
             <ul>
               <li>The customer chat and product photos, once, to build the checks</li>
               <li>Checklists, order status and receipts, synced to Firestore and readable only by you, except receipts, which open by their link</li>
-              <li>When you seal and only when online: one frame for checks marked for the cloud or still unsure, with the shop photos for those checks</li>
+              <li>When you seal and only when online: one frame, for checks marked for the cloud or still unsure</li>
             </ul>
           </div>
           <div className="data-card dark">

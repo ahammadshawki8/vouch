@@ -1,13 +1,4 @@
-/* Setup, Under the hood, shared helpers, and the mobile layer for every screen. */
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
 .show-sm {
   display: none;
 }
@@ -36,16 +27,7 @@ code {
 .text-btn:hover {
   color: var(--signal-deep);
 }
-.label-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-}
-.label-row label {
-  font-weight: 600;
-  font-size: 15px;
-}
+
 .status-link {
   text-decoration: none;
   border-radius: var(--r-pill);
@@ -761,17 +743,7 @@ code {
   .hero-title {
     font-size: clamp(54px, 15vw, 80px);
   }
-  .hero-photos {
-    height: 330px;
-    margin-top: 48px;
-  }
-  .hero-photos .hp-center {
-    width: min(320px, 86vw);
-    margin-left: calc(min(320px, 86vw) / -2);
-  }
-  .hero-photos + .hero-tape {
-    margin-top: -90px;
-  }
+
   .tape-word {
     font-size: 30px;
     gap: 18px;
@@ -1104,7 +1076,7 @@ details.tech .where-strip {
   max-width: 1000px;
   padding: 0 4px;
 }
-.hero-story img {
+.hero-story video {
   display: block;
   width: 100%;
   height: auto;
@@ -1112,4 +1084,11 @@ details.tech .where-strip {
   border-radius: var(--r-lg);
   box-shadow: 0 24px 60px rgba(22, 19, 17, 0.16), inset 0 0 0 1px var(--line);
   background: var(--paper);
+}
+
+/* Shown while an order loads (Firestore gives the server up to 2.5 s before using the cache). */
+.loading-note {
+  color: var(--ink-3);
+  font-size: 15px;
+  animation: fade-up 400ms var(--ease) 300ms both;
 }

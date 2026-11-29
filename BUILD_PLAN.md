@@ -2,7 +2,7 @@
 
 Deadline: Nov 30, 2026, 2:00 PM PT. Internal deadline: Nov 30, 12:00 PM PT.
 
-Status on Nov 29: Part B is done, live at https://vouch-9315d.web.app, and handed back to Shawki (see the top of HANDOVER.md). Earlier: on Nov 28 Part A was done and handed to Ashfaq. Suggested timing: Part B through Nov 29, handover back to Shawki by Nov 29 evening, finalize and record the video on the morning of Nov 30.
+Status on Nov 29: Parts A and B are done; Tier 10 is done except the final deploy. Next: deploy, record the video, write the Devpost submission.
 Strategy and pitch: see `vouch_initial_plan.md`.
 
 ## Ownership
@@ -99,7 +99,7 @@ The build work is split 50/50. Documentation, the video and the Devpost submissi
 ## Part B (Ashfaq)
 
 ### Tier 5. Question validation (mutation testing). Start here.
-Why first: on the demo box, "Is there a notebook with a green cover?" answers yes on the blue notebook in 3 of 4 runs. The parcel is still blocked by the absence check, but this is the exact weakness validation exists to catch. See HANDOVER.md.
+Why first: on the demo box, "Is there a notebook with a green cover?" answers yes on the blue notebook in 3 of 4 runs. The parcel is still blocked by the absence check, but this is the exact weakness validation exists to catch.
 Done Nov 28. Sample order on Gemini Nano: 18 looks at 5.4 s each; 1 check passed first time, 1 failed on the wrong-variant photo, was rewritten once, failed again and moved to the cloud. Pens and highlighter have no photo in the sample, so they stay untested.
 - [x] Positive check: run each DEVICE probe on-device against the reference photo of the correct item, 3 repeats
 - [x] Mutant check: run each probe against wrong-variant photos (other variants from the chat, the original item before a change), 3 repeats
@@ -111,7 +111,7 @@ Done Nov 28. Sample order on Gemini Nano: 18 looks at 5.4 s each; 1 check passed
 ### Tier 6. Seal and escalation
 Done Nov 28. Pure decisions in `src/core/escalation.ts` (tested), model calls in `src/runtime/seal.ts` and `src/ai/escalate.ts`.
 - [x] Seal: final check on 3 fresh frames on the device, 2 of 3 must agree; stops after 2 when the third cannot change the outcome
-- [x] CLOUD oracle tests and still-UNCERTAIN tests go to cloud Gemini with the last fresh frame plus the test's reference product photos (up to 2) when online, one call per test, in parallel
+- [x] CLOUD oracle tests and still-UNCERTAIN tests go to cloud Gemini with the last fresh frame when online, one call per test, in parallel (product photos are not sent: measured in Tier 8)
 - [x] Offline: those tests stay UNCERTAIN and block; the pack station says which checks need the internet. Seller can rescan; hand attestation stays limited to ATTESTATION tests
 - [x] ATTESTATION tests require an explicit seller confirmation (done in Part A: "I checked this")
 - [x] On approval: create the receipt record and trigger the seal moment (done in Part A, `src/runtime/seal.ts`)
@@ -138,16 +138,23 @@ Scaled down Nov 29 to 3 orders x 6 photos (team decision, free-tier cloud quota)
 - [x] Public demo URL works on a fresh Chrome profile with the flag enabled (Nov 29: sample order, seal, receipt opened on a phone)
 
 ### Handover B to A
-- [x] All Part B boxes ticked (except the Tier 5 stretch goal, generated mutant images), tests and build green, pushed. Note at the top of HANDOVER.md
+- [x] All Part B boxes ticked (except the Tier 5 stretch goal, generated mutant images), tests and build green, pushed
 
 ---
 
 ## Tier 10. Finalize (Shawki)
-- [ ] Full top-to-bottom run of the demo script on the deployed build, online and offline
-- [ ] Fix every bug found, tighten copy, visual polish pass
-- [ ] Repo hygiene: no secrets, license present, setup steps verified on a clean clone
+Nov 29. Details in HANDOVER.md, "Tier 10 changes".
+- [x] Full top-to-bottom run of the demo script: live site (compile with App Check) and local build (compile, pack wrong and right, seal, receipt, phone layouts)
+- [x] Fix every bug found: a seal could stop with no reason shown; Nano false failures on the right demo photo blocked sealing (variant must-not-be-there checks now run in the cloud, device self-contradiction goes to the cloud, plus a seller "Double-check online"); stale cloud verdicts after the box changed; slow live checklist on a still scene; demo photos cropped; checklist reset when a check changed
+- [x] Seller "Send to customer" on the receipt (WhatsApp, copy link)
+- [x] One story across the site: How it works uses the demo's mug order and real parcel photo
+- [x] First load 311 KB to about 105 KB gzipped (code split), GIFs replaced by video (3 MB to about 330 KB)
+- [x] Removed unused code (console dev helpers, drawn demo box, unused photo and CSS); docs and scripts brought up to date
+- [x] Repo hygiene: no secrets in git, license present, no decorative unicode
+- [ ] Deploy the Tier 10 build (`npm run deploy`) and run the demo script on the live site, online and offline
 
 ## After the build (not in the 50/50 split)
 - [ ] Video (Ashfaq), 3:00 or less, public on YouTube
-- [ ] README and Devpost writeups (Shawki)
+- [x] README (Shawki, Nov 29)
+- [ ] Devpost writeup (Shawki)
 - [ ] Submit by Nov 30, 12:00 PM PT

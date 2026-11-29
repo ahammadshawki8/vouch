@@ -14,11 +14,6 @@ export const PHOTOS = {
     alt: "A maker at her workbench, wrapping an order among craft supplies",
     author: "Filipp Romanovski",
   },
-  packer: {
-    id: "photo-1648747067192-790595bc6d5e",
-    alt: "A seller folding a cardboard box on her packing table",
-    author: "M. Cooper",
-  },
   phone: {
     id: "photo-1770013413878-2530e2c3d82b",
     alt: "A seller checking an order on her phone next to a stack of parcels",

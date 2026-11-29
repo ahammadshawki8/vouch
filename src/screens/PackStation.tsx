@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Order, Test, Verdict } from "../core/types";
 import { checkLabel, evaluateGate } from "../core/gate";
-import { FINAL_FRAMES, sealReadiness } from "../core/escalation";
+import { FINAL_FRAMES, isCameraTest, sealReadiness, sendToCloud } from "../core/escalation";
+import { override, overrideAll } from "../core/smoothing";
 import { repo } from "../data/repo";
 import { median } from "../ai/callLog";
 import { useDeviceStatus, warmDevice } from "../ai/device";
@@ -16,6 +17,7 @@ import { SealMoment } from "../components/SealMoment";
 import { go } from "../router";
 import { resetTab, setTabState } from "../lib/favicon";
 import { DEMO_SCENES, demoPhoto, type DemoScene } from "../lib/demo";
+import { LoopVideo } from "../components/LoopVideo";
 
 function stateWord(t: Test, v: Verdict, online: boolean): string {
   if (v === "ATTESTED") return "Confirmed";
@@ -101,10 +103,27 @@ export function PackStation({ id }: { id: string }) {
     return () => stopCamera(streamRef.current);
   }, [id]);
 
+  /** Why the last seal attempt stopped, kept until the box changes or the seller seals again. */
+  const [stopped, setStopped] = useState<string[] | null>(null);
+
   /** A different box: what the last seal attempt said no longer applies. */
   const clearSealResult = () => {
     setSealError(null);
     setLastCloud(null);
+    setStopped(null);
+    // Cloud verdicts belong to the frame they were given; the next seal decides them again.
+    const cloudIds = order?.suite?.tests.filter((t) => t.oracle === "CLOUD").map((t) => t.id) ?? [];
+    if (cloudIds.length) loop.adopt(overrideAll(loop.smoothing, Object.fromEntries(cloudIds.map((id) => [id, "UNCERTAIN" as const]))));
+  };
+
+  /** The seller thinks the device is wrong about one check: the cloud decides it at seal instead. */
+  const checkOnline = async (testId: string) => {
+    if (!order?.suite) return;
+    const next: Order = { ...order, suite: { ...order.suite, tests: sendToCloud(order.suite.tests, testId) } };
+    setOrder(next);
+    setStopped(null);
+    loop.adopt(override(loop.smoothing, testId, "UNCERTAIN"));
+    await repo().saveOrder(next);
   };
 
   const where: "device" | "cloud" = useCloud || device.status !== "available" ? "cloud" : "device";
@@ -184,6 +203,7 @@ export function PackStation({ id }: { id: string }) {
     };
     setSealError(null);
     setLastCloud(null);
+    setStopped(null);
     setStage({ phase: "final", look: 1, of: FINAL_FRAMES });
     let result: Awaited<ReturnType<typeof sealParcel>>;
     try {
@@ -196,14 +216,17 @@ export function PackStation({ id }: { id: string }) {
     setStage(null);
     loop.adopt(result.smoothing);
     setLastCloud({ status: result.cloud, tests: result.cloudTests, error: result.error });
-    // The gate reasons show through the checklist state the seal left behind.
-    if (!result.ok) return;
+    if (!result.ok) {
+      // The live checklist keeps moving after this, so the reasons are kept on screen as they were.
+      setStopped(result.reasons);
+      return;
+    }
     stopCamera(streamRef.current);
     setSealed({ receiptId: result.receipt.id, at: result.receipt.sealedAt });
     window.setTimeout(() => go({ name: "receipt", id: result.receipt.id }), 2400);
   };
 
-  if (order === undefined) return null;
+  if (order === undefined) return <div className="page loading-note" aria-busy="true">Opening the order</div>;
   if (order === null || !order.suite) {
     return (
       <div className="page">
@@ -242,6 +265,10 @@ export function PackStation({ id }: { id: string }) {
   const ranOn =
     loop.lastCall?.source === "on_device" ? "device" : loop.lastCall?.source === "in_cloud" ? "cloud" : null;
   const live = Boolean(source || photoUrl);
+  /** A check the device fails that the seller could hand to the cloud instead. */
+  const deviceFailing = suite.tests.some(
+    (t) => isCameraTest(t) && t.oracle === "DEVICE" && loop.verdicts[t.id] === "FAIL",
+  );
 
   return (
     <div className="station">
@@ -259,12 +286,12 @@ export function PackStation({ id }: { id: string }) {
 
         {!live && (
           <div className="stage-empty">
-            <img
-              className="how-gif"
-              src="/media/camera.gif"
+            <LoopVideo
+              name="camera"
               width={480}
               height={300}
-              alt="A camera held above the open box, looking straight down. As each item goes in, its check turns green."
+              label="A camera held above the open box, looking straight down. As each item goes in, its check turns green."
+              className="how-gif"
             />
             <h2>Point the camera into the open box.</h2>
             <p>Hold it above the box, looking straight down, so every item is in view. Each check turns green the moment Vouch sees the right thing.</p>
@@ -440,6 +467,12 @@ export function PackStation({ id }: { id: string }) {
                     {cloudSaid && v === "UNCERTAIN" && (
                       <span>{cloudSaid.status === "offline" ? "Offline at seal, not checked" : "The cloud did not answer"}</span>
                     )}
+                    {v === "FAIL" && t.oracle === "DEVICE" && isCameraTest(t) && online && !stage && !sealed && (
+                      <button className="text-btn small-btn" onClick={() => void checkOnline(t.id)}>
+                        Not right? Double-check online
+                      </button>
+                    )}
+                    {t.movedBySeller && v === "UNCERTAIN" && !inCloud && <span>Double-checked online when you seal</span>}
                     {human && (
                       <button className="btn primary small" onClick={() => loop.confirm(t.id)}>
                         I checked this
@@ -484,7 +517,13 @@ export function PackStation({ id }: { id: string }) {
               {readiness.cloud.length > cloudOracle.length ? " and anything still unsure" : ""} online.
             </p>
           )}
-          {!stage && blockers.length > 0 && (
+          {!stage && stopped && stopped.length > 0 && (
+            <div className="seal-note stopped" role="status">
+              <b>Not sealed.</b> The final check found: {stopped.join("; ")}. Fix the box and seal again.
+              {deviceFailing && ' If a check is wrong, press "Double-check online" on it.'}
+            </div>
+          )}
+          {!stage && !stopped && blockers.length > 0 && (
             <ul className="blockers" aria-label="What still blocks the parcel">
               {blockers.slice(0, 3).map((r) => (
                 <li key={r}>{r}</li>

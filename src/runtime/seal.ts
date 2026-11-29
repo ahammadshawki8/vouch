@@ -7,6 +7,7 @@ import {
   combineFrames,
   finalCheckSettled,
   isCameraTest,
+  reconcileFinal,
   sealReadiness,
   sealVerdicts,
 } from "../core/escalation";
@@ -112,7 +113,7 @@ export async function runSealChecks({
       }
     }
   }
-  const final = combineFrames(tests, frames);
+  const final = reconcileFinal(combineFrames(tests, frames), live);
 
   const targets = cloudTargets(tests, { ...live, ...final });
   let cloudVerdicts: FrameVerdicts = {};

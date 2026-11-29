@@ -5,7 +5,9 @@ import {
   cloudTargets,
   combineFrames,
   finalCheckSettled,
+  reconcileFinal,
   sealReadiness,
+  sendToCloud,
   sealVerdicts,
 } from "./escalation";
 import { evaluateFrame } from "./evaluate";
@@ -184,5 +186,50 @@ describe("sealReadiness", () => {
 
   it("an empty checklist never seals", () => {
     expect(sealReadiness([], {}, true).ready).toBe(false);
+  });
+});
+
+describe("the device contradicting itself", () => {
+  it("turns a live pass that fails at the final check into unsure, so the cloud decides", () => {
+    const final = reconcileFinal({ t2: "FAIL", t3: "PASS" }, { t2: "PASS", t3: "PASS" });
+    expect(final).toEqual({ t2: "UNCERTAIN", t3: "PASS" });
+    const targets = cloudTargets(notebookSuite().tests, { ...allPass, ...final }).map((t) => t.id);
+    expect(targets).toContain("t2");
+  });
+
+  it("keeps a failure the device saw live and at the final check", () => {
+    expect(reconcileFinal({ t2: "FAIL" }, { t2: "FAIL" })).toEqual({ t2: "FAIL" });
+    expect(reconcileFinal({ t2: "FAIL" }, {})).toEqual({ t2: "FAIL" });
+  });
+
+  it("never turns a failure into a pass: the cloud must still pass it for the gate", () => {
+    const tests = notebookSuite().tests;
+    const final = reconcileFinal({ t2: "FAIL" }, { t2: "PASS" });
+    const targets = cloudTargets(tests, { ...allPass, ...final });
+    const verdicts = sealVerdicts(tests, allPass, final, targets, {});
+    expect(verdicts.t2).toBe("UNCERTAIN");
+    expect(evaluateGate(tests, verdicts).approved).toBe(false);
+  });
+});
+
+describe("seller sends a check online", () => {
+  it("moves a camera test to the cloud and marks it", () => {
+    const tests = sendToCloud(notebookSuite().tests, "t2");
+    const t2 = tests.find((t) => t.id === "t2")!;
+    expect(t2.oracle).toBe("CLOUD");
+    expect(t2.movedBySeller).toBe(true);
+  });
+
+  it("leaves hand checks alone", () => {
+    const before = notebookSuite().tests;
+    const after = sendToCloud(before, "t5");
+    expect(after.find((t) => t.id === "t5")).toEqual(before.find((t) => t.id === "t5"));
+  });
+
+  it("no longer blocks pressing seal online once moved; offline it waits for the internet", () => {
+    const tests = sendToCloud(notebookSuite().tests, "t2");
+    const live = { ...allPass, t2: "FAIL" as Verdict };
+    expect(sealReadiness(tests, live, true).ready).toBe(true);
+    expect(sealReadiness(tests, live, false).offlineBlocked).toBe(true);
   });
 });

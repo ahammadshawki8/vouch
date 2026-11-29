@@ -7,6 +7,7 @@ import { newId, repo } from "../data/repo";
 import { go } from "../router";
 import { DotArrow, Sticker } from "../components/Brand";
 import { DEMO_CHAT, DEMO_TITLE, demoSources, takeDemo } from "../lib/demo";
+import { LoopVideo } from "../components/LoopVideo";
 
 const KIND_TEXT: Record<SourceKind, string> = {
   screenshot: "Chat screenshot",
@@ -147,12 +148,12 @@ export function NewOrder() {
                 Drop or click
               </Sticker>
             </span>
-            <img
-              className="how-gif"
-              src="/media/upload.gif"
+            <LoopVideo
+              name="upload"
               width={480}
               height={300}
-              alt="Chat screenshots, the product photos you sent and a voice note all go into this box together."
+              label="Chat screenshots, the product photos you sent and a voice note all go into this box together."
+              className="how-gif"
             />
             <strong>Drop the whole conversation here</strong>
             <span className="muted">Phone screenshots work best. Add the product photos you showed the customer.</span>

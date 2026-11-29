@@ -184,15 +184,7 @@
   transform: translateY(-6px);
   box-shadow: 0 30px 50px -36px rgba(22, 19, 17, 0.5);
 }
-.step:hover .step-index {
-  background: var(--signal);
-  color: #fff;
-}
-.step-index {
-  transition:
-    background-color 200ms var(--ease),
-    color 200ms var(--ease);
-}
+
 .dropzone .strip {
   transition: transform 400ms cubic-bezier(0.3, 1.6, 0.5, 1);
 }

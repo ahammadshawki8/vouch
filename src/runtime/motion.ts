@@ -17,6 +17,13 @@ export interface MotionConfig {
 
 export const DEFAULT_MOTION: MotionConfig = { moveThreshold: 6, settleSamples: 3, heartbeatMs: 2500 };
 
+/**
+ * On the device a look costs nothing, so a still scene is checked again after 1 s instead of 2.5 s.
+ * Two agreeing looks change a check, so the checklist settles in about 3 s instead of 7.
+ * In the cloud every look is a paid call, so the slower heartbeat stays.
+ */
+export const DEVICE_MOTION: MotionConfig = { ...DEFAULT_MOTION, heartbeatMs: 1000 };
+
 export interface MotionState {
   phase: "moving" | "settling" | "still";
   stillCount: number;

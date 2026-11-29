@@ -4,6 +4,7 @@ import { DotArrow, Logo, Sticker, Tape, TapeTick } from "../components/Brand";
 import { PhotoCard } from "../components/PhotoCard";
 import { HowItWorks } from "../components/HowItWorks";
 import { PHOTOS } from "../lib/photos";
+import { LoopVideo } from "../components/LoopVideo";
 
 function jump(id: string) {
   return (e: React.MouseEvent) => {
@@ -56,7 +57,7 @@ export function Landing() {
             </span>
           ))}
           <span className="anno" style={{ top: "0.1em", right: "-2%" }}>
-            <Sticker tilt={8} tone="signal">changed blue to green</Sticker>
+            <Sticker tilt={8} tone="signal">changed white to pink</Sticker>
           </span>
           <span className="anno" style={{ bottom: "0.15em", left: "-4%" }}>
             <Sticker tilt={-7} tone="ink">checked offline</Sticker>
@@ -76,11 +77,11 @@ export function Landing() {
           </a>
         </div>
         <figure className="hero-story">
-          <img
-            src="/media/story.gif"
+          <LoopVideo
+            name="story"
             width={960}
             height={540}
-            alt="How Vouch works in four steps: paste the customer's chat, where she changes the mug from white to pink marble. Vouch turns it into a checklist. Pack in front of your camera while each check turns green. The customer gets a link with the sealed photo and every check."
+            label="How Vouch works in four steps: paste the customer's chat, where she changes the mug from white to pink marble. Vouch turns it into a checklist. Pack in front of your camera while each check turns green. The customer gets a link with the sealed photo and every check."
           />
         </figure>
         <div className="hero-tape">
@@ -92,6 +93,7 @@ export function Landing() {
           <span className="built-item">Gemini</span>
           <span className="built-item">Gemini Nano in Chrome</span>
           <span className="built-item">Firebase App Check</span>
+          <span className="built-item">Cloud Firestore</span>
         </div>
       </section>
 

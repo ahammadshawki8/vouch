@@ -42,12 +42,36 @@ export const localRepo: Repo = {
 };
 
 let active: Repo = localRepo;
+let ready: Promise<unknown> = Promise.resolve();
+
+/**
+ * Every call waits until the storage chosen at startup has loaded, so the Firestore code can be
+ * split out of the first page load without an early read falling back to this browser's copy.
+ */
+const waiting: Repo = {
+  listOrders: () => ready.then(() => active.listOrders()),
+  getOrder: (id) => ready.then(() => active.getOrder(id)),
+  saveOrder: (order) => ready.then(() => active.saveOrder(order)),
+  deleteOrder: (id) => ready.then(() => active.deleteOrder(id)),
+  saveReceipt: (r) => ready.then(() => active.saveReceipt(r)),
+  getReceipt: (id) => ready.then(() => active.getReceipt(id)),
+  flagReceipt: (id, note) => ready.then(() => active.flagReceipt(id, note)),
+};
+
 export function repo(): Repo {
-  return active;
+  return waiting;
 }
-/** Part B: call with the Firestore implementation at startup. */
-export function setRepo(next: Repo) {
-  active = next;
+
+/** Use another storage, such as Firestore, once it has loaded. Calls made meanwhile wait for it. */
+export function switchRepo(load: Promise<Repo>) {
+  ready = load.then(
+    (next) => {
+      active = next;
+    },
+    () => {
+      // Firestore failed to load: orders stay in this browser.
+    },
+  );
 }
 
 export function newId(prefix: string): string {

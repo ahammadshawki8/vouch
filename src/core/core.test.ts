@@ -179,7 +179,22 @@ describe("validateSuite", () => {
     const r = validateSuite(suite);
     const oracle = (id: string) => r.suite.tests.find((t) => t.id === id)!.oracle;
     expect(oracle("t3")).toBe("CLOUD"); // two black pens
-    expect([oracle("t1"), oracle("t2"), oracle("t4")]).toEqual(["DEVICE", "DEVICE", "DEVICE"]);
+    expect([oracle("t1"), oracle("t4")]).toEqual(["DEVICE", "DEVICE"]);
+  });
+
+  it("sends a must-not-be-there check for another variant of an item in the box to the cloud", () => {
+    const r = validateSuite(suite);
+    // "No blue notebook" while the green notebook is in the box.
+    expect(r.suite.tests.find((t) => t.id === "t2")!.oracle).toBe("CLOUD");
+  });
+
+  it("keeps a must-not-be-there check for an unrelated item on the device", () => {
+    const alone = {
+      ...suite,
+      changes: [],
+      tests: suite.tests.map((t) => (t.id === "t2" ? { ...t, item: "scarf", label: "No red scarf" } : t)),
+    };
+    expect(validateSuite(alone).suite.tests.find((t) => t.id === "t2")!.oracle).toBe("DEVICE");
   });
 
   it("rejects an ABSENCE probe that passes on yes", () => {

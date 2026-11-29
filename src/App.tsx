@@ -1,13 +1,15 @@
 import { lazy, Suspense } from "react";
 import { href, useRoute, type Route } from "./router";
 import { Landing } from "./screens/Landing";
-import { Orders } from "./screens/Orders";
-import { NewOrder } from "./screens/NewOrder";
-import { Review } from "./screens/Review";
-import { PackStation } from "./screens/PackStation";
-import { ReceiptView } from "./screens/ReceiptView";
-import { Setup } from "./screens/Setup";
-import { Engine } from "./screens/Engine";
+
+// The landing page loads first and alone; each tool screen loads when it is opened.
+const Orders = lazy(() => import("./screens/Orders").then((m) => ({ default: m.Orders })));
+const NewOrder = lazy(() => import("./screens/NewOrder").then((m) => ({ default: m.NewOrder })));
+const Review = lazy(() => import("./screens/Review").then((m) => ({ default: m.Review })));
+const PackStation = lazy(() => import("./screens/PackStation").then((m) => ({ default: m.PackStation })));
+const ReceiptView = lazy(() => import("./screens/ReceiptView").then((m) => ({ default: m.ReceiptView })));
+const Setup = lazy(() => import("./screens/Setup").then((m) => ({ default: m.Setup })));
+const Engine = lazy(() => import("./screens/Engine").then((m) => ({ default: m.Engine })));
 
 // Development only: the benchmark page is not part of the production build.
 const BenchScreen = import.meta.env.DEV ? lazy(() => import("./bench/BenchScreen").then((m) => ({ default: m.BenchScreen }))) : null;
@@ -57,7 +59,12 @@ export function App() {
   if (route.name === "landing") return <Landing />;
 
   // The receipt is what customers open. It carries the brand, not the seller's tools.
-  if (route.name === "receipt") return <ReceiptView id={route.id} />;
+  if (route.name === "receipt")
+    return (
+      <Suspense fallback={null}>
+        <ReceiptView id={route.id} />
+      </Suspense>
+    );
 
   const section = sectionOf(route);
   return (
@@ -82,17 +89,15 @@ export function App() {
         </div>
       </header>
       <main className="app-main">
-        {route.name === "orders" && <Orders />}
-        {route.name === "new" && <NewOrder />}
-        {route.name === "review" && <Review id={route.id} />}
-        {route.name === "pack" && <PackStation id={route.id} />}
-        {route.name === "setup" && <Setup />}
-        {route.name === "engine" && <Engine />}
-        {route.name === "bench" && BenchScreen && (
-          <Suspense fallback={null}>
-            <BenchScreen />
-          </Suspense>
-        )}
+        <Suspense fallback={null}>
+          {route.name === "orders" && <Orders />}
+          {route.name === "new" && <NewOrder />}
+          {route.name === "review" && <Review id={route.id} />}
+          {route.name === "pack" && <PackStation id={route.id} />}
+          {route.name === "setup" && <Setup />}
+          {route.name === "engine" && <Engine />}
+          {route.name === "bench" && BenchScreen && <BenchScreen />}
+        </Suspense>
       </main>
       <nav className="tabbar" aria-label="Main">
         {[...NAV.slice(0, 2), { name: "setup" as const, label: "Setup", to: { name: "setup" } as Route }, NAV[2]].map((n) => (

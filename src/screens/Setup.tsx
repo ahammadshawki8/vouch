@@ -6,6 +6,7 @@ import { go, href } from "../router";
 import { markSetupDone, queueDemo } from "../lib/demo";
 import { DotArrow } from "../components/Brand";
 import { CheckIcon } from "../components/Icons";
+import { LoopVideo } from "../components/LoopVideo";
 
 type StepId = "browser" | "nano" | "camera" | "start";
 type StepState = "done" | "warn" | "now" | "todo";
@@ -103,12 +104,12 @@ export function Setup() {
             )}
             {cam !== "on" && (
               <div className="ts-empty">
-                <img
-                  className="how-gif"
-                  src="/media/camera.gif"
+                <LoopVideo
+                  name="camera"
                   width={480}
                   height={300}
-                  alt="A camera held above the open box, looking straight down. As each item goes in, its check turns green."
+                  label="A camera held above the open box, looking straight down. As each item goes in, its check turns green."
+                  className="how-gif"
                 />
                 <p>
                   {cam === "skipped"
