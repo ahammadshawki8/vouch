@@ -134,7 +134,7 @@ Scaled down Nov 29 to 3 orders x 6 photos (team decision, free-tier cloud quota)
 - [x] Results in `bench/results-run1.json`, `bench/results-run2.json`, `bench/chat-results.json` and the tables in `bench/RESULTS.md`. Run 2: Vouch and cloud only each caught 14 of 15 wrong parcels; one open Nano question caught 8
 
 ### Tier 9. Deploy
-- [ ] Firebase Hosting deploy (App Check is already enforced on AI Logic and the reCAPTCHA Enterprise key already allows `vouch-9315d.web.app` and `vouch-9315d.firebaseapp.com`)
+- [x] Firebase Hosting deploy, live Nov 29 at https://vouch-9315d.web.app (`npm run build`, then `firebase deploy --only hosting`). Checked on the live site in a fresh headless Chrome: sample order compiled with App Check, pack station, seal, receipt opened in a second browser. The App Check debug token can no longer reach a production bundle (`src/firebase/app.ts` reads env values one by one)
 - [ ] Public demo URL works on a fresh Chrome profile with the flag enabled
 
 ### Handover B to A

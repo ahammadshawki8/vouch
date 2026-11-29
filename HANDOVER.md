@@ -37,7 +37,7 @@ Dev console helpers (dev builds only): `await vouchSeed()` adds a reference orde
 | Cloud model | `gemini-3.5-flash-lite` for compile and cloud checks (override with `VITE_COMPILER_MODEL`, `VITE_CHECK_MODEL`) |
 | Authentication | Anonymous sign-in enabled (Nov 29) |
 | Firestore | Database (default) in asia-south1, created Nov 29. Rules: `firebase deploy --only firestore:rules` |
-| Not set up yet | Hosting (Tier 9) |
+| Hosting | Live at https://vouch-9315d.web.app. Deploy: `npm run build`, then `firebase deploy --only hosting` (config in `firebase.json`, with cache and security headers) |
 
 If App Check rejects calls on a new machine: run on `localhost` (already allowed) or register a debug token in App Check and put it in `VITE_APPCHECK_DEBUG_TOKEN`. The Firebase console only saves a debug token after you press Done.
 
@@ -107,7 +107,7 @@ If App Check rejects calls on a new machine: run on `localhost` (already allowed
 2. **Tier 6 seal and cloud re-check. Done Nov 28.** Pressing Seal: up to 3 fresh frames on the device (2 must agree), then CLOUD tests and anything still UNCERTAIN go to cloud Gemini with the frame and the test's product photos, then the gate. Offline those tests stay UNCERTAIN; the pack station shows which checks need the internet and the Seal button stays off.
 3. **Tier 7 Firestore. Done Nov 29.** Firestore `Repo` with offline persistence, anonymous sign-in, public receipts, customer flags, rules deployed. End-to-end check 25 of 25 in two browser contexts. Voice notes verified end to end.
 4. **Tier 8 benchmark. Done Nov 29.** Chat benchmark (21 chats) and photo benchmark (3 real orders, 18 photos, configurations A to E), dev page `#/bench`, results in `bench/RESULTS.md`. Original note: Real photos of real items. Configurations A to E from `vouch_initial_plan.md`. `callLog` already records source and latency.
-5. **Tier 9 deploy.** `firebase deploy --only hosting` with `dist/`. Test on a fresh Chrome profile with the flag on.
+5. **Tier 9 deploy. Live Nov 29.** Original note: `firebase deploy --only hosting` with `dist/`. Test on a fresh Chrome profile with the flag on.
 
 ## Rules
 

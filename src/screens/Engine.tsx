@@ -7,7 +7,7 @@ import { DotArrow, Sticker } from "../components/Brand";
 
 /**
  * The technology Vouch runs on, in the order a parcel meets it.
- * Only list what the shipped build uses. (Tier 9: add Firebase Hosting here when it is live.)
+ * Only list what the shipped build uses.
  */
 const TECH: { name: string; by: string; role: string; where: "cloud" | "device" | "both" }[] = [
   {
@@ -44,6 +44,12 @@ const TECH: { name: string; by: string; role: string; where: "cloud" | "device" 
     name: "Firebase Authentication",
     by: "Firebase",
     role: "Anonymous sign-in, so each seller owns their orders without making an account.",
+    where: "cloud",
+  },
+  {
+    name: "Firebase Hosting",
+    by: "Firebase",
+    role: "Serves the app and the customer receipt links over HTTPS, from a global CDN.",
     where: "cloud",
   },
 ];
