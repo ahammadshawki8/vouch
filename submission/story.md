@@ -97,7 +97,7 @@ This is the demo order exactly as the live app handles it, timed from our record
 
 ## How we built it
 
-![The cloud compiles once. The device checks every frame. Code decides: chat, Gemini writes the checks, Gemini Nano checks the box, plain code decides, seal and proof](https://ahammadshawki8.github.io/panaroma/files/a2db5a0a-db81-470d-a522-c00365124dfc.png)
+![Vouch system architecture: the seller's laptop runs the web app, the Firebase AI Logic SDK, Gemini Nano, the camera, the motion gate and the decision core; Firebase and Google Cloud provide App Check, Gemini, Firestore, Authentication and Hosting; the customer opens the receipt link](https://ahammadshawki8.github.io/panaroma/files/a2db5a0a-db81-470d-a522-c00365124dfc.png)
 
 Most hybrid apps use the cloud as a fallback: run on the device when you can, call the cloud when you cannot. Vouch gives each model a **role**. The big model is the compiler; the small model is the runtime. The big model writes questions the small model can answer reliably.
 
