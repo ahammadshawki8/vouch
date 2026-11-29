@@ -207,6 +207,7 @@ Firebase AI Logic, Gemini, Gemini 3.5 Flash Lite, Gemini Nano, Chrome Built-in A
 ## Team
 
 - **Ahammad Shawki:** product, design and frontend, the on-device runtime, the compiler and the final build.
+- **Nourin Richi:** identified the problem, helped design the architecture, photographed the products and parcels, tested the whole product end to end, wrote the documentation and edited the video.
 - **Mohammad Ashfaqul Hasan (Ashfaq):** question validation, the seal and cloud re-check, Firestore sync, the benchmarks, the seller-first redesign of the review and packing screens, and deployment.
 
 **Vouch. Every promise deserves proof.**
